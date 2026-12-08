@@ -9,35 +9,22 @@
 
 <style>
 :root{
- --bg:#071326;
- --bg2:#0b1d36;
- --card:rgba(17,38,66,.78);
- --gold:#f5c65b;
- --gold2:#ffe7a1;
- --text:#f5f7ff;
- --muted:#aab8ce;
- --line:rgba(255,255,255,.1);
+ --bg:#071326;--bg2:#0b1d36;--card:rgba(17,38,66,.82);
+ --gold:#f5c65b;--gold2:#ffe7a1;--text:#f5f7ff;
+ --muted:#aab8ce;--line:rgba(255,255,255,.12);
  --shadow:0 15px 45px rgba(0,0,0,.25);
 }
 body.light{
- --bg:#eef3fa;
- --bg2:#ffffff;
- --card:rgba(255,255,255,.9);
- --text:#13243b;
- --muted:#61718a;
- --line:rgba(10,30,60,.12);
+ --bg:#eef3fa;--bg2:#fff;--card:rgba(255,255,255,.92);
+ --text:#13243b;--muted:#61718a;--line:rgba(10,30,60,.12);
  --shadow:0 15px 40px rgba(25,45,75,.1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
- background:
- radial-gradient(circle at 15% 5%,rgba(33,91,153,.22),transparent 28%),
- radial-gradient(circle at 90% 25%,rgba(245,198,91,.09),transparent 25%),
- var(--bg);
- color:var(--text);
- font-family:Arial,Helvetica,sans-serif;
- transition:.3s;
+ background:radial-gradient(circle at 15% 5%,rgba(33,91,153,.22),transparent 28%),
+ radial-gradient(circle at 90% 25%,rgba(245,198,91,.09),transparent 25%),var(--bg);
+ color:var(--text);font-family:Arial,Helvetica,sans-serif;transition:.3s;
 }
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
@@ -46,76 +33,74 @@ button{font-family:inherit;cursor:pointer}
 /* HEADER */
 header{
  position:sticky;top:0;z-index:100;
- background:rgba(5,17,34,.88);
- backdrop-filter:blur(18px);
- border-bottom:1px solid rgba(255,255,255,.1);
+ background:rgba(5,17,34,.9);backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
 }
-body.light header{background:rgba(255,255,255,.9)}
-.nav{
- min-height:72px;display:flex;align-items:center;
- justify-content:space-between;gap:16px;
-}
-.logo{
- font-size:23px;font-weight:900;letter-spacing:1px;
- color:var(--gold);
-}
+body.light header{background:rgba(255,255,255,.92)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px;color:var(--gold)}
 .logo span{color:var(--text)}
-.navlinks{display:flex;gap:23px;align-items:center}
+.navlinks{display:flex;gap:21px;align-items:center}
 .navlinks a{font-size:13px;color:var(--muted);font-weight:700}
 .navlinks a:hover{color:var(--gold)}
 .nav-actions{display:flex;gap:8px;margin-left:auto}
 .small-btn{
- width:39px;height:39px;border-radius:12px;
- background:var(--card);border:1px solid var(--line);
- color:var(--text);font-size:17px;
+ width:39px;height:39px;border-radius:12px;background:var(--card);
+ border:1px solid var(--line);color:var(--text);font-size:17px;
 }
 .menu-btn{display:none}
 
-/* HERO */
+/* HERO WITH PANDA BACKGROUND */
 .hero{
- padding:75px 0 55px;text-align:center;
- position:relative;overflow:hidden;
+ min-height:570px;padding:90px 0 65px;text-align:center;
+ position:relative;overflow:hidden;isolation:isolate;
+ background:
+ linear-gradient(90deg,rgba(4,13,28,.94),rgba(4,13,28,.70),rgba(4,13,28,.94)),
+ url("panda.png") center 42%/cover no-repeat;
+}
+body.light .hero{
+ background:
+ linear-gradient(90deg,rgba(4,13,28,.88),rgba(4,13,28,.63),rgba(4,13,28,.88)),
+ url("panda.png") center 42%/cover no-repeat;
 }
 .hero:before{
- content:"";position:absolute;width:400px;height:400px;
- border:1px solid rgba(245,198,91,.12);
- border-radius:50%;top:-180px;left:50%;
- transform:translateX(-50%);
- box-shadow:0 0 0 45px rgba(245,198,91,.025),
- 0 0 0 95px rgba(245,198,91,.02);
+ content:"";position:absolute;z-index:-1;width:430px;height:430px;
+ border:1px solid rgba(245,198,91,.2);border-radius:50%;
+ top:-190px;left:50%;transform:translateX(-50%);
+ box-shadow:0 0 0 45px rgba(245,198,91,.035),
+ 0 0 0 95px rgba(245,198,91,.025);
 }
 .hero-content{position:relative;z-index:1}
 .premium-tag{
  display:inline-block;padding:9px 17px;border-radius:30px;
- border:1px solid rgba(245,198,91,.35);
- background:rgba(245,198,91,.08);
- color:var(--gold);font-size:11px;font-weight:800;
- letter-spacing:2px;margin-bottom:23px;
+ border:1px solid rgba(245,198,91,.4);
+ background:rgba(245,198,91,.1);color:var(--gold);
+ font-size:11px;font-weight:900;letter-spacing:2px;margin-bottom:23px;
 }
-.hero h1{font-size:clamp(38px,7vw,76px);font-weight:950;line-height:1.05}
+.hero h1{font-size:clamp(38px,7vw,76px);font-weight:950;line-height:1.08;text-shadow:0 5px 25px #000}
 .hero h1 span{
  background:linear-gradient(110deg,#fff0b9,#f5c65b,#fff);
  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.hero p{color:var(--muted);font-size:16px;margin-top:19px;line-height:1.8}
-.tagline{
- display:block;color:var(--gold);font-weight:800;
- letter-spacing:2px;font-size:14px;margin-top:7px;
-}
+.hero p{color:#f0f3fa;font-size:16px;margin-top:19px;line-height:1.8}
+.tagline{display:block;color:var(--gold2);font-weight:900;letter-spacing:2px;font-size:15px;margin-top:8px}
 .hero-buttons{display:flex;justify-content:center;gap:13px;margin-top:28px;flex-wrap:wrap}
 .btn{
- padding:13px 23px;border-radius:12px;font-weight:800;
- border:1px solid var(--gold);display:inline-block;
+ padding:13px 23px;border-radius:12px;font-weight:900;
+ border:1px solid var(--gold);display:inline-block;transition:.2s;
 }
 .btn-primary{background:linear-gradient(120deg,#ffe7a1,#e5ad37);color:#142039}
-.btn-outline{color:var(--gold);background:transparent}
-.btn:hover{transform:translateY(-3px);transition:.2s}
-.hero-stats{
- display:flex;justify-content:center;gap:35px;flex-wrap:wrap;
- margin-top:40px;
+.btn-outline{color:var(--gold);background:rgba(5,15,30,.45)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #0004}
+.hero-stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:42px}
+.stat{
+ min-width:145px;padding:17px 22px;border-radius:15px;
+ border:1px solid rgba(245,198,91,.45);
+ background:rgba(5,17,34,.72);backdrop-filter:blur(8px);
+ box-shadow:0 8px 25px #0003;
 }
-.stat strong{display:block;color:var(--gold);font-size:23px}
-.stat span{font-size:11px;color:var(--muted)}
+.stat strong{display:block;color:var(--gold);font-size:24px}
+.stat span{font-size:11px;color:#d5deed;font-weight:700}
 
 /* SECTION */
 section{padding:48px 0}
@@ -124,23 +109,38 @@ section{padding:48px 0}
 .section-title h2{font-size:30px;margin-top:8px}
 .section-title p{color:var(--muted);font-size:13px;margin-top:9px}
 
+/* PLATFORM SECTION BORDER */
+.platform-shell{
+ border:1px solid rgba(245,198,91,.48);
+ border-radius:25px;padding:30px 23px;
+ background:linear-gradient(145deg,rgba(245,198,91,.055),rgba(15,39,70,.3));
+ box-shadow:0 0 28px rgba(245,198,91,.06),inset 0 0 25px rgba(245,198,91,.025);
+}
+.platform-heading{
+ display:inline-block;padding:13px 25px;border-radius:14px;
+ border:1px solid rgba(245,198,91,.5);
+ background:rgba(245,198,91,.08);
+ box-shadow:0 0 18px rgba(245,198,91,.08);
+}
+.platform-heading h2{font-size:28px;color:var(--text)}
+.platform-heading p{color:var(--muted);font-size:12px;margin-top:7px}
+
 /* SEARCH */
-.search-wrap{max-width:520px;margin:0 auto 25px;position:relative}
+.search-wrap{max-width:520px;margin:25px auto;position:relative}
 .search-wrap input{
  width:100%;padding:15px 18px;border-radius:14px;
  background:var(--card);border:1px solid var(--line);
  color:var(--text);outline:none;font-size:14px;
 }
 .search-wrap input:focus{border-color:var(--gold)}
+
 /* PLATFORM CARDS */
-.platform-grid{
- display:grid;grid-template-columns:repeat(4,1fr);gap:17px;
-}
+.platform-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
 .platform-card{
- position:relative;overflow:hidden;
- background:var(--card);border:1px solid var(--line);
- border-radius:19px;padding:22px 15px;text-align:center;
- box-shadow:var(--shadow);transition:.28s;
+ position:relative;overflow:hidden;background:var(--card);
+ border:1px solid var(--line);border-radius:19px;
+ padding:22px 15px;text-align:center;box-shadow:var(--shadow);
+ transition:.28s;
 }
 .platform-card:before{
  content:"";position:absolute;inset:0;
@@ -152,33 +152,40 @@ section{padding:48px 0}
  box-shadow:0 18px 40px rgba(0,0,0,.28);
 }
 .platform-logo{
- width:65px;height:65px;object-fit:contain;
- border-radius:15px;margin-bottom:13px;
- background:#fff;padding:5px;
+ width:65px;height:65px;object-fit:contain;border-radius:15px;
+ margin-bottom:13px;background:#fff;padding:5px;
 }
 .platform-card h3{font-size:15px;margin-bottom:10px}
 .status{
- display:inline-block;font-size:10px;font-weight:800;
- padding:6px 10px;border-radius:20px;margin-bottom:14px;
+ display:inline-flex;align-items:center;gap:6px;
+ font-size:10px;font-weight:900;padding:6px 10px;
+ border-radius:20px;margin-bottom:14px;
 }
-.available{background:rgba(36,190,120,.13);color:#40d99a}
+.available{background:rgba(36,190,120,.13);color:#40e6a1}
+.available-dot{
+ width:7px;height:7px;border-radius:50%;background:#40e6a1;
+ box-shadow:0 0 7px #40e6a1;animation:blink 1s infinite;
+}
+@keyframes blink{
+ 0%,100%{opacity:1;box-shadow:0 0 8px #40e6a1}
+ 50%{opacity:.18;box-shadow:0 0 1px #40e6a1}
+}
 .soon{background:rgba(245,198,91,.13);color:var(--gold)}
 .card-link{
  display:block;padding:10px;border-radius:10px;
  background:rgba(245,198,91,.12);color:var(--gold);
- font-size:12px;font-weight:800;border:1px solid rgba(245,198,91,.2);
+ font-size:12px;font-weight:900;border:1px solid rgba(245,198,91,.2);
 }
 .card-link:hover{background:var(--gold);color:#142039}
 .card-link.disabled{opacity:.55;pointer-events:none}
 
-/* FEATURE STRIP */
-.feature-grid{
- display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
-}
+/* FEATURES */
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .feature{
  padding:23px 15px;text-align:center;border-radius:17px;
- background:var(--card);border:1px solid var(--line);
+ background:var(--card);border:1px solid var(--line);transition:.25s;
 }
+.feature:hover{border-color:var(--gold);transform:translateY(-5px)}
 .feature .emoji{font-size:28px}
 .feature h3{font-size:14px;margin:12px 0 7px}
 .feature p{font-size:11px;color:var(--muted);line-height:1.6}
@@ -186,9 +193,8 @@ section{padding:48px 0}
 /* PANELS */
 .panel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
 .panel{
- padding:23px;border:1px solid var(--line);
- border-radius:18px;background:var(--card);
- box-shadow:var(--shadow);
+ padding:23px;border:1px solid var(--line);border-radius:18px;
+ background:var(--card);box-shadow:var(--shadow);
 }
 .panel-icon{font-size:28px}
 .panel h3{font-size:17px;margin:12px 0 8px}
@@ -200,39 +206,48 @@ section{padding:48px 0}
  color:var(--gold);font-size:12px;font-weight:800;
 }
 
-/* DASHBOARD */
-.dashboard{
- display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+/* FUTURE FEATURES */
+.future-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.future-card{
+ padding:20px 14px;border-radius:17px;text-align:center;
+ border:1px solid rgba(245,198,91,.27);
+ background:linear-gradient(145deg,rgba(245,198,91,.09),var(--card));
+ position:relative;overflow:hidden;transition:.25s;
 }
+.future-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.future-card .emoji{font-size:27px}
+.future-card h3{font-size:14px;margin:11px 0 7px}
+.future-card p{font-size:11px;line-height:1.6;color:var(--muted)}
+.future-label{
+ display:inline-block;margin-top:12px;padding:5px 9px;
+ border-radius:20px;background:rgba(245,198,91,.13);
+ color:var(--gold);font-size:9px;font-weight:900;letter-spacing:1px;
+}
+
+/* DASHBOARD */
+.dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .dash-box{
  background:var(--card);border:1px solid var(--line);
  border-radius:17px;padding:22px;
 }
 .dash-box small{color:var(--muted)}
 .dash-box strong{display:block;font-size:26px;color:var(--gold);margin-top:9px}
-.dash-box input{
- width:100%;padding:11px;margin-top:12px;
- background:var(--bg2);color:var(--text);
- border:1px solid var(--line);border-radius:9px;
-}
 .progress-track{height:9px;background:var(--line);border-radius:10px;margin-top:15px;overflow:hidden}
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#e5ad37,#fff0b9);border-radius:10px}
 .planner-list{margin-top:13px;display:grid;gap:10px}
 .planner-list label{font-size:13px;color:var(--muted)}
-.planner-list input{width:auto;margin-right:8px}
+.planner-list input{margin-right:8px}
 
 /* QUIZ */
 .quiz-box{
- max-width:720px;margin:auto;padding:25px;
- background:var(--card);border:1px solid var(--line);
- border-radius:20px;box-shadow:var(--shadow);
+ max-width:720px;margin:auto;padding:25px;background:var(--card);
+ border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
 }
 .quiz-question{font-size:17px;line-height:1.6;margin:17px 0}
 .quiz-option{
- display:block;width:100%;text-align:left;
- padding:13px;margin:9px 0;border-radius:11px;
- border:1px solid var(--line);background:var(--bg2);
- color:var(--text);font-size:13px;
+ display:block;width:100%;text-align:left;padding:13px;margin:9px 0;
+ border-radius:11px;border:1px solid var(--line);
+ background:var(--bg2);color:var(--text);font-size:13px;
 }
 .quiz-option:hover{border-color:var(--gold)}
 .quiz-option.correct{border-color:#35ce91;background:rgba(53,206,145,.12)}
@@ -242,35 +257,30 @@ section{padding:48px 0}
 /* CTA */
 .cta{
  text-align:center;padding:43px 20px;border-radius:24px;
- border:1px solid rgba(245,198,91,.28);
+ border:1px solid rgba(245,198,91,.35);
  background:linear-gradient(120deg,rgba(245,198,91,.12),rgba(23,54,91,.45));
 }
 .cta h2{font-size:28px}
 .cta p{color:var(--muted);margin:12px 0 20px;font-size:13px}
 
 /* FOOTER */
-footer{
- border-top:1px solid var(--line);padding:35px 0 22px;
- text-align:center;margin-top:35px;
-}
+footer{border-top:1px solid var(--line);padding:35px 0 22px;text-align:center;margin-top:35px}
 .footer-brand{font-size:22px;font-weight:900;color:var(--gold)}
 footer p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
-.owner{color:var(--gold);font-weight:900;font-size:16px}
+.owner{color:var(--gold);font-weight:900;font-size:18px;margin-top:5px}
 .footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:17px 0}
 .footer-links a{font-size:12px;color:var(--muted)}
 .footer-links a:hover{color:var(--gold)}
 #backTop{
  position:fixed;bottom:20px;right:18px;z-index:80;
- width:43px;height:43px;border-radius:50%;
- background:var(--gold);color:#142039;border:0;
- font-size:20px;display:none;
+ width:43px;height:43px;border-radius:50%;background:var(--gold);
+ color:#142039;border:0;font-size:20px;display:none;
 }
 
-/* MODAL */
+/* MODALS */
 .modal{
  display:none;position:fixed;inset:0;z-index:200;
- background:rgba(0,0,0,.72);align-items:center;justify-content:center;
- padding:20px;
+ background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:20px;
 }
 .modal-content{
  width:min(480px,100%);max-height:80vh;overflow:auto;
@@ -280,15 +290,14 @@ footer p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
 .modal-content h2{color:var(--gold);margin-bottom:15px}
 .close{float:right;background:none;border:0;color:var(--text);font-size:24px}
 #assistantInput{
- width:100%;padding:13px;border-radius:10px;
- background:var(--bg);color:var(--text);
- border:1px solid var(--line);margin-top:12px;
+ width:100%;padding:13px;border-radius:10px;background:var(--bg);
+ color:var(--text);border:1px solid var(--line);margin-top:12px;
 }
 #assistantReply{margin-top:15px;color:var(--muted);font-size:13px;line-height:1.7}
 
 @media(max-width:900px){
  .platform-grid{grid-template-columns:repeat(3,1fr)}
- .feature-grid{grid-template-columns:repeat(2,1fr)}
+ .feature-grid,.future-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:650px){
  .nav{flex-wrap:wrap;padding:12px 0}
@@ -297,9 +306,14 @@ footer p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
  .navlinks{display:none;order:3;width:100%;flex-direction:column;gap:15px;padding:15px}
  .navlinks.show{display:flex}
  .nav-actions{margin-left:auto}
- .hero{padding:55px 0 40px}
+ .hero{padding:65px 0 45px;min-height:520px;background-position:center}
  .hero p{font-size:13px}
- .hero-stats{gap:20px}
+ .hero-stats{gap:9px}
+ .stat{min-width:105px;padding:13px 10px}
+ .stat strong{font-size:21px}
+ .stat span{font-size:10px}
+ .platform-shell{padding:20px 12px}
+ .platform-heading h2{font-size:23px}
  .platform-grid{grid-template-columns:repeat(2,1fr);gap:11px}
  .platform-card{padding:17px 10px}
  .platform-logo{width:54px;height:54px}
@@ -312,6 +326,7 @@ footer p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
 </head>
 
 <body>
+
 <header>
  <div class="container nav">
   <a class="logo" href="#">STUDY <span>ORBIT</span> ✦</a>
@@ -320,6 +335,7 @@ footer p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
    <a href="#home">Home</a>
    <a href="#platforms">Platforms</a>
    <a href="#resources">Resources</a>
+   <a href="#future">Future</a>
    <a href="#quiz">Daily Quiz</a>
    <a href="#dashboard">Dashboard</a>
   </nav>
@@ -331,6 +347,8 @@ footer p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
 </header>
 
 <main>
+
+<!-- HERO -->
 <section class="hero" id="home">
  <div class="container hero-content">
   <div class="premium-tag">✦ YOUR DIGITAL LEARNING DESTINATION ✦</div>
@@ -351,6 +369,7 @@ footer p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
  </div>
 </section>
 
+<!-- ADVANTAGES -->
 <section>
  <div class="container">
   <div class="section-title">
@@ -367,101 +386,121 @@ footer p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
  </div>
 </section>
 
+<!-- PLATFORMS -->
 <section id="platforms">
  <div class="container">
-  <div class="section-title">
-   <small>EXPLORE • LEARN • ACHIEVE</small>
-   <h2>Learning Platforms</h2>
-   <p>अपने पसंदीदा प्लेटफॉर्म को चुनें</p>
-  </div>
-  <div class="search-wrap">
-   <input id="platformSearch" type="search" placeholder="🔍 Search your platform..." oninput="searchPlatforms()">
-  </div>
-
-  <div class="platform-grid" id="platformGrid">
-
-   <div class="platform-card" data-name="physics wallah">
-    <img class="platform-logo" src="pw.jpg" alt="Physics Wallah">
-    <h3>Physics Wallah</h3><span class="status available">● Available</span>
-    <a class="card-link" href="https://nexuslearnings.ai.studio/pw" target="_blank" rel="noopener">Explore Platform ↗</a>
+  <div class="platform-shell">
+   <div class="section-title">
+    <small>EXPLORE • LEARN • ACHIEVE</small><br>
+    <div class="platform-heading">
+     <h2>✦ Learning Platforms ✦</h2>
+     <p>Choose your destination. Start your journey.</p>
+    </div>
    </div>
 
-   <div class="platform-card" data-name="next toppers">
-    <img class="platform-logo" src="np.png" alt="Next Toppers">
-    <h3>Next Toppers</h3><span class="status available">● Available</span>
-    <a class="card-link" href="https://all.codewithvivek.qzz.io/next-toppers" target="_blank" rel="noopener">Explore Platform ↗</a>
+   <div class="search-wrap">
+    <input id="platformSearch" type="search" placeholder="🔍 Search your platform..." oninput="searchPlatforms()">
    </div>
 
-   <div class="platform-card" data-name="mission jeet">
-    <img class="platform-logo" src="mj.png" alt="Mission JEET">
-    <h3>Mission JEET</h3><span class="status available">● Available</span>
-    <a class="card-link" href="https://mjstudyhulk.vercel.app/" target="_blank" rel="noopener">Explore Platform ↗</a>
-   </div>
+   <div class="platform-grid" id="platformGrid">
 
-   <div class="platform-card" data-name="parmar academy">
-    <img class="platform-logo" src="pa.jpg" alt="Parmar Academy">
-    <h3>Parmar Academy</h3><span class="status available">● Available</span>
-    <a class="card-link" href="https://parmartoppers.edgeone.dev/" target="_blank" rel="noopener">Explore Platform ↗</a>
-   </div>
+    <div class="platform-card" data-name="physics wallah">
+     <img class="platform-logo" src="pw.jpg" alt="Physics Wallah">
+     <h3>Physics Wallah</h3>
+     <span class="status available"><i class="available-dot"></i> Available</span>
+     <a class="card-link" href="https://nexuslearnings.ai.studio/pw" target="_blank" rel="noopener">Explore Platform ↗</a>
+    </div>
 
-   <div class="platform-card" data-name="selection way">
-    <img class="platform-logo" src="sw.png" alt="Selection Way">
-    <h3>Selection Way</h3><span class="status available">● Available</span>
-    <a class="card-link" href="https://rani8batch.edgeone.dev/" target="_blank" rel="noopener">Explore Platform ↗</a>
-   </div>
+    <div class="platform-card" data-name="next toppers">
+     <img class="platform-logo" src="np.png" alt="Next Toppers">
+     <h3>Next Toppers</h3>
+     <span class="status available"><i class="available-dot"></i> Available</span>
+     <a class="card-link" href="https://all.codewithvivek.qzz.io/next-toppers" target="_blank" rel="noopener">Explore Platform ↗</a>
+    </div>
 
-   <div class="platform-card" data-name="vidyagram">
-    <img class="platform-logo" src="vg.png" alt="Vidyagram">
-    <h3>Vidyagram</h3><span class="status available">● Available</span>
-    <a class="card-link" href="https://doravidyagram.edgeone.dev/" target="_blank" rel="noopener">Explore Platform ↗</a>
-   </div>
+    <div class="platform-card" data-name="mission jeet">
+     <img class="platform-logo" src="mj.png" alt="Mission JEET">
+     <h3>Mission JEET</h3>
+     <span class="status available"><i class="available-dot"></i> Available</span>
+     <a class="card-link" href="https://mjstudyhulk.vercel.app/" target="_blank" rel="noopener">Explore Platform ↗</a>
+    </div>
 
-   <div class="platform-card" data-name="panda books">
-    <div class="platform-logo" style="display:grid;place-items:center;font-size:35px">🐼</div>
-    <h3>Panda Books</h3><span class="status available">● Available</span>
-    <a class="card-link" href="https://t.me/+HIE1ZlZEkhplZWY9" target="_blank" rel="noopener">Open Books ↗</a>
-   </div>
+    <div class="platform-card" data-name="parmar academy">
+     <img class="platform-logo" src="pa.jpg" alt="Parmar Academy">
+     <h3>Parmar Academy</h3>
+     <span class="status available"><i class="available-dot"></i> Available</span>
+     <a class="card-link" href="https://parmartoppers.edgeone.dev/" target="_blank" rel="noopener">Explore Platform ↗</a>
+    </div>
 
-   <div class="platform-card" data-name="unacademy">
-    <img class="platform-logo" src="un.png" alt="Unacademy">
-    <h3>Unacademy</h3><span class="status soon">Coming Soon</span>
-    <a class="card-link disabled" href="#">Coming Soon</a>
-   </div>
+    <div class="platform-card" data-name="selection way">
+     <img class="platform-logo" src="sw.png" alt="Selection Way">
+     <h3>Selection Way</h3>
+     <span class="status available"><i class="available-dot"></i> Available</span>
+     <a class="card-link" href="https://rani8batch.edgeone.dev/" target="_blank" rel="noopener">Explore Platform ↗</a>
+    </div>
 
-   <div class="platform-card" data-name="rwa">
-    <img class="platform-logo" src="rwa.png" alt="RWA">
-    <h3>RWA</h3><span class="status soon">Coming Soon</span>
-    <a class="card-link disabled" href="#">Coming Soon</a>
-   </div>
+    <div class="platform-card" data-name="vidyagram">
+     <img class="platform-logo" src="vg.png" alt="Vidyagram">
+     <h3>Vidyagram</h3>
+     <span class="status available"><i class="available-dot"></i> Available</span>
+     <a class="card-link" href="https://doravidyagram.edgeone.dev/" target="_blank" rel="noopener">Explore Platform ↗</a>
+    </div>
 
-   <div class="platform-card" data-name="exampur">
-    <img class="platform-logo" src="exp.jpg" alt="Exampur">
-    <h3>Exampur</h3><span class="status available">● Available</span>
-    <a class="card-link" href="https://studypanda.live/exampur" target="_blank" rel="noopener">Explore Platform ↗</a>
-   </div>
+    <div class="platform-card" data-name="panda books">
+     <div class="platform-logo" style="display:grid;place-items:center;font-size:35px">🐼</div>
+     <h3>Panda Books</h3>
+     <span class="status available"><i class="available-dot"></i> Available</span>
+     <a class="card-link" href="https://t.me/+HIE1ZlZEkhplZWY9" target="_blank" rel="noopener">Open Books ↗</a>
+    </div>
 
-   <div class="platform-card" data-name="pareeksha kendra">
-    <div class="platform-logo" style="display:grid;place-items:center;font-size:35px">📝</div>
-    <h3>Pareeksha Kendra</h3><span class="status available">● Available</span>
-    <a class="card-link" href="https://pareekshakendra.pareekshakendraankit.workers.dev/" target="_blank" rel="noopener">Explore Platform ↗</a>
-   </div>
+    <div class="platform-card" data-name="unacademy">
+     <img class="platform-logo" src="un.png" alt="Unacademy">
+     <h3>Unacademy</h3>
+     <span class="status soon">Coming Soon</span>
+     <a class="card-link disabled" href="#">Coming Soon</a>
+    </div>
 
-   <div class="platform-card" data-name="sarthi ias">
-    <img class="platform-logo" src="ias.png" alt="Sarthi IAS">
-    <h3>Sarthi IAS</h3><span class="status available">● Available</span>
-    <a class="card-link" href="https://studypanda.live/sarrthiias" target="_blank" rel="noopener">Explore Platform ↗</a>
-   </div>
+    <div class="platform-card" data-name="rwa">
+     <img class="platform-logo" src="rwa.png" alt="RWA">
+     <h3>RWA</h3>
+     <span class="status soon">Coming Soon</span>
+     <a class="card-link disabled" href="#">Coming Soon</a>
+    </div>
 
-   <div class="platform-card" data-name="careerwill">
-    <img class="platform-logo" src="cw.png" alt="Careerwill">
-    <h3>Careerwill</h3><span class="status soon">Coming Soon</span>
-    <a class="card-link disabled" href="#">Coming Soon</a>
-   </div>
+    <div class="platform-card" data-name="exampur">
+     <img class="platform-logo" src="exp.jpg" alt="Exampur">
+     <h3>Exampur</h3>
+     <span class="status available"><i class="available-dot"></i> Available</span>
+     <a class="card-link" href="https://studypanda.live/exampur" target="_blank" rel="noopener">Explore Platform ↗</a>
+    </div>
 
+    <div class="platform-card" data-name="pareeksha kendra">
+     <div class="platform-logo" style="display:grid;place-items:center;font-size:35px">📝</div>
+     <h3>Pareeksha Kendra</h3>
+     <span class="status available"><i class="available-dot"></i> Available</span>
+     <a class="card-link" href="https://pareekshakendra.pareekshakendraankit.workers.dev/" target="_blank" rel="noopener">Explore Platform ↗</a>
+    </div>
+
+    <div class="platform-card" data-name="sarthi ias">
+     <img class="platform-logo" src="ias.png" alt="Sarthi IAS">
+     <h3>Sarthi IAS</h3>
+     <span class="status available"><i class="available-dot"></i> Available</span>
+     <a class="card-link" href="https://studypanda.live/sarrthiias" target="_blank" rel="noopener">Explore Platform ↗</a>
+    </div>
+
+    <div class="platform-card" data-name="careerwill">
+     <img class="platform-logo" src="cw.png" alt="Careerwill">
+     <h3>Careerwill</h3>
+     <span class="status soon">Coming Soon</span>
+     <a class="card-link disabled" href="#">Coming Soon</a>
+    </div>
+
+   </div>
   </div>
  </div>
 </section>
 
+<!-- RESOURCES -->
 <section id="resources">
  <div class="container">
   <div class="section-title">
@@ -471,20 +510,17 @@ footer p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
   </div>
   <div class="panel-grid">
    <div class="panel">
-    <div class="panel-icon">📚</div>
-    <h3>Study Materials</h3>
+    <div class="panel-icon">📚</div><h3>Study Materials</h3>
     <p>अपनी पढ़ाई के लिए notes और study resources यहां व्यवस्थित करें।</p>
     <a class="action" href="#platforms">Explore Materials</a>
    </div>
    <div class="panel">
-    <div class="panel-icon">📰</div>
-    <h3>Daily Current Affairs</h3>
+    <div class="panel-icon">📰</div><h3>Daily Current Affairs</h3>
     <p>रोज नए सवालों के साथ सामान्य ज्ञान और करंट अफेयर्स का अभ्यास करें।</p>
     <a class="action" href="#quiz">Practice Questions</a>
    </div>
    <div class="panel">
-    <div class="panel-icon">🔔</div>
-    <h3>Learning Updates</h3>
+    <div class="panel-icon">🔔</div><h3>Learning Updates</h3>
     <p>वेबसाइट से जुड़ी नई जानकारी और अपडेट यहां देखें।</p>
     <button onclick="openNotifications()">View Updates</button>
    </div>
@@ -492,6 +528,44 @@ footer p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
  </div>
 </section>
 
+<!-- FUTURE FEATURES -->
+<section id="future">
+ <div class="container">
+  <div class="section-title">
+   <small>THE NEXT GENERATION</small>
+   <h2>Future Of Study Orbit</h2>
+   <p>आगे आने वाले शानदार फीचर्स</p>
+  </div>
+  <div class="future-grid">
+   <div class="future-card">
+    <div class="emoji">📲</div>
+    <h3>Installable App</h3>
+    <p>Study Orbit को मोबाइल पर ऐप की तरह इस्तेमाल करने की सुविधा।</p>
+    <span class="future-label">PLANNED</span>
+   </div>
+   <div class="future-card">
+    <div class="emoji">🔖</div>
+    <h3>My Bookmarks</h3>
+    <p>अपने पसंदीदा study links और materials सेव करने की सुविधा।</p>
+    <span class="future-label">PLANNED</span>
+   </div>
+   <div class="future-card">
+    <div class="emoji">🏆</div>
+    <h3>Weekly Challenges</h3>
+    <p>हर सप्ताह नए practice challenges और learning goals।</p>
+    <span class="future-label">PLANNED</span>
+   </div>
+   <div class="future-card">
+    <div class="emoji">🤖</div>
+    <h3>Smart Study Help</h3>
+    <p>पढ़ाई और revision में मदद करने वाले नए tools।</p>
+    <span class="future-label">PLANNED</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- DASHBOARD -->
 <section id="dashboard">
  <div class="container">
   <div class="section-title">
@@ -531,6 +605,7 @@ footer p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
  </div>
 </section>
 
+<!-- DAILY QUIZ -->
 <section id="quiz">
  <div class="container">
   <div class="section-title">
@@ -549,6 +624,7 @@ footer p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
  </div>
 </section>
 
+<!-- COMMUNITY -->
 <section>
  <div class="container">
   <div class="cta">
@@ -565,24 +641,21 @@ footer p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
 <footer>
  <div class="container">
   <div class="footer-brand">✦ STUDY ORBIT ✦</div>
-  <p>अपने सपनों की तैयारी अब एक ही जगह से शुरू करें।<br>
-  Learn•Practice•Grow.</p>
+  <p>अपने सपनों की तैयारी अब एक ही जगह से शुरू करें।<br>Learn•Practice•Grow.</p>
   <div class="footer-links">
-   <a href="#home">Home</a>
-   <a href="#platforms">Platforms</a>
-   <a href="#resources">Resources</a>
-   <a href="#quiz">Daily Quiz</a>
-   <a href="#dashboard">Dashboard</a>
+   <a href="#home">Home</a><a href="#platforms">Platforms</a>
+   <a href="#resources">Resources</a><a href="#future">Future</a>
+   <a href="#quiz">Daily Quiz</a><a href="#dashboard">Dashboard</a>
   </div>
   <p>Designed & Managed by</p>
   <div class="owner">𝕯𝖔𝖗𝖊𝖒𝖔𝖓</div>
   <p>© <span id="year"></span> STUDY ORBIT. All Rights Reserved.</p>
- </div>
+</div>
 </footer>
 
 <button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-<!-- NOTIFICATION MODAL -->
+<!-- NOTIFICATIONS -->
 <div class="modal" id="notificationModal" onclick="if(event.target===this)closeNotifications()">
  <div class="modal-content">
   <button class="close" onclick="closeNotifications()">×</button>
@@ -651,7 +724,7 @@ function closeNotifications(){
  document.getElementById("notificationModal").style.display="none";
 }
 
-/* ASSISTANT */
+/* PANDA ASSISTANT */
 function openAssistant(){
  document.getElementById("assistantModal").style.display="flex";
 }
@@ -661,11 +734,12 @@ function closeAssistant(){
 function askAssistant(){
  const q=document.getElementById("assistantInput").value.toLowerCase();
  let answer="आप Platforms सेक्शन में जाकर अपने learning platform को खोज सकते हैं।";
- if(q.includes("quiz")||q.includes("question")) answer="Daily Current Affairs Quiz सेक्शन में जाकर Start Daily Quiz दबाएं।";
- else if(q.includes("book")) answer="Panda Books कार्ड पर क्लिक करके अपनी Books खोलें।";
- else if(q.includes("platform")||q.includes("link")) answer="Learning Platforms सेक्शन में सभी उपलब्ध प्लेटफॉर्म के लिंक हैं।";
- else if(q.includes("planner")||q.includes("study")) answer="Student Dashboard में अपना Daily Planner पूरा करें।";
- else if(q.includes("telegram")) answer="नीचे Join Telegram Community बटन पर क्लिक करें।";
+ if(q.includes("quiz")||q.includes("question"))answer="Daily Current Affairs Quiz सेक्शन में जाकर Start Daily Quiz दबाएं।";
+ else if(q.includes("book"))answer="Panda Books कार्ड पर क्लिक करके अपनी Books खोलें।";
+ else if(q.includes("platform")||q.includes("link"))answer="Learning Platforms सेक्शन में सभी उपलब्ध प्लेटफॉर्म के लिंक हैं।";
+ else if(q.includes("planner")||q.includes("study"))answer="Student Dashboard में अपना Daily Planner पूरा करें।";
+ else if(q.includes("telegram"))answer="Join Telegram Community बटन पर क्लिक करें।";
+ else if(q.includes("future")||q.includes("app"))answer="Future Of Study Orbit सेक्शन में आने वाले फीचर्स की जानकारी है।";
  document.getElementById("assistantReply").textContent=answer;
 }
 
@@ -683,8 +757,7 @@ try{
 }catch(e){}
 updatePlanner();
 
-/* QUIZ QUESTION BANK
-   यह demo question bank है, live news feed नहीं। */
+/* QUIZ QUESTION BANK - DEMO QUESTIONS, NOT LIVE NEWS */
 const quizSets=[
 [
  {q:"भारत का संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 जनवरी 1950","2 अक्टूबर 1950","26 नवंबर 1949"],a:1},
