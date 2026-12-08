@@ -1,67 +1,613 @@
-<!-- COACHING -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061638">
+
+<title>Study Orbit | Learn Practice Grow</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+font-family:Arial,sans-serif;
+background:#f1f5ff;
+color:#071638;
+}
+
+:root{
+--navy:#061638;
+--blue:#104b9c;
+--yellow:#ffc400;
+}
+
+header{
+background:var(--navy);
+color:white;
+padding:15px 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+position:sticky;
+top:0;
+z-index:100;
+box-shadow:0 4px 20px #06163830;
+}
+
+.logo{
+font-size:23px;
+font-weight:900;
+}
+
+.logo span{color:var(--yellow)}
+
+.logo small{
+display:block;
+font-size:9px;
+letter-spacing:3px;
+margin-top:4px;
+}
+
+nav{
+display:flex;
+align-items:center;
+gap:22px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-size:14px;
+font-weight:bold;
+}
+
+.navbtn{
+background:var(--yellow);
+color:var(--navy);
+padding:12px 20px;
+border-radius:25px;
+}
+
+.menu{
+display:none;
+background:none;
+color:white;
+border:0;
+font-size:28px;
+}
+
+.hero{
+background:linear-gradient(110deg,#f0f5ff 45%,#a9d0ff);
+padding:65px 6%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:30px;
+min-height:490px;
+}
+
+.hero-content{max-width:650px}
+
+.tag{
+display:inline-block;
+background:var(--yellow);
+padding:11px 20px;
+border-radius:30px;
+font-weight:bold;
+font-size:14px;
+}
+
+.hero h1{
+font-size:clamp(45px,7vw,78px);
+margin:22px 0 8px;
+color:var(--navy);
+font-weight:900;
+}
+
+.hero h1 span{color:#f3b900}
+
+.hero h2{
+font-size:26px;
+margin-bottom:15px;
+}
+
+.hero p{
+line-height:1.8;
+color:#33415f;
+font-size:16px;
+}
+
+.btn{
+display:inline-block;
+padding:14px 23px;
+border-radius:30px;
+background:var(--yellow);
+color:var(--navy);
+font-weight:bold;
+text-decoration:none;
+margin:5px;
+}
+
+.btn-outline{
+background:transparent;
+border:2px solid var(--blue);
+}
+
+.mascot{
+width:290px;
+height:290px;
+border-radius:50%;
+background:linear-gradient(145deg,#fff,#b8d7ff);
+border:9px solid var(--yellow);
+box-shadow:0 15px 45px #06163830;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:155px;
+flex-shrink:0;
+}
+
+.search{
+display:flex;
+background:white;
+border:2px solid var(--yellow);
+border-radius:35px;
+padding:5px;
+margin-top:20px;
+max-width:550px;
+}
+
+.search input{
+flex:1;
+min-width:0;
+border:0;
+outline:0;
+padding:12px;
+font-size:14px;
+}
+
+.search button{
+border:0;
+background:var(--yellow);
+border-radius:25px;
+padding:12px 22px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.features{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+background:white;
+margin:-15px 4% 35px;
+padding:23px 10px;
+border-radius:20px;
+box-shadow:0 8px 30px #06163818;
+position:relative;
+}
+
+.feature{
+text-align:center;
+padding:10px;
+border-right:1px solid #ddd;
+}
+
+.feature:last-child{border:0}
+
+.feature .emoji{font-size:30px}
+
+.feature h3{
+font-size:15px;
+margin:8px 0;
+}
+
+.feature p{
+font-size:12px;
+color:#71809a;
+}
+
+section{
+padding:45px 5%;
+text-align:center;
+}
+
+.section-tag{
+display:inline-block;
+background:#ffdc54;
+padding:9px 17px;
+border-radius:25px;
+font-size:12px;
+font-weight:bold;
+}
+
+.section-title{
+font-size:34px;
+margin:18px 0 10px;
+}
+
+.subtitle{
+color:#71809a;
+margin-bottom:30px;
+line-height:1.6;
+}
+
+/* COACHING LOGO CARDS */
+
+.course-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px;
+}
+
+.course{
+border-radius:20px;
+padding:22px 12px;
+min-height:175px;
+text-decoration:none;
+color:var(--navy);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:10px;
+transition:.25s;
+border:1px solid #e2e9f7;
+}
+
+.course:hover{
+transform:translateY(-7px);
+box-shadow:0 12px 25px #06163820;
+}
+
+.course-logo{
+width:58px;
+height:58px;
+object-fit:contain;
+display:block;
+}
+
+.course .icon{
+font-size:48px;
+}
+
+.course h3{
+font-size:16px;
+}
+
+.course p{
+font-size:12px;
+color:#596984;
+}
+
+.blue{background:#e1ebff}
+.green{background:#dcf7eb}
+.purple{background:#eee5ff}
+.orange{background:#fff0d5}
+.pink{background:#ffe5ed}
+.cyan{background:#dff7ff}
+.yellow{background:#fff8ce}
+.dark{background:#e3e9ff}
+
+.cta{
+background:linear-gradient(120deg,#061638,#14509b);
+color:white;
+padding:40px 20px;
+border-radius:22px;
+margin:20px 0;
+}
+
+.cta h2{
+font-size:30px;
+line-height:1.5;
+}
+
+.cta span{color:var(--yellow)}
+
+.resources{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+text-align:left;
+}
+
+.resource{
+background:white;
+border-radius:18px;
+padding:25px;
+box-shadow:0 7px 25px #06163812;
+}
+
+.resource .icon{font-size:35px}
+
+.resource h3{margin:14px 0}
+
+.resource p{
+font-size:14px;
+color:#71809a;
+line-height:1.7;
+}
+
+.resource a{
+display:inline-block;
+margin-top:16px;
+color:#0759b5;
+text-decoration:none;
+font-weight:bold;
+}
+
+.telegram{
+background:#e5f3ff;
+border:1px solid #b7d9ff;
+border-radius:20px;
+padding:30px;
+margin-top:35px;
+}
+
+.telegram h2{margin-bottom:12px}
+
+footer{
+background:var(--navy);
+color:white;
+padding:40px 15px;
+text-align:center;
+line-height:2;
+}
+
+footer span{color:var(--yellow)}
+
+@media(max-width:850px){
+nav{gap:12px}
+nav a{font-size:12px}
+.course-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:650px){
+
+header{padding:13px 18px}
+
+.menu{display:block}
+
+nav{
+display:none;
+position:absolute;
+top:60px;
+left:0;
+width:100%;
+background:var(--navy);
+padding:25px;
+flex-direction:column;
+align-items:flex-start;
+}
+
+nav.show{display:flex}
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding:45px 18px;
+}
+
+.hero h1{font-size:45px}
+.hero h2{font-size:22px}
+.hero p{font-size:14px}
+
+.mascot{
+width:190px;
+height:190px;
+font-size:105px;
+}
+
+.search{
+margin:20px auto;
+}
+
+.features{
+grid-template-columns:repeat(2,1fr);
+margin:10px 12px 25px;
+}
+
+.feature:nth-child(2){border-right:0}
+
+.feature:nth-child(1),
+.feature:nth-child(2){
+border-bottom:1px solid #ddd;
+}
+
+.course-grid{gap:10px}
+
+.course{
+min-height:155px;
+padding:15px 5px;
+}
+
+.course-logo{
+width:48px;
+height:48px;
+}
+
+.course .icon{font-size:38px}
+
+.course h3{font-size:14px}
+
+.resources{grid-template-columns:1fr}
+
+.section-title{font-size:27px}
+
+.cta h2{font-size:24px}
+
+section{padding:35px 15px}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+🐼 STUDY <span>ORBIT</span>
+<small>LEARN • PRACTICE • GROW</small>
+</div>
+
+<button class="menu"
+onclick="document.querySelector('nav').classList.toggle('show')">
+☰
+</button>
+
+<nav>
+<a href="#">Home</a>
+<a href="#courses">Courses</a>
+<a href="#resources">Study Material</a>
+<a href="#tests">Mock Tests</a>
+<a href="#about">About</a>
+<a class="navbtn" href="#telegram">🚀 Join Now</a>
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div class="hero-content">
+
+<span class="tag">🚀 Your Learning Partner</span>
+
+<h1>Study <span>Orbit ✨</span></h1>
+
+<h2>Learn • Practice • Grow</h2>
+
+<p>
+Smart Study. Better Preparation. Bright Future.
+Get the best study resources, practice tests and expert guidance — all in one place!
+</p>
+
+<div>
+<a class="btn" href="#courses">▶ Start Learning</a>
+<a class="btn btn-outline" href="#resources">📚 Explore Courses</a>
+</div>
+
+<div class="search">
+<input type="text" id="searchBox"
+placeholder="🔍 Search courses or study material...">
+<button onclick="searchCourses()">Search</button>
+</div>
+
+</div>
+
+<div class="mascot">🐼</div>
+
+</div>
+
+<!-- FEATURES -->
+
+<div class="features">
+
+<div class="feature">
+<div class="emoji">🎓</div>
+<h3>Expert Content</h3>
+<p>Curated by Experts</p>
+</div>
+
+<div class="feature">
+<div class="emoji">⚡</div>
+<h3>Regular Updates</h3>
+<p>Always Stay Ahead</p>
+</div>
+
+<div class="feature">
+<div class="emoji">✅</div>
+<h3>Free & Premium</h3>
+<p>Learn Your Way</p>
+</div>
+
+<div class="feature">
+<div class="emoji">👥</div>
+<h3>Active Community</h3>
+<p>Ask • Discuss • Grow</p>
+</div>
+
+</div>
+
+<!-- COACHING PARTNERS -->
+
 <section id="courses">
+
 <span class="section-tag">OUR COACHING PARTNERS</span>
+
 <h2 class="section-title">Explore Our Courses</h2>
-<p class="subtitle">Your favourite teachers and learning platforms in one place!</p>
+
+<p class="subtitle">
+Your favourite teachers and learning platforms in one place!
+</p>
 
 <div class="course-grid" id="courseGrid">
 
 <a class="course blue" href="#">
-<div class="icon"><img src="pw.jpg" alt="Physics Wallah"></div>
+<img class="course-logo" src="pw.jpg" alt="Physics Wallah">
 <h3>Physics Wallah</h3>
 <p>Learn • Practice • Succeed</p>
 </a>
 
 <a class="course green" href="#">
-<div class="icon"><img src="np.png" alt="Next Toppers"></div>
+<img class="course-logo" src="np.png" alt="Next Toppers">
 <h3>Next Toppers</h3>
 <p>Learn and Grow</p>
 </a>
 
 <a class="course purple" href="#">
-<div class="icon"><img src="mj.png" alt="Mission JEET"></div>
+<img class="course-logo" src="mj.png" alt="Mission JEET">
 <h3>Mission JEET</h3>
 <p>Exam Preparation</p>
 </a>
 
 <a class="course orange" href="#">
-<div class="icon"><img src="pa.jpg" alt="Parmar Academy"></div>
+<img class="course-logo" src="pa.jpg" alt="Parmar Academy">
 <h3>Parmar Academy</h3>
 <p>General Studies</p>
 </a>
 
 <a class="course pink" href="#">
-<div class="icon"><img src="sw.png" alt="Selection Way"></div>
+<img class="course-logo" src="sw.png" alt="Selection Way">
 <h3>Selection Way</h3>
 <p>Smart Preparation</p>
 </a>
 
 <a class="course cyan" href="#">
-<div class="icon">🎓</div>
+<img class="course-logo" src="vg.png" alt="Vidyagram">
 <h3>Vidyagram</h3>
 <p>Quality Education</p>
 </a>
 
 <a class="course yellow" href="#">
-<div class="icon">📚</div>
+<div class="icon">🐼</div>
 <h3>Panda Books</h3>
 <p>Study Resources</p>
 </a>
 
 <a class="course dark" href="#">
-<div class="icon"><img src="un.png" alt="Unacademy"></div>
+<img class="course-logo" src="un.png" alt="Unacademy">
 <h3>Unacademy</h3>
 <p>Learn from Experts</p>
 </a>
 
 <a class="course green" href="#">
-<div class="icon"><img src="rwa.png" alt="RWA"></div>
+<img class="course-logo" src="rwa.png" alt="RWA">
 <h3>RWA</h3>
 <p>Exam Preparation</p>
 </a>
 
 <a class="course orange" href="#">
-<div class="icon"><img src="exp.jpg" alt="Exampur"></div>
+<img class="course-logo" src="exp.jpg" alt="Exampur">
 <h3>Exampur</h3>
 <p>Practice and Learn</p>
 </a>
@@ -73,16 +619,148 @@
 </a>
 
 <a class="course blue" href="#">
-<div class="icon"><img src="ias.png" alt="Sarthi IAS"></div>
+<img class="course-logo" src="ias.png" alt="Sarthi IAS">
 <h3>Sarthi IAS</h3>
 <p>Civil Services</p>
 </a>
 
 <a class="course pink" href="#">
-<div class="icon"><img src="cw.png" alt="Careerwill"></div>
+<img class="course-logo" src="cw.png" alt="Careerwill">
 <h3>Careerwill</h3>
 <p>Learn for Success</p>
 </a>
 
 </div>
 </section>
+
+<!-- BANNER -->
+
+<section>
+
+<div class="cta">
+
+<h2>
+🏆 Let's Build a Smarter You<br>
+with <span>Study Orbit!</span>
+</h2>
+
+<a href="#resources" class="btn">
+🚀 Start Learning Now →
+</a>
+
+</div>
+
+</section>
+
+<!-- RESOURCES -->
+
+<section id="resources">
+
+<span class="section-tag">LEARNING ZONE</span>
+
+<h2 class="section-title">Study Resources</h2>
+
+<p class="subtitle">Your preparation starts here.</p>
+
+<div class="resources">
+
+<div class="resource">
+<div class="icon">📚</div>
+<h3>Study Materials</h3>
+<p>Find notes and learning resources for your preparation.</p>
+<a href="#">Explore →</a>
+</div>
+
+<div class="resource" id="tests">
+<div class="icon">📝</div>
+<h3>Mock Tests</h3>
+<p>Practice questions and improve your preparation.</p>
+<a href="#">Start Practice →</a>
+</div>
+
+<div class="resource">
+<div class="icon">🎯</div>
+<h3>Learning Updates</h3>
+<p>Stay updated with new courses and educational content.</p>
+<a href="#">Explore →</a>
+</div>
+
+</div>
+
+<div class="telegram" id="telegram">
+
+<h2>📢 Join Our Telegram Community</h2>
+
+<p>Get the latest study updates and learning resources.</p>
+
+<a href="https://t.me/" class="btn">
+Join Telegram →
+</a>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="about">
+
+<h2>🐼 STUDY <span>ORBIT</span></h2>
+
+<p>Learn • Practice • Grow</p>
+
+<p>Education Must Be Free For Everyone</p>
+
+<p>© 2026 Study Orbit. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+function searchCourses(){
+
+const input=document.getElementById("searchBox")
+.value.toLowerCase().trim();
+
+const cards=document.querySelectorAll(".course");
+
+let count=0;
+
+cards.forEach(card=>{
+
+const match=card.innerText.toLowerCase().includes(input);
+
+card.style.display=match?"flex":"none";
+
+if(match)count++;
+
+});
+
+if(!input){
+
+cards.forEach(card=>card.style.display="flex");
+
+}
+
+if(input && count===0){
+
+alert("No course found. Try another name!");
+
+}
+
+document.getElementById("courses")
+.scrollIntoView({behavior:"smooth"});
+
+}
+
+document.getElementById("searchBox")
+.addEventListener("keydown",function(e){
+
+if(e.key==="Enter")searchCourses();
+
+});
+
+</script>
+
+</body>
+</html>
