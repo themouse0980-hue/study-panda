@@ -105,11 +105,31 @@ body{
 }
 .info-card h1{font-size:20px;color:var(--gold);margin-bottom:4px}
 .info-card p{font-size:13px;color:var(--muted)}
+
 .frame-box{
+ position:relative;
  flex:1;min-height:480px;border-radius:16px;
  overflow:hidden;border:1px solid var(--line);background:#fff;
 }
-iframe{width:100%;height:100%;min-height:480px;border:0;display:block}
+iframe{
+ width:100%;height:100%;min-height:480px;border:0;display:block;
+}
+
+/* Neeche ka strip/link chhupane ke liye mask (zaroorat ke hisaab se height badal sakte hain) */
+.bottom-mask{
+ position:absolute;
+ left:0;right:0;bottom:0;
+ height:48px;
+ background:#071326;
+ color:#f5c65b;
+ font-size:12px;
+ font-weight:700;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ z-index:5;
+ pointer-events:none;
+}
 </style>
 </head>
 <body>
@@ -156,6 +176,7 @@ iframe{width:100%;height:100%;min-height:480px;border:0;display:block}
 
  <section class="frame-box" id="frameBox">
   <iframe src="https://doravidyagram.edgeone.dev/" title="Vidyagram" allow="fullscreen; autoplay"></iframe>
+  <div class="bottom-mask">✦ STUDY ORBIT • LEARN • PRACTICE • GROW ✦</div>
  </section>
 </main>
 
