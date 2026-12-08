@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Panda 🐼</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#020a06;color:white;
+ font-family:Georgia,serif;
+ text-align:center;
+}
+header{
+ padding:18px;display:flex;
+ justify-content:space-between;
+ align-items:center;background:#06120c;
+ border-bottom:1px solid #123326;
+}
+.logo{font:bold 22px Arial;color:#18dc91}
+.menu{font-size:25px;color:#18dc91}
+.hero{padding:45px 15px 30px}
+.panda{font-size:70px}
+h1{font-size:clamp(42px,9vw,65px);margin:10px 0}
+h1 span{color:#17dc91}
+.tagline{font-size:19px;font-weight:bold}
+.tagline span{color:#17dc91}
+.telegram{
+ margin:15px 18px 40px;padding:16px;
+ border:1px solid #176078;border-radius:20px;
+ background:#111918;display:flex;
+ align-items:center;justify-content:space-between;
+ gap:10px;text-align:left;
+}
+.telegram small{color:#aaa}
+.join{
+ background:#22a9e8;color:white;
+ text-decoration:none;padding:11px 18px;
+ border-radius:25px;font:bold 13px Arial;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:16px;padding:0 18px;
+}
+.card{
+ background:#0d1511;border:1px solid #202b24;
+ border-radius:23px;padding:22px 8px;
+ text-decoration:none;color:white;
+ min-height:180px;display:flex;
+ flex-direction:column;align-items:center;
+ justify-content:center;gap:18px;
+}
+.card:hover{border-color:#17dc91}
+.icon{
+ width:88px;height:88px;border:2px solid #13d8a0;
+ border-radius:20px;background:#101d17;
+ display:grid;place-items:center;
+ color:#18dc91;font:bold 28px Arial;
+}
+.card strong{font-size:16px}
+footer{padding:35px;color:#aaa;font-size:13px}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(3,1fr);max-width:900px;margin:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">STUDY PANDA 🐼</div>
+ <div class="menu">☰</div>
+</header>
+
+<section class="hero">
+ <div class="panda">🐼</div>
+ <h1>Welcome to<br><span>Study Panda</span></h1>
+ <p class="tagline">Education Must Be <span>Free</span> For Everyone</p>
+</section>
+
+<section class="telegram">
+ <div>
+  <b>✈ Join Official Telegram</b><br>
+  <small>● Free Study Materials & Updates</small>
+ </div>
+ <a class="join" href="https://t.me/">JOIN</a>
+</section>
+
+<section class="grid" id="platforms">
+
+<a class="card" href="#">
+ <div class="icon">PW</div><strong>Physics Wallah</strong>
+</a>
+
+<a class="card" href="#">
+ <div class="icon">➤</div><strong>Next Toppers</strong>
+</a>
+
+<a class="card" href="#">
+ <div class="icon">MJ</div><strong>Mission JEET</strong>
+</a>
+
+<a class="card" href="#">
+ <div class="icon">S&F</div><strong>Science & Fun</strong>
+</a>
+
+<a class="card" href="#">
+ <div class="icon">MS</div><strong>Master Sahab</strong>
+</a>
+
+<a class="card" href="#">
+ <div class="icon">V</div><strong>Vibrant</strong>
+</a>
+
+<a class="card" href="#">
+ <div class="icon">PB</div><strong>Panda Books</strong>
+</a>
+
+<a class="card" href="#">
+ <div class="icon">U</div><strong>Unacademy</strong>
+</a>
+
+<a class="card" href="#">
+ <div class="icon">RWA</div><strong>RWA</strong>
+</a>
+
+<a class="card" href="#">
+ <div class="icon">E</div><strong>Exampur</strong>
+</a>
+
+<a class="card" href="#">
+ <div class="icon">CDS</div><strong>CDS Journey</strong>
+</a>
+
+<a class="card" href="#">
+ <div class="icon">IAS</div><strong>Sarthi IAS</strong>
+</a>
+
+<a class="card" href="#">
+ <div class="icon">CW</div><strong>Careerwill</strong>
+</a>
+
+</section>
+
+<footer>
+ © 2026 STUDY PANDA 🐼<br>
+Education Must Be Free For Everyone
+</footer>
+
+</body>
+</html>
