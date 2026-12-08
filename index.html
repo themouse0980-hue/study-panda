@@ -1,58 +1,597 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#020b08">
-<title>Study Panda – Free Batches & Study Resources</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Orbit | Learn Practice Grow</title>
+
 <style>
-:root{--bg:#020906;--panel:#0c1310;--line:#1c2923;--green:#12d889;--mint:#50e5b0;--white:#f5f5f2;--muted:#a8b0aa}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 22%,#082218 0%,var(--bg) 48%);color:var(--white);font-family:Georgia,"Times New Roman",serif}
-header{height:72px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #11231b;background:#030c08;position:sticky;top:0;z-index:5}
-.brand{font-family:Arial,sans-serif;font-weight:800;letter-spacing:.5px;color:#fff;text-decoration:none;font-size:18px}.brand span{color:var(--green)}
-.menu{width:42px;height:42px;border:1px solid #07533b;border-radius:13px;background:#07140e;color:var(--green);font-size:23px;cursor:pointer}
-nav{display:none;position:absolute;right:18px;top:64px;background:#0d1711;border:1px solid var(--line);padding:14px;border-radius:12px;min-width:180px}nav.open{display:grid;gap:12px}nav a{color:white;text-decoration:none;font-family:Arial,sans-serif;font-size:14px}
-main{max-width:980px;margin:auto;padding:48px 18px 65px}.hero{text-align:center;padding:20px 0 30px}.panda{font-family:system-ui;font-size:66px;line-height:1.2;filter:drop-shadow(0 8px 20px #000)}
-h1{font-size:clamp(42px,8vw,64px);line-height:1.03;margin:12px 0 24px;font-weight:800;letter-spacing:-1.5px}h1 span{color:var(--green)}.tagline{font-size:clamp(17px,3vw,21px);font-weight:bold;letter-spacing:.2px}.tagline span{color:var(--mint)}
-.telegram{margin:0 auto 44px;max-width:760px;border:1px solid #15516a;border-radius:20px;background:#111719;display:flex;align-items:center;gap:14px;padding:12px 18px;box-shadow:0 8px 28px #001a14}.tgicon{height:42px;width:42px;border-radius:50%;display:grid;place-items:center;background:#102a35;color:#24b6ef;font:24px Arial;border:1px solid #17516a}.tgcopy{flex:1;text-align:left}.tgcopy strong{font-size:15px}.tgcopy small{display:block;color:var(--muted);font-size:13px;margin-top:4px}.join{border:0;border-radius:22px;background:#25a9e8;color:#fff;padding:10px 20px;font-weight:bold;text-decoration:none;font: bold 13px Arial}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{min-height:180px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#0e1712,#0b100e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:22px 12px;color:white;text-decoration:none;transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-3px);border-color:#0bbd83}.logo{width:90px;height:90px;border-radius:20px;border:2px solid var(--accent,#0bd7a0);display:grid;place-items:center;background:linear-gradient(145deg,#18221d,#070b09);font:800 35px Arial;color:var(--accent,#0bd7a0);box-shadow:inset 0 0 18px #0008}.card:nth-child(3n+1) .logo{--accent:#b7c5ce}.card:nth-child(3n+2) .logo{--accent:#00d6c8}.card:nth-child(3n) .logo{--accent:#ff4b5e}.card strong{font-size:17px;text-align:center}.foot{text-align:center;color:#77837b;font:12px Arial;margin-top:38px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card{min-height:205px}main{padding-top:55px}}
-@media(max-width:380px){.grid{gap:12px}.card{min-height:155px;border-radius:19px}.logo{width:76px;height:76px;font-size:29px}.card strong{font-size:15px}.telegram{padding:10px}.tgcopy small{font-size:11px}}
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --navy:#061638;
+ --blue:#0b2c65;
+ --yellow:#ffc900;
+ --light:#f2f6ff;
+ --text:#071638;
+}
+
+body{
+ font-family:Arial,sans-serif;
+ background:var(--light);
+ color:var(--text);
+ overflow-x:hidden;
+}
+
+header{
+ background:var(--navy);
+ color:white;
+ padding:15px 4%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ position:sticky;
+ top:0;
+ z-index:100;
+ box-shadow:0 4px 15px #00102c40;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:25px;
+ font-weight:900;
+ white-space:nowrap;
+}
+
+.logo span{color:var(--yellow)}
+.logo small{
+ display:block;
+ font-size:10px;
+ letter-spacing:2px;
+ color:white;
+ margin-top:4px;
+}
+
+nav{
+ display:flex;
+ align-items:center;
+ gap:24px;
+}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ font-size:14px;
+ font-weight:bold;
+}
+
+nav a:hover{color:var(--yellow)}
+
+.nav-buttons{
+ display:flex;
+ gap:10px;
+}
+
+.btn{
+ padding:12px 20px;
+ border-radius:30px;
+ border:none;
+ font-weight:bold;
+ cursor:pointer;
+ text-decoration:none;
+ display:inline-block;
+}
+
+.yellow{
+ background:var(--yellow);
+ color:#071638;
+}
+
+.outline{
+ border:1px solid white;
+ color:white;
+ background:transparent;
+}
+
+.menu-btn{
+ display:none;
+ background:none;
+ border:none;
+ color:white;
+ font-size:27px;
+ cursor:pointer;
+}
+
+.hero{
+ min-height:490px;
+ padding:55px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:25px;
+ background:
+ radial-gradient(circle at 80% 40%,#1765c5 0%,#0a2c68 30%,transparent 55%),
+ linear-gradient(120deg,#eaf1ff,#dbe9ff);
+ overflow:hidden;
+}
+
+.hero-content{width:58%;z-index:2}
+
+.tag{
+ display:inline-block;
+ background:var(--yellow);
+ padding:10px 20px;
+ border-radius:30px;
+ font-weight:bold;
+ margin-bottom:20px;
+}
+
+.hero h1{
+ font-size:clamp(43px,6vw,76px);
+ line-height:1.05;
+ font-weight:900;
+ color:var(--navy);
+}
+
+.hero h1 span{color:#efa900}
+
+.hero h2{
+ font-size:28px;
+ margin:15px 0;
+}
+
+.hero p{
+ font-size:17px;
+ line-height:1.7;
+ max-width:550px;
+ margin-bottom:25px;
+}
+
+.hero-buttons{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+}
+
+.hero-art{
+ width:38%;
+ min-height:310px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+}
+
+.orbit{
+ width:280px;
+ height:280px;
+ border:7px solid var(--yellow);
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0 0 35px #ffc90070;
+}
+
+.panda{
+ font-size:150px;
+ filter:drop-shadow(0 15px 12px #00102c50);
+}
+
+.stats{
+ background:white;
+ margin:-2px 4% 25px;
+ padding:22px 10px;
+ border-radius:22px;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ box-shadow:0 8px 25px #142e5a15;
+ position:relative;
+ z-index:5;
+}
+
+.stat{
+ text-align:center;
+ padding:8px;
+ border-right:1px solid #dce2ed;
+}
+
+.stat:last-child{border:0}
+.stat b{font-size:17px;display:block;margin:7px 0}
+.stat span{font-size:13px;color:#59657a}
+
+.courses{
+ padding:40px 4%;
+}
+
+.section-title{
+ text-align:center;
+ margin-bottom:35px;
+}
+
+.section-title small{
+ background:#ffdf57;
+ padding:8px 17px;
+ border-radius:20px;
+ font-weight:bold;
+}
+
+.section-title h2{
+ font-size:36px;
+ margin:18px 0 10px;
+ color:var(--navy);
+}
+
+.section-title p{color:#647087}
+
+.course-grid{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:18px;
+}
+
+.course-card{
+ text-align:center;
+ padding:25px 12px;
+ border-radius:20px;
+ min-height:190px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ transition:.3s;
+ text-decoration:none;
+ color:var(--text);
+ border:1px solid #dce5f5;
+}
+
+.course-card:hover{
+ transform:translateY(-7px);
+ box-shadow:0 12px 25px #102b571c;
+}
+
+.course-icon{
+ font-size:43px;
+}
+
+.course-card h3{font-size:17px}
+.course-card p{font-size:12px;color:#526078}
+
+.c1{background:#e5edff}
+.c2{background:#dff8ed}
+.c3{background:#f1e6ff}
+.c4{background:#fff0d8}
+.c5{background:#ffe5ed}
+
+.banner{
+ margin:30px 4%;
+ padding:35px 25px;
+ border-radius:22px;
+ background:linear-gradient(110deg,#061638,#10468f);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+
+.banner h2{font-size:25px}
+.banner span{color:var(--yellow)}
+
+.resources{
+ padding:45px 4%;
+}
+
+.resource-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+
+.resource{
+ background:white;
+ padding:25px;
+ border-radius:18px;
+ box-shadow:0 5px 20px #142e5a10;
+}
+
+.resource .emoji{font-size:35px}
+.resource h3{margin:12px 0}
+.resource p{color:#647087;line-height:1.6;font-size:14px}
+
+.resource a{
+ display:inline-block;
+ margin-top:15px;
+ color:#0751aa;
+ font-weight:bold;
+ text-decoration:none;
+}
+
+.search-area{
+ max-width:600px;
+ margin:25px auto 0;
+ display:flex;
+ background:white;
+ border:2px solid var(--yellow);
+ border-radius:40px;
+ padding:5px;
+}
+
+.search-area input{
+ flex:1;
+ min-width:0;
+ border:0;
+ outline:0;
+ padding:12px 15px;
+ border-radius:30px;
+ font-size:15px;
+}
+
+.search-area button{
+ border:0;
+ background:var(--yellow);
+ border-radius:30px;
+ padding:12px 22px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+footer{
+ background:#061638;
+ color:white;
+ text-align:center;
+ padding:35px 15px;
+ line-height:1.9;
+}
+
+footer span{color:var(--yellow)}
+
+@media(max-width:900px){
+ .course-grid{grid-template-columns:repeat(3,1fr)}
+ nav{gap:12px}
+ .hero h1{font-size:50px}
+}
+
+@media(max-width:650px){
+ header{padding:13px 4%}
+ .logo{font-size:20px}
+ .menu-btn{display:block}
+ nav{
+  display:none;
+  position:absolute;
+  top:65px;
+  left:0;
+  width:100%;
+  background:#061638;
+  padding:20px;
+  flex-direction:column;
+  align-items:flex-start;
+ }
+ nav.show{display:flex}
+ .nav-buttons{display:none}
+ .hero{
+  flex-direction:column;
+  text-align:center;
+  padding:45px 5% 30px;
+ }
+ .hero-content{width:100%}
+ .hero h1{font-size:46px}
+ .hero h2{font-size:23px}
+ .hero p{font-size:15px}
+ .hero-buttons{justify-content:center}
+ .hero-art{width:100%;min-height:240px}
+ .orbit{width:220px;height:220px}
+ .panda{font-size:120px}
+ .stats{grid-template-columns:repeat(2,1fr);margin:0 4% 20px}
+ .stat:nth-child(2){border-right:0}
+ .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid #dce2ed}
+ .course-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .course-card{min-height:160px;padding:15px 7px}
+ .section-title h2{font-size:29px}
+ .banner{flex-direction:column;text-align:center}
+ .resource-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:360px){
+ .course-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <a class="brand" href="#">STUDY <span>PANDA 🐼</span></a>
-  <button class="menu" aria-label="Open menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
-  <nav><a href="#home">Home</a><a href="#platforms">Study Platforms</a><a href="#telegram">Telegram</a></nav>
+ <div class="logo">
+  🐼
+  <div>Study <span>Orbit</span>
+   <small>LEARN • PRACTICE • GROW</small>
+  </div>
+ </div>
+
+ <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+ <nav id="nav">
+  <a href="#home">🏠 Home</a>
+  <a href="#courses">Courses</a>
+  <a href="#resources">Study Material</a>
+  <a href="#resources">Mock Tests</a>
+  <a href="#community">Discussion</a>
+  <a href="#about">About</a>
+ </nav>
+
+ <div class="nav-buttons">
+  <a href="#courses" class="btn outline">Login</a>
+  <a href="#courses" class="btn yellow">🚀 Sign Up</a>
+ </div>
 </header>
-<main id="home">
-  <section class="hero">
-    <div class="panda">🐼</div>
-    <h1>Welcome to<br><span>Study Panda</span></h1>
-    <p class="tagline">Education Must Be <span>Free</span> For Everyone</p>
-  </section>
-  <section class="telegram" id="telegram">
-    <div class="tgicon">➤</div>
-    <div class="tgcopy"><strong>Join Official Telegram</strong><small>● &nbsp;Study Updates • Free Resources</small></div>
-    <a class="join" href="#" onclick="alert('Add your official Telegram invite link in index.html');return false">JOIN</a>
-  </section>
-  <section class="grid" id="platforms" aria-label="Study platforms">
-    <a class="card" href="#"><div class="logo">PW</div><strong>Physics Wallah</strong></a>
-    <a class="card" href="#"><div class="logo">➤</div><strong>Next Toppers</strong></a>
-    <a class="card" href="#"><div class="logo">MJ</div><strong>Mission JEET</strong></a>
-    <a class="card" href="#"><div class="logo">PA</div><strong>Parmar Academy</strong></a>
-    <a class="card" href="#"><div class="logo">SW</div><strong>Selection Way</strong></a>
-    <a class="card" href="#"><div class="logo">VG</div><strong>Vidyagram</strong></a>
-    <a class="card" href="#"><div class="logo">PB</div><strong>Panda Books</strong></a>
-    <a class="card" href="#"><div class="logo">U</div><strong>Unacademy</strong></a>
-    <a class="card" href="#"><div class="logo">RWA</div><strong>RWA</strong></a>
-    <a class="card" href="#"><div class="logo">E</div><strong>Exampur</strong></a>
-    <a class="card" href="#"><div class="logo">PM</div><strong>Panda Mock</strong></a>
-    <a class="card" href="#"><div class="logo">IAS</div><strong>Sarthi IAS</strong></a>
-    <a class="card" href="#"><div class="logo">CW</div><strong>Careerwill</strong></a>
-  </section>
-  <p class="foot">© 2026 Study Panda • Education Must Be Free For Everyone</p>
-</main>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">🚀 Your Learning Partner</div>
+
+  <h1>Study <span>Orbit ✨</span></h1>
+
+  <h2>Learn • Practice • Grow</h2>
+
+  <p>
+   Smart Study. Better Preparation. Bright Future.
+   Get the best study resources, practice tests
+   and expert guidance — all in one place!
+  </p>
+
+  <div class="hero-buttons">
+   <a href="#courses" class="btn yellow">▶ Start Learning</a>
+   <a href="#courses" class="btn outline" style="color:#061638;border-color:#061638">
+    📚 Explore Courses
+   </a>
+  </div>
+
+  <div class="search-area">
+   <input id="search" type="text" placeholder="🔍 Search courses or study material...">
+   <button onclick="searchCourses()">Search</button>
+  </div>
+ </div>
+
+ <div class="hero-art">
+  <div class="orbit">
+   <div class="panda">🐼</div>
+  </div>
+ </div>
+</section>
+
+<div class="stats">
+ <div class="stat">
+  <div style="font-size:30px">🎓</div>
+  <b>Expert Content</b>
+  <span>Curated by Experts</span>
+ </div>
+
+ <div class="stat">
+  <div style="font-size:30px">⚡</div>
+  <b>Regular Updates</b>
+  <span>Always Stay Ahead</span>
+ </div>
+
+ <div class="stat">
+  <div style="font-size:30px">✅</div>
+  <b>Free & Premium</b>
+  <span>Learn Your Way</span>
+ </div>
+
+ <div class="stat">
+  <div style="font-size:30px">👥</div>
+  <b>Active Community</b>
+  <span>Ask • Discuss • Grow</span>
+ </div>
+</div>
+
+<section class="courses" id="courses">
+ <div class="section-title">
+  <small>OUR COURSES</small>
+  <h2>Explore Popular Courses</h2>
+  <p>Everything you need for your preparation!</p>
+ </div>
+
+ <div class="course-grid" id="courseGrid">
+
+  <a href="#resources" class="course-card c1">
+   <div class="course-icon">🏛️</div>
+   <h3>Competitive Exams</h3>
+   <p>UPSC • SSC • Railway & More</p>
+  </a>
+
+  <a href="#resources" class="course-card c2">
+   <div class="course-icon">🎓</div>
+   <h3>Academic Studies</h3>
+   <p>Class 6 to 12 & Beyond</p>
+  </a>
+
+  <a href="#resources" class="course-card c3">
+   <div class="course-icon">💻</div>
+   <h3>Coding & Tech</h3>
+   <p>Python • Web Dev • More</p>
+  </a>
+
+  <a href="#resources" class="course-card c4">
+   <div class="course-icon">📈</div>
+   <h3>Skill Development</h3>
+   <p>DSA • Excel • Soft Skills</p>
+  </a>
+
+  <a href="#resources" class="course-card c5">
+   <div class="course-icon">🧠</div>
+   <h3>General Knowledge</h3>
+   <p>GK • Current Affairs</p>
+  </a>
+
+ </div>
+</section>
+
+<section class="banner">
+ <h2>🏆 Let's Build a Smarter You with <span>Study Orbit!</span></h2>
+ <a href="#courses" class="btn yellow">🚀 Start Learning Now →</a>
+</section>
+
+<section class="resources" id="resources">
+ <div class="section-title">
+  <small>LEARNING ZONE</small>
+  <h2>Study Resources</h2>
+  <p>Your preparation starts here.</p>
+ </div>
+
+ <div class="resource-grid">
+  <div class="resource">
+   <div class="emoji">📚</div>
+   <h3>Study Materials</h3>
+   <p>Find notes and learning resources for your preparation.</p>
+   <a href="#courses">Explore →</a>
+  </div>
+
+  <div class="resource">
+   <div class="emoji">📝</div>
+   <h3>Mock Tests</h3>
+   <p>Practice questions and improve your exam preparation.</p>
+   <a href="#courses">Start Practice →</a>
+  </div>
+
+  <div class="resource">
+   <div class="emoji">🎯</div>
+   <h3>Learning Updates</h3>
+   <p>Stay updated with new courses and educational content.</p>
+   <a href="#community">Explore →</a>
+  </div>
+ </div>
+</section>
+
+<footer id="about">
+ <h2>🐼 STUDY <span>ORBIT</span></h2>
+ <p>Learn • Practice • Grow</p>
+ <p>Education Must Be Free For Everyone</p>
+ <p id="community">© 2026 Study Orbit. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("nav").classList.toggle("show");
+}
+
+function searchCourses(){
+ const value=document.getElementById("search").value.toLowerCase();
+ const cards=document.querySelectorAll(".course-card");
+
+ cards.forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(value)
+   ? "flex":"none";
+ });
+
+ document.getElementById("courses").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
 </body>
 </html>
