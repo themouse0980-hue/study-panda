@@ -1,151 +1,58 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Study Panda 🐼</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020b08">
+<title>Study Panda – Free Batches & Study Resources</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#020a06;color:white;
- font-family:Georgia,serif;
- text-align:center;
-}
-header{
- padding:18px;display:flex;
- justify-content:space-between;
- align-items:center;background:#06120c;
- border-bottom:1px solid #123326;
-}
-.logo{font:bold 22px Arial;color:#18dc91}
-.menu{font-size:25px;color:#18dc91}
-.hero{padding:45px 15px 30px}
-.panda{font-size:70px}
-h1{font-size:clamp(42px,9vw,65px);margin:10px 0}
-h1 span{color:#17dc91}
-.tagline{font-size:19px;font-weight:bold}
-.tagline span{color:#17dc91}
-.telegram{
- margin:15px 18px 40px;padding:16px;
- border:1px solid #176078;border-radius:20px;
- background:#111918;display:flex;
- align-items:center;justify-content:space-between;
- gap:10px;text-align:left;
-}
-.telegram small{color:#aaa}
-.join{
- background:#22a9e8;color:white;
- text-decoration:none;padding:11px 18px;
- border-radius:25px;font:bold 13px Arial;
-}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:16px;padding:0 18px;
-}
-.card{
- background:#0d1511;border:1px solid #202b24;
- border-radius:23px;padding:22px 8px;
- text-decoration:none;color:white;
- min-height:180px;display:flex;
- flex-direction:column;align-items:center;
- justify-content:center;gap:18px;
-}
-.card:hover{border-color:#17dc91}
-.icon{
- width:88px;height:88px;border:2px solid #13d8a0;
- border-radius:20px;background:#101d17;
- display:grid;place-items:center;
- color:#18dc91;font:bold 28px Arial;
-}
-.card strong{font-size:16px}
-footer{padding:35px;color:#aaa;font-size:13px}
-@media(min-width:700px){
- .grid{grid-template-columns:repeat(3,1fr);max-width:900px;margin:auto}
-}
+:root{--bg:#020906;--panel:#0c1310;--line:#1c2923;--green:#12d889;--mint:#50e5b0;--white:#f5f5f2;--muted:#a8b0aa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 22%,#082218 0%,var(--bg) 48%);color:var(--white);font-family:Georgia,"Times New Roman",serif}
+header{height:72px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #11231b;background:#030c08;position:sticky;top:0;z-index:5}
+.brand{font-family:Arial,sans-serif;font-weight:800;letter-spacing:.5px;color:#fff;text-decoration:none;font-size:18px}.brand span{color:var(--green)}
+.menu{width:42px;height:42px;border:1px solid #07533b;border-radius:13px;background:#07140e;color:var(--green);font-size:23px;cursor:pointer}
+nav{display:none;position:absolute;right:18px;top:64px;background:#0d1711;border:1px solid var(--line);padding:14px;border-radius:12px;min-width:180px}nav.open{display:grid;gap:12px}nav a{color:white;text-decoration:none;font-family:Arial,sans-serif;font-size:14px}
+main{max-width:980px;margin:auto;padding:48px 18px 65px}.hero{text-align:center;padding:20px 0 30px}.panda{font-family:system-ui;font-size:66px;line-height:1.2;filter:drop-shadow(0 8px 20px #000)}
+h1{font-size:clamp(42px,8vw,64px);line-height:1.03;margin:12px 0 24px;font-weight:800;letter-spacing:-1.5px}h1 span{color:var(--green)}.tagline{font-size:clamp(17px,3vw,21px);font-weight:bold;letter-spacing:.2px}.tagline span{color:var(--mint)}
+.telegram{margin:0 auto 44px;max-width:760px;border:1px solid #15516a;border-radius:20px;background:#111719;display:flex;align-items:center;gap:14px;padding:12px 18px;box-shadow:0 8px 28px #001a14}.tgicon{height:42px;width:42px;border-radius:50%;display:grid;place-items:center;background:#102a35;color:#24b6ef;font:24px Arial;border:1px solid #17516a}.tgcopy{flex:1;text-align:left}.tgcopy strong{font-size:15px}.tgcopy small{display:block;color:var(--muted);font-size:13px;margin-top:4px}.join{border:0;border-radius:22px;background:#25a9e8;color:#fff;padding:10px 20px;font-weight:bold;text-decoration:none;font: bold 13px Arial}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{min-height:180px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#0e1712,#0b100e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:22px 12px;color:white;text-decoration:none;transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-3px);border-color:#0bbd83}.logo{width:90px;height:90px;border-radius:20px;border:2px solid var(--accent,#0bd7a0);display:grid;place-items:center;background:linear-gradient(145deg,#18221d,#070b09);font:800 35px Arial;color:var(--accent,#0bd7a0);box-shadow:inset 0 0 18px #0008}.card:nth-child(3n+1) .logo{--accent:#b7c5ce}.card:nth-child(3n+2) .logo{--accent:#00d6c8}.card:nth-child(3n) .logo{--accent:#ff4b5e}.card strong{font-size:17px;text-align:center}.foot{text-align:center;color:#77837b;font:12px Arial;margin-top:38px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card{min-height:205px}main{padding-top:55px}}
+@media(max-width:380px){.grid{gap:12px}.card{min-height:155px;border-radius:19px}.logo{width:76px;height:76px;font-size:29px}.card strong{font-size:15px}.telegram{padding:10px}.tgcopy small{font-size:11px}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">STUDY PANDA 🐼</div>
- <div class="menu">☰</div>
+  <a class="brand" href="#">STUDY <span>PANDA 🐼</span></a>
+  <button class="menu" aria-label="Open menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+  <nav><a href="#home">Home</a><a href="#platforms">Study Platforms</a><a href="#telegram">Telegram</a></nav>
 </header>
-
-<section class="hero">
- <div class="panda">🐼</div>
- <h1>Welcome to<br><span>Study Panda</span></h1>
- <p class="tagline">Education Must Be <span>Free</span> For Everyone</p>
-</section>
-
-<section class="telegram">
- <div>
-  <b>✈ Join Official Telegram</b><br>
-  <small>● Free Study Materials & Updates</small>
- </div>
- <a class="join" href="https://t.me/">JOIN</a>
-</section>
-
-<section class="grid" id="platforms">
-
-<a class="card" href="#">
- <div class="icon">PW</div><strong>Physics Wallah</strong>
-</a>
-
-<a class="card" href="#">
- <div class="icon">➤</div><strong>Next Toppers</strong>
-</a>
-
-<a class="card" href="#">
- <div class="icon">MJ</div><strong>Mission JEET</strong>
-</a>
-
-<a class="card" href="#">
- <div class="icon">S&F</div><strong>Science & Fun</strong>
-</a>
-
-<a class="card" href="#">
- <div class="icon">MS</div><strong>Master Sahab</strong>
-</a>
-
-<a class="card" href="#">
- <div class="icon">V</div><strong>Vibrant</strong>
-</a>
-
-<a class="card" href="#">
- <div class="icon">PB</div><strong>Panda Books</strong>
-</a>
-
-<a class="card" href="#">
- <div class="icon">U</div><strong>Unacademy</strong>
-</a>
-
-<a class="card" href="#">
- <div class="icon">RWA</div><strong>RWA</strong>
-</a>
-
-<a class="card" href="#">
- <div class="icon">E</div><strong>Exampur</strong>
-</a>
-
-<a class="card" href="#">
- <div class="icon">CDS</div><strong>CDS Journey</strong>
-</a>
-
-<a class="card" href="#">
- <div class="icon">IAS</div><strong>Sarthi IAS</strong>
-</a>
-
-<a class="card" href="#">
- <div class="icon">CW</div><strong>Careerwill</strong>
-</a>
-
-</section>
-
-<footer>
- © 2026 STUDY PANDA 🐼<br>
-Education Must Be Free For Everyone
-</footer>
-
+<main id="home">
+  <section class="hero">
+    <div class="panda">🐼</div>
+    <h1>Welcome to<br><span>Study Panda</span></h1>
+    <p class="tagline">Education Must Be <span>Free</span> For Everyone</p>
+  </section>
+  <section class="telegram" id="telegram">
+    <div class="tgicon">➤</div>
+    <div class="tgcopy"><strong>Join Official Telegram</strong><small>● &nbsp;Study Updates • Free Resources</small></div>
+    <a class="join" href="#" onclick="alert('Add your official Telegram invite link in index.html');return false">JOIN</a>
+  </section>
+  <section class="grid" id="platforms" aria-label="Study platforms">
+    <a class="card" href="#"><div class="logo">PW</div><strong>Physics Wallah</strong></a>
+    <a class="card" href="#"><div class="logo">➤</div><strong>Next Toppers</strong></a>
+    <a class="card" href="#"><div class="logo">MJ</div><strong>Mission JEET</strong></a>
+    <a class="card" href="#"><div class="logo">PA</div><strong>Parmar Academy</strong></a>
+    <a class="card" href="#"><div class="logo">SW</div><strong>Selection Way</strong></a>
+    <a class="card" href="#"><div class="logo">VG</div><strong>Vidyagram</strong></a>
+    <a class="card" href="#"><div class="logo">PB</div><strong>Panda Books</strong></a>
+    <a class="card" href="#"><div class="logo">U</div><strong>Unacademy</strong></a>
+    <a class="card" href="#"><div class="logo">RWA</div><strong>RWA</strong></a>
+    <a class="card" href="#"><div class="logo">E</div><strong>Exampur</strong></a>
+    <a class="card" href="#"><div class="logo">PM</div><strong>Panda Mock</strong></a>
+    <a class="card" href="#"><div class="logo">IAS</div><strong>Sarthi IAS</strong></a>
+    <a class="card" href="#"><div class="logo">CW</div><strong>Careerwill</strong></a>
+  </section>
+  <p class="foot">© 2026 Study Panda • Education Must Be Free For Everyone</p>
+</main>
 </body>
 </html>
