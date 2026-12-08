@@ -1,597 +1,137 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Study Orbit | Learn Practice Grow</title>
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-:root{
- --navy:#061638;
- --blue:#0b2c65;
- --yellow:#ffc900;
- --light:#f2f6ff;
- --text:#071638;
-}
-
-body{
- font-family:Arial,sans-serif;
- background:var(--light);
- color:var(--text);
- overflow-x:hidden;
-}
-
-header{
- background:var(--navy);
- color:white;
- padding:15px 4%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
- position:sticky;
- top:0;
- z-index:100;
- box-shadow:0 4px 15px #00102c40;
-}
-
-.logo{
- display:flex;
- align-items:center;
- gap:10px;
- font-size:25px;
- font-weight:900;
- white-space:nowrap;
-}
-
-.logo span{color:var(--yellow)}
-.logo small{
- display:block;
- font-size:10px;
- letter-spacing:2px;
- color:white;
- margin-top:4px;
-}
-
-nav{
- display:flex;
- align-items:center;
- gap:24px;
-}
-
-nav a{
- color:white;
- text-decoration:none;
- font-size:14px;
- font-weight:bold;
-}
-
-nav a:hover{color:var(--yellow)}
-
-.nav-buttons{
- display:flex;
- gap:10px;
-}
-
-.btn{
- padding:12px 20px;
- border-radius:30px;
- border:none;
- font-weight:bold;
- cursor:pointer;
- text-decoration:none;
- display:inline-block;
-}
-
-.yellow{
- background:var(--yellow);
- color:#071638;
-}
-
-.outline{
- border:1px solid white;
- color:white;
- background:transparent;
-}
-
-.menu-btn{
- display:none;
- background:none;
- border:none;
- color:white;
- font-size:27px;
- cursor:pointer;
-}
-
-.hero{
- min-height:490px;
- padding:55px 6%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:25px;
- background:
- radial-gradient(circle at 80% 40%,#1765c5 0%,#0a2c68 30%,transparent 55%),
- linear-gradient(120deg,#eaf1ff,#dbe9ff);
- overflow:hidden;
-}
-
-.hero-content{width:58%;z-index:2}
-
-.tag{
- display:inline-block;
- background:var(--yellow);
- padding:10px 20px;
- border-radius:30px;
- font-weight:bold;
- margin-bottom:20px;
-}
-
-.hero h1{
- font-size:clamp(43px,6vw,76px);
- line-height:1.05;
- font-weight:900;
- color:var(--navy);
-}
-
-.hero h1 span{color:#efa900}
-
-.hero h2{
- font-size:28px;
- margin:15px 0;
-}
-
-.hero p{
- font-size:17px;
- line-height:1.7;
- max-width:550px;
- margin-bottom:25px;
-}
-
-.hero-buttons{
- display:flex;
- flex-wrap:wrap;
- gap:12px;
-}
-
-.hero-art{
- width:38%;
- min-height:310px;
- display:flex;
- align-items:center;
- justify-content:center;
- position:relative;
-}
-
-.orbit{
- width:280px;
- height:280px;
- border:7px solid var(--yellow);
- border-radius:50%;
- display:flex;
- align-items:center;
- justify-content:center;
- box-shadow:0 0 35px #ffc90070;
-}
-
-.panda{
- font-size:150px;
- filter:drop-shadow(0 15px 12px #00102c50);
-}
-
-.stats{
- background:white;
- margin:-2px 4% 25px;
- padding:22px 10px;
- border-radius:22px;
- display:grid;
- grid-template-columns:repeat(4,1fr);
- box-shadow:0 8px 25px #142e5a15;
- position:relative;
- z-index:5;
-}
-
-.stat{
- text-align:center;
- padding:8px;
- border-right:1px solid #dce2ed;
-}
-
-.stat:last-child{border:0}
-.stat b{font-size:17px;display:block;margin:7px 0}
-.stat span{font-size:13px;color:#59657a}
-
-.courses{
- padding:40px 4%;
-}
-
-.section-title{
- text-align:center;
- margin-bottom:35px;
-}
-
-.section-title small{
- background:#ffdf57;
- padding:8px 17px;
- border-radius:20px;
- font-weight:bold;
-}
-
-.section-title h2{
- font-size:36px;
- margin:18px 0 10px;
- color:var(--navy);
-}
-
-.section-title p{color:#647087}
-
-.course-grid{
- display:grid;
- grid-template-columns:repeat(5,1fr);
- gap:18px;
-}
-
-.course-card{
- text-align:center;
- padding:25px 12px;
- border-radius:20px;
- min-height:190px;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:12px;
- transition:.3s;
- text-decoration:none;
- color:var(--text);
- border:1px solid #dce5f5;
-}
-
-.course-card:hover{
- transform:translateY(-7px);
- box-shadow:0 12px 25px #102b571c;
-}
-
-.course-icon{
- font-size:43px;
-}
-
-.course-card h3{font-size:17px}
-.course-card p{font-size:12px;color:#526078}
-
-.c1{background:#e5edff}
-.c2{background:#dff8ed}
-.c3{background:#f1e6ff}
-.c4{background:#fff0d8}
-.c5{background:#ffe5ed}
-
-.banner{
- margin:30px 4%;
- padding:35px 25px;
- border-radius:22px;
- background:linear-gradient(110deg,#061638,#10468f);
- color:white;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
-}
-
-.banner h2{font-size:25px}
-.banner span{color:var(--yellow)}
-
-.resources{
- padding:45px 4%;
-}
-
-.resource-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:20px;
-}
-
-.resource{
- background:white;
- padding:25px;
- border-radius:18px;
- box-shadow:0 5px 20px #142e5a10;
-}
-
-.resource .emoji{font-size:35px}
-.resource h3{margin:12px 0}
-.resource p{color:#647087;line-height:1.6;font-size:14px}
-
-.resource a{
- display:inline-block;
- margin-top:15px;
- color:#0751aa;
- font-weight:bold;
- text-decoration:none;
-}
-
-.search-area{
- max-width:600px;
- margin:25px auto 0;
- display:flex;
- background:white;
- border:2px solid var(--yellow);
- border-radius:40px;
- padding:5px;
-}
-
-.search-area input{
- flex:1;
- min-width:0;
- border:0;
- outline:0;
- padding:12px 15px;
- border-radius:30px;
- font-size:15px;
-}
-
-.search-area button{
- border:0;
- background:var(--yellow);
- border-radius:30px;
- padding:12px 22px;
- font-weight:bold;
- cursor:pointer;
-}
-
-footer{
- background:#061638;
- color:white;
- text-align:center;
- padding:35px 15px;
- line-height:1.9;
-}
-
-footer span{color:var(--yellow)}
-
-@media(max-width:900px){
- .course-grid{grid-template-columns:repeat(3,1fr)}
- nav{gap:12px}
- .hero h1{font-size:50px}
-}
-
-@media(max-width:650px){
- header{padding:13px 4%}
- .logo{font-size:20px}
- .menu-btn{display:block}
- nav{
-  display:none;
-  position:absolute;
-  top:65px;
-  left:0;
-  width:100%;
-  background:#061638;
-  padding:20px;
-  flex-direction:column;
-  align-items:flex-start;
- }
- nav.show{display:flex}
- .nav-buttons{display:none}
- .hero{
-  flex-direction:column;
-  text-align:center;
-  padding:45px 5% 30px;
- }
- .hero-content{width:100%}
- .hero h1{font-size:46px}
- .hero h2{font-size:23px}
- .hero p{font-size:15px}
- .hero-buttons{justify-content:center}
- .hero-art{width:100%;min-height:240px}
- .orbit{width:220px;height:220px}
- .panda{font-size:120px}
- .stats{grid-template-columns:repeat(2,1fr);margin:0 4% 20px}
- .stat:nth-child(2){border-right:0}
- .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid #dce2ed}
- .course-grid{grid-template-columns:repeat(2,1fr);gap:12px}
- .course-card{min-height:160px;padding:15px 7px}
- .section-title h2{font-size:29px}
- .banner{flex-direction:column;text-align:center}
- .resource-grid{grid-template-columns:1fr}
-}
-
-@media(max-width:360px){
- .course-grid{grid-template-columns:1fr}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071b45" />
+  <meta name="description" content="Study Orbit — Learn, Practice, Grow. Study resources, courses and mock tests in one place." />
+  <title>Study Orbit | Learn • Practice • Grow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Study Orbit home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" role="img">
+          <circle cx="25" cy="25" r="17" fill="#111a2e"/><circle cx="75" cy="25" r="17" fill="#111a2e"/>
+          <ellipse cx="50" cy="53" rx="39" ry="36" fill="#fff" stroke="#d9e5ff" stroke-width="2"/>
+          <ellipse cx="35" cy="49" rx="10" ry="14" fill="#111a2e" transform="rotate(25 35 49)"/>
+          <ellipse cx="65" cy="49" rx="10" ry="14" fill="#111a2e" transform="rotate(-25 65 49)"/>
+          <circle cx="37" cy="49" r="3.5" fill="#fff"/><circle cx="63" cy="49" r="3.5" fill="#fff"/>
+          <ellipse cx="50" cy="65" rx="8" ry="5" fill="#111a2e"/><path d="M50 69 Q44 77 38 71 M50 69 Q56 77 62 71" fill="none" stroke="#111a2e" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M20 20 L50 3 L80 20 L75 24 L25 24Z" fill="#ffc400" stroke="#fff" stroke-width="2"/>
+          <path d="M50 3 V0" stroke="#ffc400" stroke-width="3"/>
+        </svg>
+      </span>
+      <span class="brand-copy"><strong>Study <em>Orbit</em></strong><small>LEARN • PRACTICE • GROW</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a class="active" href="#home">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#resources">Study Material</a>
+      <a href="#tests">Mock Tests</a>
+      <a href="#community">Discussion</a>
+      <a href="#about">About</a>
+      <a class="mobile-login" href="#login">Login</a>
+    </nav>
+    <a class="login-btn" href="#login">Login <span>↗</span></a>
+  </header>
 
-<header>
- <div class="logo">
-  🐼
-  <div>Study <span>Orbit</span>
-   <small>LEARN • PRACTICE • GROW</small>
-  </div>
- </div>
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow"><span>🚀</span> YOUR LEARNING PARTNER</span>
+        <h1>Study <span>Orbit</span><b class="sparkle">✦</b></h1>
+        <h2>Learn <i>•</i> Practice <i>•</i> Grow</h2>
+        <p>Smart study. Better preparation. Bright future. Get quality study resources, practice tests and guidance — all in one place.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#courses">▶ Start Learning</a>
+          <a class="btn btn-outline" href="#resources">▤ Explore Resources</a>
+        </div>
+        <form class="search-bar" id="searchForm">
+          <span>⌕</span><input id="siteSearch" type="search" placeholder="Search courses or study material..." aria-label="Search courses or study material" />
+          <button type="submit">Search</button>
+        </form>
+      </div>
+      <div class="hero-art" aria-label="Study mascot illustration">
+        <div class="planet"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="star star-a">✦</div><div class="star star-b">✧</div><div class="star star-c">✦</div>
+        <div class="mascot">
+          <div class="cap"><span></span></div>
+          <div class="ears"><i></i><i></i></div>
+          <div class="panda-face">
+            <div class="eye-patch left"><b></b></div><div class="eye-patch right"><b></b></div>
+            <div class="nose"></div><div class="mouth"></div><div class="cheek c1"></div><div class="cheek c2"></div>
+          </div>
+          <div class="panda-body"><div class="book"><strong>Study<br><em>Orbit</em></strong><small>✦</small></div></div>
+        </div>
+        <div class="floating-book">📖</div><div class="floating-bulb">💡</div>
+        <div class="art-caption">DREAM BIG. STUDY SMART.</div>
+      </div>
+    </section>
 
- <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <section class="benefits section-wrap" aria-label="Study Orbit benefits">
+      <article><span class="benefit-icon">🎓</span><div><strong>Quality Content</strong><small>Well-curated study material</small></div></article>
+      <article><span class="benefit-icon yellow">ϟ</span><div><strong>Regular Updates</strong><small>Always stay ahead</small></div></article>
+      <article><span class="benefit-icon">☑</span><div><strong>Practice Tests</strong><small>Boost your preparation</small></div></article>
+      <article><span class="benefit-icon">👥</span><div><strong>Active Community</strong><small>Learn together, grow together</small></div></article>
+    </section>
 
- <nav id="nav">
-  <a href="#home">🏠 Home</a>
-  <a href="#courses">Courses</a>
-  <a href="#resources">Study Material</a>
-  <a href="#resources">Mock Tests</a>
-  <a href="#community">Discussion</a>
-  <a href="#about">About</a>
- </nav>
+    <section class="courses section-wrap" id="courses">
+      <div class="section-heading">
+        <span class="eyebrow small">OUR COURSES</span>
+        <h2>Explore Popular <span>Courses</span></h2>
+        <p>Choose your learning path and take the next step toward your goals.</p>
+      </div>
+      <div class="course-grid" id="courseGrid">
+        <a class="course-card blue searchable" href="#resources" data-search="competitive exams upsc ssc railway banking"><span class="course-icon">🏛️</span><h3>Competitive Exams</h3><p>UPSC • SSC • Railway • Banking</p><b>Explore <span>→</span></b></a>
+        <a class="course-card green searchable" href="#resources" data-search="academic studies school class 6 12"><span class="course-icon">🎓</span><h3>Academic Studies</h3><p>Class 6 to 12 &amp; beyond</p><b>Explore <span>→</span></b></a>
+        <a class="course-card violet searchable" href="#resources" data-search="coding technology python web development"><span class="course-icon">💻</span><h3>Coding &amp; Tech</h3><p>Python • Web Dev • More</p><b>Explore <span>→</span></b></a>
+        <a class="course-card yellow searchable" href="#resources" data-search="skill development dsa excel soft skills"><span class="course-icon">📈</span><h3>Skill Development</h3><p>DSA • Excel • Soft Skills</p><b>Explore <span>→</span></b></a>
+        <a class="course-card pink searchable" href="#resources" data-search="general knowledge current affairs"><span class="course-icon">🧠</span><h3>General Knowledge</h3><p>GK • Current Affairs</p><b>Explore <span>→</span></b></a>
+      </div>
+    </section>
 
- <div class="nav-buttons">
-  <a href="#courses" class="btn outline">Login</a>
-  <a href="#courses" class="btn yellow">🚀 Sign Up</a>
- </div>
-</header>
+    <section class="cta section-wrap" id="community">
+      <div><span>🏆</span><h2>Let's build a smarter you with <em>Study Orbit!</em></h2><p>Keep learning. Keep moving forward.</p></div>
+      <a class="btn btn-primary" href="#resources">🚀 Start Learning Now <span>→</span></a>
+    </section>
 
-<section class="hero" id="home">
- <div class="hero-content">
-  <div class="tag">🚀 Your Learning Partner</div>
+    <section class="resources section-wrap" id="resources">
+      <div class="section-heading">
+        <span class="eyebrow small">LEARNING ZONE</span>
+        <h2>Study <span>Resources</span></h2>
+        <p>Your preparation starts here.</p>
+      </div>
+      <div class="resource-grid">
+        <article class="resource-card searchable" data-search="study materials notes pdf books">
+          <span>📚</span><h3>Study Materials</h3><p>Find notes and learning resources for your preparation.</p><a href="#login">Explore resources →</a>
+        </article>
+        <article class="resource-card searchable" data-search="mock tests practice questions exam">
+          <span>📝</span><h3>Mock Tests</h3><p>Practice questions and track your learning progress.</p><a href="#tests">Start practice →</a>
+        </article>
+        <article class="resource-card searchable" data-search="learning updates announcements current affairs">
+          <span>🎯</span><h3>Learning Updates</h3><p>Stay updated with new courses and educational content.</p><a href="#community">View updates →</a>
+        </article>
+      </div>
+    </section>
 
-  <h1>Study <span>Orbit ✨</span></h1>
+    <section class="bottom-banner section-wrap" id="tests">
+      <div><span>✦</span><h2>Your next chapter starts today.</h2><p>Dream big • Prepare smart • Achieve more</p></div>
+      <a class="btn btn-primary" href="#courses">Explore courses →</a>
+    </section>
+  </main>
 
-  <h2>Learn • Practice • Grow</h2>
-
-  <p>
-   Smart Study. Better Preparation. Bright Future.
-   Get the best study resources, practice tests
-   and expert guidance — all in one place!
-  </p>
-
-  <div class="hero-buttons">
-   <a href="#courses" class="btn yellow">▶ Start Learning</a>
-   <a href="#courses" class="btn outline" style="color:#061638;border-color:#061638">
-    📚 Explore Courses
-   </a>
-  </div>
-
-  <div class="search-area">
-   <input id="search" type="text" placeholder="🔍 Search courses or study material...">
-   <button onclick="searchCourses()">Search</button>
-  </div>
- </div>
-
- <div class="hero-art">
-  <div class="orbit">
-   <div class="panda">🐼</div>
-  </div>
- </div>
-</section>
-
-<div class="stats">
- <div class="stat">
-  <div style="font-size:30px">🎓</div>
-  <b>Expert Content</b>
-  <span>Curated by Experts</span>
- </div>
-
- <div class="stat">
-  <div style="font-size:30px">⚡</div>
-  <b>Regular Updates</b>
-  <span>Always Stay Ahead</span>
- </div>
-
- <div class="stat">
-  <div style="font-size:30px">✅</div>
-  <b>Free & Premium</b>
-  <span>Learn Your Way</span>
- </div>
-
- <div class="stat">
-  <div style="font-size:30px">👥</div>
-  <b>Active Community</b>
-  <span>Ask • Discuss • Grow</span>
- </div>
-</div>
-
-<section class="courses" id="courses">
- <div class="section-title">
-  <small>OUR COURSES</small>
-  <h2>Explore Popular Courses</h2>
-  <p>Everything you need for your preparation!</p>
- </div>
-
- <div class="course-grid" id="courseGrid">
-
-  <a href="#resources" class="course-card c1">
-   <div class="course-icon">🏛️</div>
-   <h3>Competitive Exams</h3>
-   <p>UPSC • SSC • Railway & More</p>
-  </a>
-
-  <a href="#resources" class="course-card c2">
-   <div class="course-icon">🎓</div>
-   <h3>Academic Studies</h3>
-   <p>Class 6 to 12 & Beyond</p>
-  </a>
-
-  <a href="#resources" class="course-card c3">
-   <div class="course-icon">💻</div>
-   <h3>Coding & Tech</h3>
-   <p>Python • Web Dev • More</p>
-  </a>
-
-  <a href="#resources" class="course-card c4">
-   <div class="course-icon">📈</div>
-   <h3>Skill Development</h3>
-   <p>DSA • Excel • Soft Skills</p>
-  </a>
-
-  <a href="#resources" class="course-card c5">
-   <div class="course-icon">🧠</div>
-   <h3>General Knowledge</h3>
-   <p>GK • Current Affairs</p>
-  </a>
-
- </div>
-</section>
-
-<section class="banner">
- <h2>🏆 Let's Build a Smarter You with <span>Study Orbit!</span></h2>
- <a href="#courses" class="btn yellow">🚀 Start Learning Now →</a>
-</section>
-
-<section class="resources" id="resources">
- <div class="section-title">
-  <small>LEARNING ZONE</small>
-  <h2>Study Resources</h2>
-  <p>Your preparation starts here.</p>
- </div>
-
- <div class="resource-grid">
-  <div class="resource">
-   <div class="emoji">📚</div>
-   <h3>Study Materials</h3>
-   <p>Find notes and learning resources for your preparation.</p>
-   <a href="#courses">Explore →</a>
-  </div>
-
-  <div class="resource">
-   <div class="emoji">📝</div>
-   <h3>Mock Tests</h3>
-   <p>Practice questions and improve your exam preparation.</p>
-   <a href="#courses">Start Practice →</a>
-  </div>
-
-  <div class="resource">
-   <div class="emoji">🎯</div>
-   <h3>Learning Updates</h3>
-   <p>Stay updated with new courses and educational content.</p>
-   <a href="#community">Explore →</a>
-  </div>
- </div>
-</section>
-
-<footer id="about">
- <h2>🐼 STUDY <span>ORBIT</span></h2>
- <p>Learn • Practice • Grow</p>
- <p>Education Must Be Free For Everyone</p>
- <p id="community">© 2026 Study Orbit. All Rights Reserved.</p>
-</footer>
-
-<script>
-function toggleMenu(){
- document.getElementById("nav").classList.toggle("show");
-}
-
-function searchCourses(){
- const value=document.getElementById("search").value.toLowerCase();
- const cards=document.querySelectorAll(".course-card");
-
- cards.forEach(card=>{
-  card.style.display=card.innerText.toLowerCase().includes(value)
-   ? "flex":"none";
- });
-
- document.getElementById("courses").scrollIntoView({behavior:"smooth"});
-}
-</script>
-
+  <footer id="about">
+    <a class="footer-brand" href="#home">🐼 <strong>STUDY <em>ORBIT</em></strong></a>
+    <p>Learn • Practice • Grow</p>
+    <small>© <span id="year"></span> Study Orbit. Keep learning, keep growing.</small>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
 </body>
 </html>
