@@ -5,218 +5,135 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#081326">
-<meta name="description" content="Study Orbit - Learn, Practice and Grow. Your Universe of Learning.">
-<title>Study Orbit | Premium Learning Universe</title>
-
+<meta name="description" content="Study Orbit - Learn, Practice and Grow">
+<title>Study Orbit | Learning Universe</title>
 <style>
-:root{
- --bg:#081326;--bg2:#0d1c35;--card:rgba(19,36,63,.88);
- --text:#f5f7ff;--muted:#aab8d0;--gold:#f5c75e;
- --gold2:#ffe6a0;--blue:#58a6ff;--border:rgba(255,255,255,.1);
- --shadow:0 15px 45px rgba(0,0,0,.25);--green:#36d6a0;
-}
-body.light{
- --bg:#f2f5fb;--bg2:#e8eef9;--card:rgba(255,255,255,.94);
- --text:#17243c;--muted:#68758d;--border:rgba(20,40,80,.12);
- --shadow:0 12px 35px rgba(30,50,90,.1);
- --gold:#b77b08;--gold2:#e4a92d;--blue:#286ac7;
-}
+:root{--bg:#081326;--bg2:#0d1c35;--card:#13243f;--text:#f5f7ff;--muted:#aab8d0;--gold:#f5c75e;--blue:#58a6ff;--border:rgba(255,255,255,.1);--green:#36d6a0}
+body.light{--bg:#f2f5fb;--bg2:#e8eef9;--card:#fff;--text:#17243c;--muted:#68758d;--border:rgba(20,40,80,.12);--gold:#b77b08;--blue:#286ac7}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{
- font-family:Arial,sans-serif;
- background:radial-gradient(ellipse at 10% 0%,#142b50 0%,transparent 38%),
- radial-gradient(ellipse at 90% 30%,#172b45 0%,transparent 35%),var(--bg);
- color:var(--text);line-height:1.6;transition:.3s;overflow-x:hidden;
-}
-body.light{background:var(--bg)}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:.3s}
 a{text-decoration:none;color:inherit}
 button,input{font:inherit}
 button{cursor:pointer;border:0}
 .container{width:min(1160px,92%);margin:auto}
-header{
- position:sticky;top:0;z-index:50;background:rgba(8,19,38,.9);
- backdrop-filter:blur(18px);border-bottom:1px solid var(--border);
-}
-body.light header{background:rgba(255,255,255,.9)}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-size:23px;font-weight:950;color:var(--gold)}
-.logo span{color:var(--text)}
-.navlinks{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.navlinks a{font-size:13px;font-weight:800;color:var(--muted)}
+header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:10px 0}
+.logo{font-size:22px;font-weight:950;color:var(--gold)}
+.navlinks{display:flex;gap:16px;flex-wrap:wrap}
+.navlinks a{font-size:13px;font-weight:bold;color:var(--muted)}
 .navlinks a:hover{color:var(--gold)}
-.nav-actions{display:flex;gap:8px}
-.small-btn{padding:9px 12px;border-radius:11px;background:var(--card);color:var(--text);border:1px solid var(--border)}
-.hero{
- min-height:570px;padding:85px 0 75px;display:flex;align-items:center;
- text-align:center;position:relative;overflow:hidden;
- background:radial-gradient(circle at 50% 45%,rgba(245,199,94,.13),transparent 35%),
- radial-gradient(circle at 15% 15%,rgba(54,130,255,.13),transparent 35%);
-}
-.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(245,199,94,.15);border-radius:50%;pointer-events:none}
-.hero:before{width:450px;height:450px;top:35px;left:-180px}
-.hero:after{width:550px;height:550px;bottom:-300px;right:-180px}
-.hero-inner{position:relative;z-index:2;width:100%}
-.hero-tag{
- display:inline-block;padding:8px 17px;border-radius:30px;
- border:1px solid rgba(245,199,94,.35);background:rgba(245,199,94,.08);
- color:var(--gold);font-size:12px;font-weight:900;letter-spacing:1.5px;margin-bottom:18px;
-}
-.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.12;margin-bottom:16px;font-weight:950}
-.gradient{background:linear-gradient(90deg,#f5c75e,#fff0b5,#e6a82e);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:680px;margin:0 auto 23px;color:var(--muted);font-size:16px}
-.panda{font-size:90px;display:block;margin:10px auto 12px;filter:drop-shadow(0 12px 22px rgba(245,199,94,.2));animation:float 3s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
-@keyframes glow{0%,100%{box-shadow:0 0 12px rgba(245,199,94,.12)}50%{box-shadow:0 0 28px rgba(245,199,94,.3)}}
-.orbit-line{width:190px;height:35px;border:2px solid rgba(245,199,94,.55);border-radius:50%;margin:-12px auto 20px;transform:rotate(-12deg)}
-.search-wrap{max-width:590px;margin:auto;display:flex;gap:9px}
-.search-wrap input{flex:1;min-width:0;padding:15px 18px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);outline:none}
-.primary-btn,.action-btn{padding:13px 19px;border-radius:12px;background:linear-gradient(135deg,#f5c75e,#d89a28);color:#152039;font-weight:900;box-shadow:0 6px 20px rgba(245,199,94,.18);transition:.25s}
-.primary-btn:hover,.action-btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
-.hero-note{font-size:12px!important;margin-top:13px!important}
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:-25px;position:relative;z-index:3}
-.feature{background:var(--card);backdrop-filter:blur(15px);padding:19px 12px;text-align:center;border-radius:17px;border:1px solid var(--border);box-shadow:var(--shadow);transition:.3s}
-.feature:hover{transform:translateY(-6px);border-color:var(--gold)}
-.feature span{font-size:26px;display:block}
-.feature b{font-size:14px}
-section{padding:70px 0}
-.section-head{text-align:center;margin-bottom:30px}
-.section-head h2{font-size:clamp(25px,4vw,36px);margin-bottom:7px}
+.small-btn{padding:9px 12px;border-radius:10px;background:var(--card);color:var(--text);border:1px solid var(--border)}
+.hero{text-align:center;padding:75px 0;background:radial-gradient(circle at center,rgba(245,199,94,.12),transparent 55%)}
+.hero-tag{display:inline-block;padding:7px 15px;border-radius:30px;border:1px solid var(--gold);color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:1px}
+.panda{font-size:82px;display:block;margin:15px}
+.hero h1{font-size:clamp(38px,7vw,70px);line-height:1.1}
+.gradient{background:linear-gradient(90deg,#f5c75e,#fff0b5,#e6a82e);background-clip:text;color:transparent}
+.hero p{max-width:680px;margin:15px auto;color:var(--muted)}
+.search-wrap{max-width:590px;margin:22px auto;display:flex;gap:9px}
+.search-wrap input{flex:1;min-width:0;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+.primary-btn,.action-btn{padding:12px 17px;border-radius:11px;background:var(--gold);color:#152039;font-weight:900}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:-20px}
+.feature,.course,.resource,.tool-card,.stat,.telegram{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:18px;box-shadow:0 10px 30px #0002}
+.feature{text-align:center}
+.feature span{display:block;font-size:26px}
+section{padding:65px 0}
+.section-head{text-align:center;margin-bottom:28px}
+.section-head h2{font-size:clamp(25px,4vw,35px)}
 .section-head p{color:var(--muted);font-size:14px}
-.gold-line{height:3px;width:65px;background:var(--gold);margin:13px auto;border-radius:5px}
-.course-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.course{
- position:relative;display:block;background:var(--card);border:1px solid var(--border);
- border-radius:19px;padding:22px 14px;text-align:center;box-shadow:var(--shadow);
- transition:.3s;min-height:205px;overflow:hidden;animation:cardIn .55s ease both;
-}
-@keyframes cardIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-.course:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,rgba(245,199,94,.1),transparent 55%);opacity:0;transition:.3s}
-.course:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.3)}
-.course:hover:before{opacity:1}
-.course>*{position:relative}
-.course-logo{width:65px;height:65px;object-fit:contain;border-radius:13px;margin:13px 0 8px;background:#fff;padding:3px}
-.course-emoji{font-size:48px;display:block;margin:12px 0 8px}
-.course h3{font-size:16px;margin-bottom:4px}
+.gold-line{width:60px;height:3px;background:var(--gold);margin:12px auto;border-radius:5px}
+.filter-wrap{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+.filter-btn{padding:9px 15px;border-radius:25px;background:var(--card);color:var(--text);border:1px solid var(--border);font-size:12px;font-weight:bold}
+.filter-btn.active{background:var(--gold);color:#152039}
+.course-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.course{position:relative;display:block;text-align:center;min-height:195px;transition:.25s;overflow:hidden}
+.course:hover{transform:translateY(-6px);border-color:var(--gold)}
+.course-logo{width:62px;height:62px;object-fit:contain;background:white;border-radius:12px;padding:3px;margin:14px 0 8px}
+.course-emoji{display:block;font-size:46px;margin:14px}
+.course h3{font-size:16px}
 .course p{font-size:12px;color:var(--muted)}
-.status{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:30px;font-size:9px;font-weight:900;letter-spacing:.3px}
-.status.live{background:#123b30;color:#6ee7b7}
-.status.soon{background:#473817;color:#ffdc83}
-body.light .status.live{background:#dcfce7;color:#15803d}
-body.light .status.soon{background:#fff3d6;color:#a16207}
-.card-status{position:absolute;top:11px;right:9px;z-index:2}
-.card-bottom{font-size:10px;font-weight:800;margin-top:10px;color:var(--muted)}
-.course.available .card-bottom{color:var(--green)}
-.course.coming .card-bottom{color:var(--gold)}
-.filter-wrap{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:25px}
-.filter-btn{padding:10px 16px;border-radius:30px;background:var(--card);color:var(--text);border:1px solid var(--border);font-size:12px;font-weight:900;transition:.2s}
-.filter-btn.active{background:var(--gold);color:#152039;border-color:var(--gold)}
-.cta{background:radial-gradient(circle at top right,rgba(255,255,255,.2),transparent 35%),linear-gradient(120deg,#142b50,#263c5c);padding:45px 25px;border-radius:25px;color:white;text-align:center;border:1px solid rgba(245,199,94,.35);box-shadow:var(--shadow);animation:glow 4s infinite}
-.cta h2{font-size:30px;color:#ffe4a0;margin-bottom:8px}
-.cta p{opacity:.9;margin-bottom:18px}
-.white-btn{display:inline-block;background:var(--gold);color:#152039;padding:12px 20px;border-radius:12px;font-weight:900}
-.resource-grid,.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.resource,.tool-card{padding:24px;background:var(--card);border:1px solid var(--border);border-radius:19px;box-shadow:var(--shadow);transition:.25s}
-.resource:hover,.tool-card:hover{transform:translateY(-5px);border-color:var(--gold)}
-.resource .emoji,.tool-card .emoji{font-size:34px}
-.resource h3,.tool-card h3{margin:8px 0}
+.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:9px;font-weight:900}
+.live{background:#123b30;color:#6ee7b7}
+.soon{background:#473817;color:#ffdc83}
+.card-status{position:absolute;top:9px;right:8px}
+.card-bottom{font-size:11px;font-weight:bold;margin-top:10px;color:var(--green)}
+.coming .card-bottom{color:var(--gold)}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.hidden{display:none!important}
+.cta{padding:42px 22px;text-align:center;border-radius:22px;background:linear-gradient(120deg,#142b50,#263c5c);border:1px solid var(--gold);color:white}
+.cta h2{color:#ffe4a0;font-size:28px}
+.cta p{margin:10px}
+.white-btn{display:inline-block;padding:12px 18px;background:var(--gold);color:#152039;border-radius:10px;font-weight:bold}
+.resource-grid,.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.resource .emoji,.tool-card .emoji{font-size:32px}
 .resource p,.tool-card p{font-size:13px;color:var(--muted)}
-.action-btn{display:inline-block;margin-top:13px;font-size:12px}
-.tool-card input{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);color:var(--text);margin-top:8px}
-.telegram{text-align:center;padding:38px 20px;background:var(--card);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow)}
-.telegram h2{margin-bottom:8px}
-.telegram p{color:var(--muted);margin-bottom:16px;font-size:14px}
-footer{background:#050d1b;color:#dbe3f5;padding:38px 0;text-align:center}
-footer p{font-size:12px;color:#aab5ca;margin-top:7px}
-.dashboard-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:18px;box-shadow:var(--shadow)}
+.resource h3,.tool-card h3{margin:7px 0}
+.action-btn{display:inline-block;margin-top:12px;font-size:12px}
+.tool-card input{width:100%;padding:10px;margin-top:8px;border:1px solid var(--border);border-radius:9px;background:var(--bg2);color:var(--text)}
+.dashboard-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
 .stat strong{display:block;font-size:28px;color:var(--gold)}
 .stat span{font-size:12px;color:var(--muted)}
+.notice{padding:11px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;margin:8px 0;font-size:13px}
 .progress-track{height:9px;border-radius:20px;background:var(--border);overflow:hidden;margin-top:10px}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));transition:.4s}
-.notice{padding:12px;background:var(--bg2);border-radius:12px;margin:9px 0;border:1px solid var(--border);font-size:13px}
-.modal{display:none;position:fixed;inset:0;z-index:100;background:#000b;padding:18px;align-items:center;justify-content:center}
-.modal.show{display:flex}
-.modal-box{width:min(650px,100%);max-height:88vh;overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:20px;padding:23px}
-.modal-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.close-btn{background:var(--bg2);color:var(--text);padding:8px 12px;border-radius:9px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-.tab-btn{padding:9px 14px;border-radius:10px;background:var(--bg2);color:var(--text);border:1px solid var(--border)}
-.tab-btn.active{background:var(--gold);color:#152039}
-.library-item{padding:14px;border:1px solid var(--border);border-radius:12px;margin:9px 0;display:flex;justify-content:space-between;gap:10px}
-.library-item small{color:var(--muted)}
-.library-item a{color:var(--gold);font-weight:800}
-.quiz-option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border-radius:10px;background:var(--bg2);color:var(--text);border:1px solid var(--border)}
-.quiz-option:hover{border-color:var(--gold)}
-.hidden{display:none!important}
-.empty{text-align:center;color:var(--muted);padding:20px}
-#toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);z-index:200;background:#17213b;color:white;padding:13px 19px;border-radius:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;text-align:center;width:max-content;max-width:90%}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-#assistantPanel{position:fixed;right:18px;bottom:85px;z-index:80;width:min(340px,calc(100% - 36px));background:var(--card);border:1px solid var(--gold);border-radius:18px;box-shadow:var(--shadow);padding:16px;display:none}
-#assistantPanel.show{display:block}
-#assistantMessages{height:190px;overflow:auto;background:var(--bg2);border-radius:12px;padding:10px;margin:12px 0;font-size:13px}
-.assistant-fab{position:fixed;right:18px;bottom:18px;z-index:81;width:59px;height:59px;border-radius:50%;background:linear-gradient(135deg,#f5c75e,#d89a28);color:#152039;font-size:27px;box-shadow:var(--shadow);animation:float 3s ease-in-out infinite}
-#assistantPanel input{width:100%;padding:10px;border:1px solid var(--border);border-radius:9px;background:var(--bg2);color:var(--text)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));transition:.3s}
 .badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.achievement{padding:14px;text-align:center;border:1px solid var(--border);border-radius:13px;background:var(--bg2);font-size:12px}
-.achievement span{font-size:25px;display:block}
+.achievement{padding:13px;text-align:center;border:1px solid var(--border);border-radius:12px;background:var(--bg2);font-size:12px}
+.achievement span{display:block;font-size:25px}
 .achievement.locked{opacity:.4;filter:grayscale(1)}
-#backTop{position:fixed;left:18px;bottom:20px;z-index:70;background:var(--gold);color:#152039;border-radius:50%;width:43px;height:43px;font-size:20px;display:none;box-shadow:var(--shadow)}
+.telegram{text-align:center;padding:35px}
+.telegram p{color:var(--muted);margin:10px}
+footer{background:#050d1b;color:#dbe3f5;padding:35px 0;text-align:center}
+footer p{font-size:12px;color:#aab5ca;margin-top:7px}
+.modal{display:none;position:fixed;inset:0;z-index:100;background:#000b;padding:15px;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modal-box{width:min(650px,100%);max-height:90vh;overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;padding:20px}
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.close-btn{background:var(--bg2);color:var(--text);padding:8px 12px;border-radius:8px}
+.quiz-option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border-radius:10px;background:var(--bg2);color:var(--text);border:1px solid var(--border)}
+.quiz-option:disabled{opacity:.8}
+.tabs{display:flex;gap:8px;margin:16px 0}
+.tab-btn{padding:8px 12px;background:var(--bg2);color:var(--text);border-radius:8px}
+.tab-btn.active{background:var(--gold);color:#152039}
+.library-item{padding:13px;border:1px solid var(--border);border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;gap:8px}
+.library-item small{color:var(--muted)}
+.library-item a{color:var(--gold)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);z-index:200;background:#17213b;color:white;padding:12px 17px;border-radius:10px;opacity:0;pointer-events:none;transition:.3s;text-align:center;max-width:90%}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#assistantPanel{display:none;position:fixed;right:15px;bottom:82px;z-index:80;width:min(330px,calc(100% - 30px));background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:14px}
+#assistantPanel.show{display:block}
+#assistantMessages{height:170px;overflow:auto;background:var(--bg2);padding:10px;border-radius:10px;margin:10px 0;font-size:13px}
+#assistantPanel input{width:100%;padding:10px;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:8px}
+.assistant-fab{position:fixed;right:17px;bottom:17px;z-index:81;width:55px;height:55px;border-radius:50%;background:var(--gold);font-size:25px}
+#backTop{position:fixed;left:15px;bottom:18px;z-index:70;background:var(--gold);border-radius:50%;width:42px;height:42px;display:none}
 #backTop.show{display:block}
-@media(max-width:850px){
- .course-grid{grid-template-columns:repeat(3,1fr)}
- .features,.dashboard-grid{grid-template-columns:repeat(2,1fr)}
- .tool-grid,.resource-grid{grid-template-columns:repeat(2,1fr)}
- .nav{padding:12px 0;flex-wrap:wrap}
- .navlinks{order:3;width:100%;justify-content:center;gap:13px}
-}
-@media(max-width:560px){
- .course-grid{grid-template-columns:repeat(2,1fr);gap:11px}
- .course{padding:18px 9px;min-height:190px}
- .course-logo{width:55px;height:55px}
- .features,.dashboard-grid,.tool-grid,.resource-grid{grid-template-columns:repeat(2,1fr)}
- .hero{padding:55px 0 65px;min-height:0}
- .panda{font-size:75px}
- .search-wrap{flex-direction:column}
- .navlinks a{font-size:11px}
- .cta h2{font-size:24px}
- .card-status{top:9px;right:7px}
- .status{font-size:8px;padding:4px 6px}
- .resource,.tool-card{padding:17px}
- .badge-grid{grid-template-columns:repeat(2,1fr)}
-}
+@media(max-width:850px){.course-grid{grid-template-columns:repeat(3,1fr)}.features,.dashboard-grid{grid-template-columns:repeat(2,1fr)}.navlinks{width:100%;justify-content:center}}
+@media(max-width:560px){.course-grid{grid-template-columns:repeat(2,1fr);gap:10px}.course{padding:16px 8px}.features,.dashboard-grid,.resource-grid,.tool-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:48px 0}.search-wrap{flex-direction:column}.navlinks{gap:10px}.navlinks a{font-size:11px}.badge-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-
 <body>
+
 <header>
  <div class="container nav">
-  <a class="logo" href="#home">🐼 <span>STUDY</span> ORBIT</a>
+  <a class="logo" href="#home">🐼 STUDY ORBIT</a>
   <nav class="navlinks">
-   <a href="#home">Home</a><a href="#courses">Courses</a>
-   <a href="#resources">Resources</a><a href="#dashboard">Dashboard</a>
-   <a href="#tools">Tools</a><a href="#community">Community</a>
+   <a href="#home">Home</a><a href="#courses">Courses</a><a href="#resources">Resources</a><a href="#dashboard">Dashboard</a><a href="#tools">Tools</a><a href="#community">Community</a>
   </nav>
-  <div class="nav-actions">
-   <button class="small-btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
-   <button class="small-btn" onclick="openNotifications()">🔔</button>
-  </div>
+  <div><button class="small-btn" id="themeBtn" onclick="toggleTheme()">☀️</button> <button class="small-btn" onclick="openNotifications()">🔔</button></div>
  </div>
 </header>
 
 <main>
 <section class="hero" id="home">
- <div class="container hero-inner">
+ <div class="container">
   <div class="hero-tag">✦ YOUR UNIVERSE OF LEARNING ✦</div>
-  <span class="panda">🐼</span><div class="orbit-line"></div>
+  <span class="panda">🐼</span>
   <h1>WELCOME TO<br><span class="gradient">STUDY ORBIT</span></h1>
   <p>Learn Beyond Limits. अपने सपनों की तैयारी अब एक ही जगह से शुरू करें। Learn • Practice • Grow.</p>
   <div class="search-wrap">
    <input id="mainSearch" type="search" placeholder="🔎 Search your favourite platform..." oninput="applyFilters()">
    <button class="primary-btn" onclick="applyFilters()">Explore →</button>
   </div>
-  <p id="searchMessage" class="hero-note"></p>
-  <p class="hero-note">✦ LEARN • PRACTICE • ACHIEVE ✦</p>
+  <p id="searchMessage"></p>
  </div>
 </section>
 
@@ -229,111 +146,81 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
 
 <section id="courses">
  <div class="container">
-  <div class="section-head">
-   <h2>🎓 Explore Learning Universe</h2><div class="gold-line"></div>
-   <p>अपना प्लेटफॉर्म चुनें और अपनी तैयारी शुरू करें।</p>
-  </div>
+  <div class="section-head"><h2>🎓 Explore Learning Universe</h2><div class="gold-line"></div><p>अपना प्लेटफॉर्म चुनें और तैयारी शुरू करें।</p></div>
   <div class="filter-wrap">
    <button class="filter-btn active" onclick="setFilter('all',this)">🌐 All <span id="allCount">13</span></button>
-   <button class="filter-btn" onclick="setFilter('available',this)">🟢 Available <span id="availableCount">9</span></button>
-   <button class="filter-btn" onclick="setFilter('coming',this)">🟡 Coming Soon <span id="comingCount">4</span></button>
+   <button class="filter-btn" onclick="setFilter('available',this)">🟢 Available <span id="availableCount">10</span></button>
+   <button class="filter-btn" onclick="setFilter('coming',this)">🟡 Coming Soon <span id="comingCount">3</span></button>
   </div>
   <div class="course-grid" id="courseGrid">
 
    <a class="course available" href="https://nexuslearnings.ai.studio/pw" target="_blank" rel="noopener noreferrer" data-course="Physics Wallah" data-status="available">
-    <span class="status live card-status">● Server Available</span>
-    <img class="course-logo" src="pw.jpg" alt="Physics Wallah">
-    <h3>Physics Wallah</h3><p>Learn with PW</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span><img class="course-logo" src="pw.jpg" alt="Physics Wallah"><h3>Physics Wallah</h3><p>Learn with PW</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course available" href="https://all.codewithvivek.qzz.io/next-toppers" target="_blank" rel="noopener noreferrer" data-course="Next Toppers" data-status="available">
-    <span class="status live card-status">● Server Available</span>
-    <img class="course-logo" src="np.png" alt="Next Toppers">
-    <h3>Next Toppers</h3><p>Learn and Grow</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span><img class="course-logo" src="np.png" alt="Next Toppers"><h3>Next Toppers</h3><p>Learn and Grow</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course available" href="https://mjstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" data-course="Mission JEET" data-status="available">
-    <span class="status live card-status">● Server Available</span>
-    <img class="course-logo" src="mj.png" alt="Mission JEET">
-    <h3>Mission JEET</h3><p>Exam Preparation</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span><img class="course-logo" src="mj.png" alt="Mission JEET"><h3>Mission JEET</h3><p>Exam Preparation</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course available" href="https://parmartoppers.edgeone.dev/" target="_blank" rel="noopener noreferrer" data-course="Parmar Academy" data-status="available">
-    <span class="status live card-status">● Server Available</span>
-    <img class="course-logo" src="pa.jpg" alt="Parmar Academy">
-    <h3>Parmar Academy</h3><p>General Studies</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span><img class="course-logo" src="pa.jpg" alt="Parmar Academy"><h3>Parmar Academy</h3><p>General Studies</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course available" href="https://rani8batch.edgeone.dev/" target="_blank" rel="noopener noreferrer" data-course="Selection Way" data-status="available">
-    <span class="status live card-status">● Server Available</span>
-    <img class="course-logo" src="sw.png" alt="Selection Way">
-    <h3>Selection Way</h3><p>Smart Preparation</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span><img class="course-logo" src="sw.png" alt="Selection Way"><h3>Selection Way</h3><p>Smart Preparation</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
-   <a class="course coming" href="#" data-course="Vidyagram" data-status="coming">
-    <span class="status soon card-status">● Coming Soon</span>
-    <img class="course-logo" src="vg.png" alt="Vidyagram">
-    <h3>Vidyagram</h3><p>Study Resources</p><div class="card-bottom">Server not added yet</div>
+   <a class="course available" href="https://doravidyagram.edgeone.dev/" target="_blank" rel="noopener noreferrer" data-course="Vidyagram" data-status="available">
+    <span class="status live card-status">● Available</span><img class="course-logo" src="vg.png" alt="Vidyagram"><h3>Vidyagram</h3><p>Study Resources</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course available" href="https://t.me/+HIE1ZlZEkhplZWY9" target="_blank" rel="noopener noreferrer" data-course="Panda Books" data-status="available">
-    <span class="status live card-status">● Telegram Available</span>
-    <span class="course-emoji">📚</span><h3>Panda Books</h3>
-    <p>Books and Notes</p><div class="card-bottom">↗ Join Telegram</div>
+    <span class="status live card-status">● Telegram Available</span><span class="course-emoji">📚</span><h3>Panda Books</h3><p>Books and Notes</p><div class="card-bottom">↗ Join Telegram</div>
    </a>
 
    <a class="course coming" href="#" data-course="Unacademy" data-status="coming">
-    <span class="status soon card-status">● Coming Soon</span>
-    <img class="course-logo" src="un.png" alt="Unacademy">
-    <h3>Unacademy</h3><p>Learn from Experts</p><div class="card-bottom">Server not added yet</div>
+    <span class="status soon card-status">● Coming Soon</span><img class="course-logo" src="un.png" alt="Unacademy"><h3>Unacademy</h3><p>Learn from Experts</p><div class="card-bottom">Server not added yet</div>
    </a>
 
    <a class="course coming" href="#" data-course="RWA" data-status="coming">
-    <span class="status soon card-status">● Coming Soon</span>
-    <img class="course-logo" src="rwa.png" alt="RWA">
-    <h3>RWA</h3><p>Exam Preparation</p><div class="card-bottom">Server not added yet</div>
+    <span class="status soon card-status">● Coming Soon</span><img class="course-logo" src="rwa.png" alt="RWA"><h3>RWA</h3><p>Exam Preparation</p><div class="card-bottom">Server not added yet</div>
    </a>
 
    <a class="course available" href="https://studypanda.live/exampur" target="_blank" rel="noopener noreferrer" data-course="Exampur" data-status="available">
-    <span class="status live card-status">● Server Available</span>
-    <img class="course-logo" src="exp.jpg" alt="Exampur">
-    <h3>Exampur</h3><p>Competitive Exams</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span><img class="course-logo" src="exp.jpg" alt="Exampur"><h3>Exampur</h3><p>Competitive Exams</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course available" href="https://pareekshakendra.pareekshakendraankit.workers.dev/" target="_blank" rel="noopener noreferrer" data-course="Pareeksha Kendra" data-status="available">
-    <span class="status live card-status">● Server Available</span>
-    <span class="course-emoji">📝</span><h3>Pareeksha Kendra</h3>
-    <p>Mock Tests & Practice</p><div class="card-bottom">↗ Start Practice</div>
+    <span class="status live card-status">● Available</span><span class="course-emoji">📝</span><h3>Pareeksha Kendra</h3><p>Mock Tests & Practice</p><div class="card-bottom">↗ Start Practice</div>
    </a>
 
    <a class="course available" href="https://studypanda.live/sarrthiias" target="_blank" rel="noopener noreferrer" data-course="Sarthi IAS" data-status="available">
-    <span class="status live card-status">● Server Available</span>
-    <img class="course-logo" src="ias.png" alt="Sarthi IAS">
-    <h3>Sarthi IAS</h3><p>IAS Preparation</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span><img class="course-logo" src="ias.png" alt="Sarthi IAS"><h3>Sarthi IAS</h3><p>IAS Preparation</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course coming" href="#" data-course="Careerwill" data-status="coming">
-    <span class="status soon card-status">● Coming Soon</span>
-    <img class="course-logo" src="cw.png" alt="Careerwill">
-    <h3>Careerwill</h3><p>Online Learning</p><div class="card-bottom">Server not added yet</div>
+    <span class="status soon card-status">● Coming Soon</span><img class="course-logo" src="cw.png" alt="Careerwill"><h3>Careerwill</h3><p>Online Learning</p><div class="card-bottom">Server not added yet</div>
    </a>
+
   </div>
-  <p id="noResults" class="empty hidden">कोई प्लेटफॉर्म नहीं मिला। दूसरा नाम खोजें।</p>
+  <p id="noResults" class="empty hidden">कोई प्लेटफॉर्म नहीं मिला।</p>
  </div>
 </section>
 
 <section><div class="container"><div class="cta">
- <h2>✨ YOUR SUCCESS STARTS HERE!</h2>
- <p>Your Universe. Your Learning. Your Success.</p>
- <a href="#courses" class="white-btn">Explore Platforms →</a>
+ <h2>✨ YOUR SUCCESS STARTS HERE!</h2><p>Your Universe. Your Learning. Your Success.</p><a href="#courses" class="white-btn">Explore Platforms →</a>
 </div></div></section>
 
 <section id="resources">
  <div class="container">
   <div class="section-head"><h2>📖 Study Resources</h2><div class="gold-line"></div><p>आपकी तैयारी के लिए उपयोगी सेक्शन।</p></div>
   <div class="resource-grid">
-   <div class="resource"><div class="emoji">📘</div><h3>Study Materials</h3><p>Notes, PDFs और learning resources के लिए।</p><button class="action-btn" onclick="openLibrary('Study Materials')">Explore</button></div>
-   <div class="resource"><div class="emoji">📰</div><h3>Daily Current Affairs</h3><p>हर दिन एक नया Current Affairs सवाल हल करें।</p><button class="action-btn" onclick="openQuiz()">आज का सवाल देखें</button></div>
+   <div class="resource"><div class="emoji">📘</div><h3>Study Materials</h3><p>Notes, PDFs और learning resources।</p><button class="action-btn" onclick="openLibrary()">Explore</button></div>
+   <div class="resource"><div class="emoji">📰</div><h3>Daily Current Affairs</h3><p>हर दिन 10 सवाल हल करें और अपना स्कोर देखें।</p><button class="action-btn" onclick="openQuiz()">आज के 10 सवाल देखें</button></div>
    <div class="resource"><div class="emoji">🔔</div><h3>Learning Updates</h3><p>नए अपडेट और सूचनाएं देखें।</p><button class="action-btn" onclick="openNotifications()">View Updates</button></div>
   </div>
  </div>
@@ -341,7 +228,7 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
 
 <section id="dashboard">
  <div class="container">
-  <div class="section-head"><h2>📊 Student Dashboard</h2><div class="gold-line"></div><p>अपनी study activity का overview देखें।</p></div>
+  <div class="section-head"><h2>📊 Student Dashboard</h2><div class="gold-line"></div><p>अपनी study activity देखें।</p></div>
   <div class="dashboard-grid">
    <div class="stat"><strong id="statTasks">0</strong><span>Planner Tasks</span></div>
    <div class="stat"><strong id="statDone">0</strong><span>Completed Tasks</span></div>
@@ -349,87 +236,61 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
    <div class="stat"><strong id="statBest">0%</strong><span>Best Quiz Score</span></div>
   </div>
   <div class="tool-grid">
-   <div class="tool-card">
-    <div class="emoji">📅</div><h3>Study Planner</h3><p>आज का पढ़ाई का टास्क लिखें।</p>
-    <input id="taskInput" maxlength="100" placeholder="आज क्या पढ़ना है?">
-    <button class="action-btn" onclick="addTask()">Add Task</button><div id="taskList"></div>
-   </div>
+   <div class="tool-card"><div class="emoji">📅</div><h3>Study Planner</h3><p>आज का पढ़ाई का टास्क लिखें।</p><input id="taskInput" maxlength="100" placeholder="आज क्या पढ़ना है?"><button class="action-btn" onclick="addTask()">Add Task</button><div id="taskList"></div></div>
    <div class="tool-card"><div class="emoji">🔥</div><h3>Learning Streak</h3><p>लगातार पढ़ाई करते रहें।</p><h2 id="streakCount">0 Days</h2><div id="streakMessage" class="notice">आज का पहला task पूरा करें!</div></div>
-   <div class="tool-card"><div class="emoji">📈</div><h3>Study Progress</h3><p>Planner tasks की completion progress।</p><h2 id="progressText">0%</h2><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div id="leaderboard" class="notice">आपका progress यहाँ दिखेगा।</div></div>
+   <div class="tool-card"><div class="emoji">📈</div><h3>Study Progress</h3><p>Tasks की completion progress।</p><h2 id="progressText">0%</h2><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div id="leaderboard" class="notice">आपका progress यहाँ दिखेगा।</div></div>
   </div>
  </div>
 </section>
 
-<section id="achievements">
- <div class="container">
-  <div class="section-head"><h2>🏆 Your Achievements</h2><div class="gold-line"></div><p>पढ़ाई के साथ नए badges unlock करें।</p></div>
-  <div class="badge-grid" id="badgeGrid"></div>
- </div>
-</section>
+<section id="achievements"><div class="container">
+ <div class="section-head"><h2>🏆 Your Achievements</h2><div class="gold-line"></div><p>पढ़ाई के साथ badges unlock करें।</p></div>
+ <div class="badge-grid" id="badgeGrid"></div>
+</div></section>
 
-<section id="tools">
- <div class="container">
-  <div class="section-head"><h2>⚡ Student Tools</h2><div class="gold-line"></div><p>पढ़ाई को आसान बनाने वाले smart tools।</p></div>
-  <div class="tool-grid">
-   <div class="tool-card"><div class="emoji">🧠</div><h3>Daily Current Affairs</h3><p>हर दिन नया सवाल हल करें और अपना ज्ञान जांचें।</p><button class="action-btn" onclick="openQuiz()">आज का सवाल</button></div>
-   <div class="tool-card"><div class="emoji">🔎</div><h3>Smart Search</h3><p>किसी platform को जल्दी खोजें।</p><a class="action-btn" href="#home">Go to Search</a></div>
-   <div class="tool-card"><div class="emoji">🔔</div><h3>Notifications</h3><p>वेबसाइट के updates और announcements।</p><button class="action-btn" onclick="openNotifications()">Open</button></div>
-  </div>
+<section id="tools"><div class="container">
+ <div class="section-head"><h2>⚡ Student Tools</h2><div class="gold-line"></div><p>पढ़ाई को आसान बनाने वाले tools।</p></div>
+ <div class="tool-grid">
+  <div class="tool-card"><div class="emoji">🧠</div><h3>Daily Current Affairs</h3><p>रोज़ 10 सवालों का नया सेट।</p><button class="action-btn" onclick="openQuiz()">आज का सवाल</button></div>
+  <div class="tool-card"><div class="emoji">🔎</div><h3>Smart Search</h3><p>किसी platform को जल्दी खोजें।</p><a class="action-btn" href="#home">Go to Search</a></div>
+  <div class="tool-card"><div class="emoji">🔔</div><h3>Notifications</h3><p>वेबसाइट के updates देखें।</p><button class="action-btn" onclick="openNotifications()">Open</button></div>
  </div>
-</section>
+</div></section>
 
-<section id="community">
- <div class="container"><div class="telegram">
-  <div style="font-size:42px">✈️</div>
-  <h2>Join Our Telegram Community</h2>
-  <p>Study updates और announcements के लिए हमारे Telegram channel से जुड़ें।</p>
-  <a class="white-btn" href="https://t.me/+kc5uj7NO3GYxMDE1" target="_blank" rel="noopener noreferrer">✈️ JOIN TELEGRAM →</a>
- </div></div>
-</section>
+<section id="community"><div class="container"><div class="telegram">
+ <div style="font-size:42px">✈️</div><h2>Join Our Telegram Community</h2>
+ <p>Study updates और announcements के लिए Telegram से जुड़ें।</p>
+ <a class="white-btn" href="https://t.me/+kc5uj7NO3GYxMDE1" target="_blank" rel="noopener noreferrer">✈️ JOIN TELEGRAM →</a>
+</div></div></section>
 </main>
 
-<footer><div class="container">
- <h2>🐼 STUDY ORBIT</h2><p>LEARN BEYOND LIMITS.</p>
- <p>Learn • Practice • Grow</p><p>© 2026 Study Orbit. All Rights Reserved.</p>
-</div></footer>
+<footer><div class="container"><h2>🐼 STUDY ORBIT</h2><p>LEARN BEYOND LIMITS.</p><p>Learn • Practice • Grow</p><p>© 2026 Study Orbit. All Rights Reserved.</p></div></footer>
 
-<div class="modal" id="libraryModal" onclick="outsideClose(event,'libraryModal')">
- <div class="modal-box">
-  <div class="modal-top"><div><h2 id="libraryTitle">Course Library</h2><small style="color:var(--muted)">Batches • Lectures • PDFs</small></div><button class="close-btn" onclick="closeModal('libraryModal')">✕</button></div>
-  <div class="tabs">
-   <button class="tab-btn active" onclick="showLibraryTab('batches',this)">Batches</button>
-   <button class="tab-btn" onclick="showLibraryTab('lectures',this)">Lectures</button>
-   <button class="tab-btn" onclick="showLibraryTab('pdfs',this)">PDFs</button>
-  </div>
-  <div id="libraryContent"></div>
-  <p style="font-size:12px;color:var(--muted);margin-top:15px">यहां अभी demo items हैं। वास्तविक links बाद में जोड़े जा सकते हैं।</p>
- </div>
-</div>
+<div class="modal" id="libraryModal" onclick="outsideClose(event,'libraryModal')"><div class="modal-box">
+ <div class="modal-top"><h2>📘 Study Materials</h2><button class="close-btn" onclick="closeModal('libraryModal')">✕</button></div>
+ <div class="tabs"><button class="tab-btn active" onclick="showLibraryTab('batches',this)">Batches</button><button class="tab-btn" onclick="showLibraryTab('lectures',this)">Lectures</button><button class="tab-btn" onclick="showLibraryTab('pdfs',this)">PDFs</button></div>
+ <div id="libraryContent"></div><p style="font-size:12px;color:var(--muted);margin-top:12px">यहां demo items हैं। वास्तविक links बाद में जोड़े जा सकते हैं।</p>
+</div></div>
 
-<div class="modal" id="quizModal" onclick="outsideClose(event,'quizModal')">
- <div class="modal-box"><div class="modal-top"><h2>📰 Daily Current Affairs</h2><button class="close-btn" onclick="closeModal('quizModal')">✕</button></div><div id="quizContent"></div></div>
-</div>
+<div class="modal" id="quizModal" onclick="outsideClose(event,'quizModal')"><div class="modal-box">
+ <div class="modal-top"><h2>📰 Daily Current Affairs</h2><button class="close-btn" onclick="closeModal('quizModal')">✕</button></div>
+ <div id="quizContent"></div>
+</div></div>
 
-<div class="modal" id="notificationsModal" onclick="outsideClose(event,'notificationsModal')">
- <div class="modal-box">
-  <div class="modal-top"><h2>🔔 Notifications</h2><button class="close-btn" onclick="closeModal('notificationsModal')">✕</button></div>
-  <div class="notice">🎉 Welcome to Study Orbit!</div>
-  <div class="notice">📚 More study resources and links can be added soon.</div>
-  <div class="notice">🌐 Nine platform links are now available.</div>
-  <div class="notice">📰 Daily Current Affairs question changes each day.</div>
-  <div class="notice">🏆 Complete tasks and quizzes to unlock achievements.</div>
- </div>
-</div>
+<div class="modal" id="notificationsModal" onclick="outsideClose(event,'notificationsModal')"><div class="modal-box">
+ <div class="modal-top"><h2>🔔 Notifications</h2><button class="close-btn" onclick="closeModal('notificationsModal')">✕</button></div>
+ <div class="notice">🎉 Welcome to Study Orbit!</div><div class="notice">📚 More study resources and links can be added soon.</div><div class="notice">🌐 10 platform links are now available.</div><div class="notice">📰 Daily Current Affairs: 10 questions every day.</div>
+</div></div>
 
 <div id="assistantPanel">
  <div class="modal-top"><b>🐼 Panda Assistant</b><button class="close-btn" onclick="toggleAssistant()">✕</button></div>
  <div id="assistantMessages">नमस्ते! मैं Study Orbit Panda हूँ। Courses, Quiz या Planner के बारे में पूछें।</div>
  <input id="assistantInput" maxlength="200" placeholder="अपना सवाल लिखें..." onkeydown="if(event.key==='Enter')sendAssistant()">
  <button class="action-btn" onclick="sendAssistant()">Send</button>
- <p style="font-size:11px;color:var(--muted);margin-top:8px">Panda Helper एक basic website assistant है।</p>
+ <p style="font-size:11px;color:var(--muted);margin-top:8px">यह एक basic website assistant है।</p>
 </div>
-<button class="assistant-fab" onclick="toggleAssistant()" aria-label="Open Panda Assistant">🐼</button>
-<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<button class="assistant-fab" onclick="toggleAssistant()">🐼</button>
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div id="toast"></div>
 
 <script>
@@ -444,11 +305,7 @@ if(localStorage.getItem("soTheme")==="light"){
  document.body.classList.add("light");
  document.getElementById("themeBtn").textContent="🌙";
 }
-
-/* Back to top */
-window.addEventListener("scroll",()=>{
- document.getElementById("backTop").classList.toggle("show",window.scrollY>400);
-});
+window.addEventListener("scroll",()=>document.getElementById("backTop").classList.toggle("show",window.scrollY>400));
 
 /* Search and filters */
 let activeFilter="all";
@@ -461,9 +318,7 @@ function applyFilters(){
  const query=document.getElementById("mainSearch").value.toLowerCase().trim();
  const cards=[...document.querySelectorAll(".course")];let shown=0;
  cards.forEach(card=>{
-  const matchesName=card.innerText.toLowerCase().includes(query);
-  const matchesStatus=activeFilter==="all"||card.dataset.status===activeFilter;
-  const visible=matchesName&&matchesStatus;
+  const visible=card.innerText.toLowerCase().includes(query)&&(activeFilter==="all"||card.dataset.status===activeFilter);
   card.classList.toggle("hidden",!visible);if(visible)shown++;
  });
  document.getElementById("searchMessage").textContent=query?shown+" platform(s) found":"";
@@ -472,49 +327,25 @@ function applyFilters(){
  document.getElementById("availableCount").textContent=cards.filter(c=>c.dataset.status==="available").length;
  document.getElementById("comingCount").textContent=cards.filter(c=>c.dataset.status==="coming").length;
 }
-
-/* Toast */
-let toastTimer;
 function showToast(message){
- const toast=document.getElementById("toast");toast.textContent=message;
- toast.classList.add("show");clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
+ const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");
+ clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
 }
-
-/* Coming soon cards */
-document.querySelectorAll(".course").forEach(card=>{
- card.addEventListener("click",function(e){
-  if(this.dataset.status==="coming"){
-   e.preventDefault();showToast("⏳ "+this.dataset.course+" का सर्वर जल्द जोड़ा जाएगा!");
-  }
- });
-});
+document.querySelectorAll(".course").forEach(card=>card.addEventListener("click",function(e){
+ if(this.dataset.status==="coming"){e.preventDefault();showToast("⏳ "+this.dataset.course+" का सर्वर जल्द जोड़ा जाएगा!")}
+}));
 
 /* Library */
 const libraryData={
- batches:[
-  {name:"Demo Batch 2026",detail:"Batch details will be updated soon",url:"#"},
-  {name:"Foundation Batch",detail:"Coming soon",url:"#"}
- ],
- lectures:[
-  {name:"Mathematics Lecture 01",detail:"Demo lecture",url:"#"},
-  {name:"Reasoning Lecture 01",detail:"Demo lecture",url:"#"}
- ],
- pdfs:[
-  {name:"Mathematics Notes",detail:"PDF link coming soon",url:"#"},
-  {name:"General Studies Notes",detail:"PDF link coming soon",url:"#"}
- ]
+ batches:[["Demo Batch 2026","Batch details coming soon"],["Foundation Batch","Coming soon"]],
+ lectures:[["Mathematics Lecture 01","Demo lecture"],["Reasoning Lecture 01","Demo lecture"]],
+ pdfs:[["Mathematics Notes","PDF link coming soon"],["General Studies Notes","PDF link coming soon"]]
 };
-function openLibrary(course){
- document.getElementById("libraryTitle").textContent=course+" Library";
- document.getElementById("libraryModal").classList.add("show");
- showLibraryTab("batches",document.querySelector("#libraryModal .tab-btn"));
-}
+function openLibrary(){document.getElementById("libraryModal").classList.add("show");showLibraryTab("batches",document.querySelector("#libraryModal .tab-btn"))}
 function showLibraryTab(tab,button){
  document.querySelectorAll("#libraryModal .tab-btn").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- document.getElementById("libraryContent").innerHTML=libraryData[tab].map(item=>`
- <div class="library-item"><div><b>${escapeHTML(item.name)}</b><br><small>${escapeHTML(item.detail)}</small></div><a href="${safeURL(item.url)}">Open →</a></div>`).join("");
+ button.classList.add("active");
+ document.getElementById("libraryContent").innerHTML=libraryData[tab].map(x=>`<div class="library-item"><div><b>${escapeHTML(x[0])}</b><br><small>${escapeHTML(x[1])}</small></div><span>Coming soon</span></div>`).join("");
 }
 
 /* Modal helpers */
@@ -522,106 +353,113 @@ function closeModal(id){document.getElementById(id).classList.remove("show")}
 function outsideClose(event,id){if(event.target.id===id)closeModal(id)}
 function openNotifications(){document.getElementById("notificationsModal").classList.add("show")}
 
-/* Daily Current Affairs Questions
-   इस सूची में नए सवाल जोड़ने पर वे भी रोज के rotation में शामिल होंगे। */
-const dailyQuestions=[
- {
-  q:"भारत का संविधान कब लागू हुआ?",
-  options:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],
-  answer:1,
-  explanation:"भारत का संविधान 26 जनवरी 1950 को लागू हुआ।"
- },
- {
-  q:"भारत की पहली महिला राष्ट्रपति कौन थीं?",
-  options:["इंदिरा गांधी","प्रतिभा पाटिल","सरोजिनी नायडू","द्रौपदी मुर्मू"],
-  answer:1,
-  explanation:"प्रतिभा पाटिल भारत की पहली महिला राष्ट्रपति थीं।"
- },
- {
-  q:"चंद्रयान-3 ने चंद्रमा पर सफल लैंडिंग किस वर्ष की?",
-  options:["2020","2021","2022","2023"],
-  answer:3,
-  explanation:"चंद्रयान-3 ने वर्ष 2023 में सफल लैंडिंग की।"
- },
- {
-  q:"G20 शिखर सम्मेलन 2023 की मेजबानी किस देश ने की?",
-  options:["भारत","जापान","ब्राजील","इटली"],
-  answer:0,
-  explanation:"G20 शिखर सम्मेलन 2023 की मेजबानी भारत ने की थी।"
- },
- {
-  q:"अंतरराष्ट्रीय योग दिवस कब मनाया जाता है?",
-  options:["5 जून","21 जून","11 जुलाई","15 अगस्त"],
-  answer:1,
-  explanation:"अंतरराष्ट्रीय योग दिवस हर साल 21 जून को मनाया जाता है।"
- },
- {
-  q:"भारत का राष्ट्रीय अंतरिक्ष दिवस किस तारीख को मनाया जाता है?",
-  options:["15 अगस्त","23 अगस्त","2 अक्टूबर","26 जनवरी"],
-  answer:1,
-  explanation:"चंद्रयान-3 की सफलता के उपलक्ष्य में 23 अगस्त को राष्ट्रीय अंतरिक्ष दिवस मनाया जाता है।"
- },
- {
-  q:"भारत में राष्ट्रीय मतदाता दिवस कब मनाया जाता है?",
-  options:["12 जनवरी","25 जनवरी","26 जनवरी","15 मार्च"],
-  answer:1,
-  explanation:"भारत में हर साल 25 जनवरी को राष्ट्रीय मतदाता दिवस मनाया जाता है।"
- }
+/* Daily Current Affairs question bank: 3 sets, 10 questions in each set.
+   Add new questions here to expand the daily question bank. */
+const dailySets=[
+[
+{q:"चंद्रयान-3 ने चंद्रमा पर सफल लैंडिंग किस तारीख को की?",o:["15 अगस्त 2023","23 अगस्त 2023","2 अक्टूबर 2023","26 जनवरी 2023"],a:1,e:"चंद्रयान-3 ने 23 अगस्त 2023 को चंद्रमा पर सफल लैंडिंग की।"},
+{q:"G20 शिखर सम्मेलन 2023 की मेजबानी किस देश ने की?",o:["भारत","जापान","ब्राजील","इटली"],a:0,e:"G20 शिखर सम्मेलन 2023 की मेजबानी भारत ने की।"},
+{q:"आदित्य-L1 मिशन किसका अध्ययन करने के लिए भेजा गया?",o:["चंद्रमा","मंगल","सूर्य","शुक्र"],a:2,e:"आदित्य-L1 भारत का सूर्य अध्ययन मिशन है।"},
+{q:"राष्ट्रीय अंतरिक्ष दिवस भारत में कब मनाया जाता है?",o:["15 अगस्त","23 अगस्त","5 सितंबर","14 नवंबर"],a:1,e:"भारत में 23 अगस्त को राष्ट्रीय अंतरिक्ष दिवस मनाया जाता है।"},
+{q:"2024 ग्रीष्मकालीन ओलंपिक किस शहर में आयोजित हुए?",o:["टोक्यो","पेरिस","लंदन","रोम"],a:1,e:"2024 ग्रीष्मकालीन ओलंपिक पेरिस में आयोजित हुए।"},
+{q:"भारत का पहला सौर मिशन कौन-सा है?",o:["चंद्रयान-1","मंगलयान","आदित्य-L1","गगनयान"],a:2,e:"आदित्य-L1 भारत का पहला अंतरिक्ष आधारित सौर वेधशाला मिशन है।"},
+{q:"COP28 जलवायु सम्मेलन किस शहर में हुआ था?",o:["दुबई","पेरिस","नई दिल्ली","लंदन"],a:0,e:"COP28 का आयोजन दुबई, संयुक्त अरब अमीरात में हुआ था।"},
+{q:"2023 में भारत की अध्यक्षता में कौन-सा संगठन शिखर सम्मेलन हुआ?",o:["SAARC","G20","ASEAN","NATO"],a:1,e:"भारत ने 2023 में G20 की अध्यक्षता की।"},
+{q:"विश्व पर्यावरण दिवस कब मनाया जाता है?",o:["5 जून","21 जून","11 जुलाई","16 सितंबर"],a:0,e:"विश्व पर्यावरण दिवस हर साल 5 जून को मनाया जाता है।"},
+{q:"भारत में राष्ट्रीय मतदाता दिवस कब मनाया जाता है?",o:["12 जनवरी","25 जनवरी","26 जनवरी","15 मार्च"],a:1,e:"राष्ट्रीय मतदाता दिवस 25 जनवरी को मनाया जाता है।"}
+],
+[
+{q:"2023 क्रिकेट विश्व कप किस देश ने जीता?",o:["भारत","ऑस्ट्रेलिया","इंग्लैंड","न्यूजीलैंड"],a:1,e:"2023 ICC पुरुष क्रिकेट विश्व कप ऑस्ट्रेलिया ने जीता।"},
+{q:"2024 में भारत रत्न से सम्मानित कर्पूरी ठाकुर किस राज्य के पूर्व मुख्यमंत्री थे?",o:["बिहार","उत्तर प्रदेश","राजस्थान","मध्य प्रदेश"],a:0,e:"कर्पूरी ठाकुर बिहार के पूर्व मुख्यमंत्री थे।"},
+{q:"भारत की पहली महिला राष्ट्रपति कौन थीं?",o:["इंदिरा गांधी","प्रतिभा पाटिल","सरोजिनी नायडू","द्रौपदी मुर्मू"],a:1,e:"प्रतिभा पाटिल भारत की पहली महिला राष्ट्रपति थीं।"},
+{q:"विश्व जल दिवस कब मनाया जाता है?",o:["22 मार्च","5 जून","21 अप्रैल","1 मई"],a:0,e:"विश्व जल दिवस हर साल 22 मार्च को मनाया जाता है।"},
+{q:"भारत का राष्ट्रीय विज्ञान दिवस कब मनाया जाता है?",o:["28 फरवरी","15 जनवरी","5 सितंबर","11 मई"],a:0,e:"राष्ट्रीय विज्ञान दिवस 28 फरवरी को मनाया जाता है।"},
+{q:"2023 में एशियाई खेलों का आयोजन किस देश में हुआ?",o:["चीन","भारत","जापान","दक्षिण कोरिया"],a:0,e:"2023 एशियाई खेल चीन के हांगझोऊ में हुए।"},
+{q:"भारत का पहला स्वदेशी विमानवाहक पोत कौन-सा है?",o:["INS विराट","INS विक्रांत","INS अरिहंत","INS दिल्ली"],a:1,e:"INS विक्रांत भारत का पहला स्वदेशी विमानवाहक पोत है।"},
+{q:"अंतरराष्ट्रीय योग दिवस कब मनाया जाता है?",o:["5 जून","21 जून","11 जुलाई","15 अगस्त"],a:1,e:"अंतरराष्ट्रीय योग दिवस 21 जून को मनाया जाता है।"},
+{q:"भारत की अंतरिक्ष एजेंसी का नाम क्या है?",o:["NASA","ISRO","ESA","JAXA"],a:1,e:"ISRO भारत की अंतरिक्ष एजेंसी है।"},
+{q:"भारत में संविधान दिवस कब मनाया जाता है?",o:["26 जनवरी","15 अगस्त","26 नवंबर","2 अक्टूबर"],a:2,e:"संविधान दिवस 26 नवंबर को मनाया जाता है।"}
+],
+[
+{q:"भारत का पहला चंद्र मिशन कौन-सा था?",o:["चंद्रयान-1","चंद्रयान-2","चंद्रयान-3","मंगलयान"],a:0,e:"चंद्रयान-1 भारत का पहला चंद्र मिशन था।"},
+{q:"2022 FIFA फुटबॉल विश्व कप किस देश ने जीता?",o:["फ्रांस","ब्राजील","अर्जेंटीना","जर्मनी"],a:2,e:"2022 FIFA विश्व कप अर्जेंटीना ने जीता।"},
+{q:"भारत में शिक्षक दिवस कब मनाया जाता है?",o:["5 सितंबर","14 नवंबर","2 अक्टूबर","12 जनवरी"],a:0,e:"भारत में शिक्षक दिवस 5 सितंबर को मनाया जाता है।"},
+{q:"संयुक्त राष्ट्र दिवस कब मनाया जाता है?",o:["24 अक्टूबर","10 दिसंबर","5 जून","1 जनवरी"],a:0,e:"संयुक्त राष्ट्र दिवस 24 अक्टूबर को मनाया जाता है।"},
+{q:"भारत का राष्ट्रीय खेल दिवस किसकी जयंती पर मनाया जाता है?",o:["मिल्खा सिंह","मेजर ध्यानचंद","सचिन तेंदुलकर","पीटी उषा"],a:1,e:"राष्ट्रीय खेल दिवस मेजर ध्यानचंद की जयंती पर 29 अगस्त को मनाया जाता है।"},
+{q:"भारत में राष्ट्रीय युवा दिवस कब मनाया जाता है?",o:["12 जनवरी","23 जनवरी","15 अगस्त","31 अक्टूबर"],a:0,e:"राष्ट्रीय युवा दिवस स्वामी विवेकानंद की जयंती पर 12 जनवरी को मनाया जाता है।"},
+{q:"भारत का सर्वोच्च नागरिक सम्मान कौन-सा है?",o:["पद्मश्री","पद्मभूषण","भारत रत्न","परमवीर चक्र"],a:2,e:"भारत रत्न भारत का सर्वोच्च नागरिक सम्मान है।"},
+{q:"विश्व स्वास्थ्य दिवस कब मनाया जाता है?",o:["7 अप्रैल","1 दिसंबर","8 मार्च","10 अक्टूबर"],a:0,e:"विश्व स्वास्थ्य दिवस 7 अप्रैल को मनाया जाता है।"},
+{q:"भारत की संसद के कितने सदन हैं?",o:["एक","दो","तीन","चार"],a:1,e:"भारतीय संसद के दो सदन लोकसभा और राज्यसभा हैं।"},
+{q:"भारत का राष्ट्रीय मतदाता दिवस किस संस्था के स्थापना दिवस पर मनाया जाता है?",o:["UPSC","निर्वाचन आयोग","संसद","सुप्रीम कोर्ट"],a:1,e:"25 जनवरी 1950 को भारत के निर्वाचन आयोग की स्थापना हुई थी।"}
+]
 ];
 
-let quizAnswered=false;
-
-function getTodayQuestion(){
- const now=new Date();
- const start=new Date(now.getFullYear(),0,0);
- const day=Math.floor((now-start)/86400000);
- return dailyQuestions[(day-1)%dailyQuestions.length];
+function getDayNumber(){
+ const now=new Date();const start=new Date(2026,0,1);
+ return Math.max(0,Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000));
 }
+function getTodayQuestions(){return dailySets[getDayNumber()%dailySets.length]}
+function getTodayKey(){
+ const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+let quizQuestions=[],quizIndex=0,quizScore=0,quizFinished=false,quizLocked=false;
 
 function openQuiz(){
- quizAnswered=false;
+ quizQuestions=getTodayQuestions();
+ quizIndex=0;quizScore=0;quizFinished=false;quizLocked=false;
  document.getElementById("quizModal").classList.add("show");
  renderQuestion();
 }
-
 function renderQuestion(){
- const q=getTodayQuestion();
- const box=document.getElementById("quizContent");
- const today=new Date().toLocaleDateString("en-IN");
-
- box.innerHTML=`
-  <p style="color:var(--gold);font-weight:900;margin-top:15px">✦ TODAY'S QUESTION ✦</p>
-  <p style="color:var(--muted);font-size:12px;margin-top:5px">📅 ${today}</p>
-  <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
-  <h3 style="margin:16px 0">${escapeHTML(q.q)}</h3>
-  <div>${q.options.map((o,i)=>`
-   <button class="quiz-option" onclick="answerQuestion(${i})">${escapeHTML(o)}</button>
-  `).join("")}</div>
-  <p id="quizFeedback" style="margin-top:12px"></p>
-  <p id="quizExplanation" style="margin-top:8px;color:var(--muted)"></p>
- `;
+ const q=quizQuestions[quizIndex];
+ const percent=Math.round((quizIndex/quizQuestions.length)*100);
+ document.getElementById("quizContent").innerHTML=`
+ <p style="color:var(--gold);font-weight:bold;margin-top:15px">✦ TODAY'S CURRENT AFFAIRS ✦</p>
+ <p style="font-size:12px;color:var(--muted)">📅 ${new Date().toLocaleDateString("en-IN")} | सवाल ${quizIndex+1} / ${quizQuestions.length}</p>
+ <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
+ <h3 style="margin:17px 0">${escapeHTML(q.q)}</h3>
+ <div>${q.o.map((option,i)=>`<button class="quiz-option" onclick="answerQuestion(${i})">${String.fromCharCode(65+i)}. ${escapeHTML(option)}</button>`).join("")}</div>
+ <p id="quizFeedback" style="margin-top:12px;font-weight:bold"></p>
+ <p id="quizExplanation" style="margin-top:7px;color:var(--muted);font-size:13px"></p>
+ <button id="quizNext" class="action-btn hidden" onclick="nextQuestion()">${quizIndex===9?"See Result":"Next Question →"}</button>`;
 }
-
 function answerQuestion(index){
- if(quizAnswered)return;
- quizAnswered=true;
-
- const q=getTodayQuestion();
- const correct=q.answer===index;
- const buttons=document.querySelectorAll("#quizContent .quiz-option");
-
- buttons.forEach((button,i)=>{
-  button.disabled=true;
-  button.style.opacity="0.75";
-  if(i===q.answer)button.style.borderColor="#36d6a0";
-  if(i===index&&!correct)button.style.borderColor="#ef7777";
+ if(quizLocked||quizFinished)return;
+ quizLocked=true;
+ const q=quizQuestions[quizIndex],correct=index===q.a;
+ if(correct)quizScore++;
+ document.querySelectorAll(".quiz-option").forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===q.a)btn.style.borderColor="#36d6a0";
+  if(i===index&&!correct)btn.style.borderColor="#ef7777";
  });
-
- document.getElementById("quizFeedback").textContent=
-  correct?"✅ बिल्कुल सही जवाब!":"❌ गलत जवाब। सही उत्तर: "+q.options[q.answer];
-
- document.getElementById("quizExplanation").textContent="📖 "+q.explanation+" कल फिर नया सवाल मिलेगा!";
- saveQuizResult(correct?100:0);
+ document.getElementById("quizFeedback").textContent=correct?"✅ सही जवाब!":"❌ गलत जवाब। सही उत्तर: "+q.o[q.a];
+ document.getElementById("quizExplanation").textContent="📖 "+q.e;
+ const next=document.getElementById("quizNext");
+ next.classList.remove("hidden");
+ next.textContent=quizIndex===9?"See Final Result":"Next Question →";
+}
+function nextQuestion(){
+ if(!quizLocked)return;
+ quizIndex++;quizLocked=false;
+ if(quizIndex<quizQuestions.length){renderQuestion();return}
+ finishQuiz();
+}
+function finishQuiz(){
+ quizFinished=true;
+ const percentage=Math.round((quizScore/quizQuestions.length)*100);
+ saveQuizResult(percentage);
+ document.getElementById("quizContent").innerHTML=`
+ <div style="text-align:center;padding:25px 5px">
+  <div style="font-size:55px">🏆</div>
+  <h2>Today's Quiz Completed!</h2>
+  <p style="color:var(--muted);margin:10px">तुमने आज के सभी 10 सवाल हल कर लिए।</p>
+  <h1 style="font-size:45px;color:var(--gold)">${quizScore}/10</h1>
+  <h3>${percentage}% Score</h3>
+  <p style="margin:12px 0">${percentage>=80?"शानदार प्रदर्शन! 🎉":percentage>=50?"अच्छी कोशिश! अभ्यास जारी रखो।":"कोई बात नहीं, कल फिर कोशिश करना।"}</p>
+  <p style="color:var(--muted);font-size:13px">अगला नया सवालों का सेट कल उपलब्ध होगा।</p>
+  <button class="action-btn" onclick="closeModal('quizModal')">Close</button>
+ </div>`;
 }
 
 /* Planner */
@@ -630,8 +468,7 @@ function saveTasks(tasks){localStorage.setItem("soTasks",JSON.stringify(tasks))}
 function addTask(){
  const input=document.getElementById("taskInput"),value=input.value.trim();
  if(!value)return showToast("पहले अपना task लिखें!");
- const tasks=getTasks();tasks.push({text:value,done:false});
- saveTasks(tasks);input.value="";renderDashboard();
+ const tasks=getTasks();tasks.push({text:value,done:false});saveTasks(tasks);input.value="";renderDashboard();
 }
 function toggleTask(index){
  const tasks=getTasks();if(!tasks[index])return;
@@ -640,10 +477,9 @@ function toggleTask(index){
 }
 function deleteTask(index){const tasks=getTasks();tasks.splice(index,1);saveTasks(tasks);renderDashboard()}
 
-/* Learning streak */
-function todayKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+/* Streak */
 function recordStudyDay(){
- const today=todayKey();let days=JSON.parse(localStorage.getItem("soStudyDays")||"[]");
+ const today=getTodayKey();let days=JSON.parse(localStorage.getItem("soStudyDays")||"[]");
  if(!days.includes(today))days.push(today);
  localStorage.setItem("soStudyDays",JSON.stringify(days));
 }
@@ -657,29 +493,25 @@ function getStreak(){
  return count;
 }
 
-/* Quiz score storage */
+/* Quiz scores */
 function getResults(){try{return JSON.parse(localStorage.getItem("soQuizResults")||"[]")}catch(e){return []}}
 function saveQuizResult(score){
  const results=getResults();results.push(score);
- localStorage.setItem("soQuizResults",JSON.stringify(results));
- renderDashboard();
+ localStorage.setItem("soQuizResults",JSON.stringify(results));renderDashboard();
 }
 
-/* Achievements */
+/* Achievements and Dashboard */
 function renderAchievements(tasks,done,results,streak){
  const badges=[
-  {icon:"🌱",name:"First Step",desc:"Add your first task",unlocked:tasks.length>=1},
-  {icon:"✅",name:"Task Master",desc:"Complete 5 tasks",unlocked:done>=5},
-  {icon:"🧠",name:"Quiz Starter",desc:"Attempt your first quiz",unlocked:results.length>=1},
-  {icon:"🎯",name:"Quiz Expert",desc:"Score 100% in a quiz",unlocked:results.includes(100)},
-  {icon:"🔥",name:"3 Day Streak",desc:"Study 3 days in a row",unlocked:streak>=3},
-  {icon:"🏆",name:"Study Champion",desc:"Complete 20 tasks",unlocked:done>=20}
+  ["🌱","First Step","Add your first task",tasks.length>=1],
+  ["✅","Task Master","Complete 5 tasks",done>=5],
+  ["🧠","Quiz Starter","Attempt a quiz",results.length>=1],
+  ["🎯","Quiz Expert","Score 100%",results.includes(100)],
+  ["🔥","3 Day Streak","Study 3 days",streak>=3],
+  ["🏆","Study Champion","Complete 20 tasks",done>=20]
  ];
- document.getElementById("badgeGrid").innerHTML=badges.map(b=>
- `<div class="achievement ${b.unlocked?"":"locked"}"><span>${b.icon}</span><b>${b.name}</b><br>${b.desc}<br>${b.unlocked?"Unlocked ✓":"Locked"}</div>`).join("");
+ document.getElementById("badgeGrid").innerHTML=badges.map(b=>`<div class="achievement ${b[3]?"":"locked"}"><span>${b[0]}</span><b>${b[1]}</b><br>${b[2]}<br>${b[3]?"Unlocked ✓":"Locked"}</div>`).join("");
 }
-
-/* Dashboard */
 function renderDashboard(){
  const tasks=getTasks(),done=tasks.filter(t=>t.done).length;
  const percent=tasks.length?Math.round(done/tasks.length*100):0;
@@ -693,11 +525,8 @@ function renderDashboard(){
  document.getElementById("streakCount").textContent=streak+" Days";
  document.getElementById("streakMessage").textContent=streak?"🔥 शानदार! अपनी learning जारी रखें।":"आज का पहला task पूरा करें!";
  document.getElementById("leaderboard").textContent="🏅 "+done+" tasks completed";
- document.getElementById("taskList").innerHTML=tasks.length?tasks.map((task,i)=>`
- <div class="notice"><label style="display:flex;gap:8px;align-items:center">
- <input type="checkbox" ${task.done?"checked":""} onchange="toggleTask(${i})">
- <span style="${task.done?"text-decoration:line-through;opacity:.6":""}">${escapeHTML(task.text)}</span></label>
- <button onclick="deleteTask(${i})" style="margin-top:7px;color:#ef7777;background:transparent">Delete</button></div>`).join(""):'<p class="empty">No tasks yet. Add your first task!</p>';
+ document.getElementById("taskList").innerHTML=tasks.length?tasks.map((t,i)=>`
+ <div class="notice"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i})"><span style="${t.done?"text-decoration:line-through;opacity:.6":""}">${escapeHTML(t.text)}</span></label><button onclick="deleteTask(${i})" style="margin-top:7px;color:#ef7777;background:transparent">Delete</button></div>`).join(""):'<p class="empty">No tasks yet. Add your first task!</p>';
  renderAchievements(tasks,done,results,streak);
 }
 
@@ -707,25 +536,20 @@ function sendAssistant(){
  const input=document.getElementById("assistantInput"),message=input.value.trim();if(!message)return;
  const box=document.getElementById("assistantMessages");
  const user=document.createElement("p");user.textContent="You: "+message;box.appendChild(user);
- const lower=message.toLowerCase();
- let reply="मैं एक basic helper हूँ। Courses, quiz, planner या study resources के बारे में पूछ सकते हैं।";
+ const lower=message.toLowerCase();let reply="मैं एक basic helper हूँ। Courses, quiz, planner या study resources के बारे में पूछ सकते हैं।";
  if(lower.includes("math"))reply="Mathematics की तैयारी के लिए Courses सेक्शन में उपलब्ध platforms देखें।";
- else if(lower.includes("quiz")||lower.includes("current affairs"))reply="Daily Current Affairs शुरू करने के लिए Resources या Tools सेक्शन में आज का सवाल दबाएं।";
- else if(lower.includes("planner"))reply="Dashboard में Study Planner से अपने daily tasks जोड़ सकते हैं।";
+ else if(lower.includes("quiz")||lower.includes("current affairs"))reply="Daily Current Affairs में हर दिन 10 सवाल हल कर सकते हैं।";
+ else if(lower.includes("planner"))reply="Dashboard में Study Planner से daily tasks जोड़ें।";
  else if(lower.includes("course")||lower.includes("platform"))reply="Courses सेक्शन में अपना पसंदीदा platform चुनें।";
- else if(lower.includes("dark")||lower.includes("theme"))reply="ऊपर 🌙 या ☀️ बटन दबाकर theme बदल सकते हैं।";
+ else if(lower.includes("theme"))reply="ऊपर ☀️ या 🌙 बटन दबाकर theme बदल सकते हैं।";
  else if(lower.includes("pdf")||lower.includes("notes"))reply="Study Resources में Study Materials खोलें।";
  const answer=document.createElement("p");answer.textContent="🐼 Panda: "+reply;answer.style.marginTop="8px";
  box.appendChild(answer);box.scrollTop=box.scrollHeight;input.value="";
 }
 
-/* Safe helpers */
+/* Safe text helper */
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function safeURL(value){
- if(value==="#")return "#";
- try{const u=new URL(value,location.href);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch(e){return "#"}
 }
 
 renderDashboard();
