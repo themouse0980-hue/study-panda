@@ -5,26 +5,45 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#081326">
-<meta name="description" content="Study Orbit - Learn, Practice and Grow">
 <title>Study Orbit | Learning Universe</title>
+
 <style>
-:root{--bg:#081326;--bg2:#0d1c35;--card:#13243f;--text:#f5f7ff;--muted:#aab8d0;--gold:#f5c75e;--blue:#58a6ff;--border:rgba(255,255,255,.1);--green:#36d6a0}
-body.light{--bg:#f2f5fb;--bg2:#e8eef9;--card:#fff;--text:#17243c;--muted:#68758d;--border:rgba(20,40,80,.12);--gold:#b77b08;--blue:#286ac7}
+:root{
+--bg:#081326;--bg2:#0d1c35;--card:#13243f;--text:#f5f7ff;
+--muted:#aab8d0;--gold:#f5c75e;--border:rgba(255,255,255,.1);
+--green:#36d6a0;
+}
+body.light{
+--bg:#f2f5fb;--bg2:#e8eef9;--card:#fff;--text:#17243c;
+--muted:#68758d;--gold:#b77b08;--border:rgba(20,40,80,.12);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:.3s}
 a{text-decoration:none;color:inherit}
 button,input{font:inherit}
 button{cursor:pointer;border:0}
 .container{width:min(1160px,92%);margin:auto}
-header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border)}
-.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:10px 0}
-.logo{font-size:22px;font-weight:950;color:var(--gold)}
-.navlinks{display:flex;gap:16px;flex-wrap:wrap}
+
+header{
+position:sticky;top:0;z-index:50;
+background:var(--bg);border-bottom:1px solid var(--border);
+}
+.nav{
+min-height:72px;display:flex;align-items:center;
+justify-content:space-between;gap:15px;padding:10px 0;
+}
+.logo{font-size:22px;font-weight:950;color:var(--gold);white-space:nowrap}
+.navlinks{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .navlinks a{font-size:13px;font-weight:bold;color:var(--muted)}
 .navlinks a:hover{color:var(--gold)}
-.small-btn{padding:9px 12px;border-radius:10px;background:var(--card);color:var(--text);border:1px solid var(--border)}
-.hero{text-align:center;padding:75px 0;background:radial-gradient(circle at center,rgba(245,199,94,.12),transparent 55%)}
+.nav-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.small-btn{padding:9px 11px;border-radius:10px;background:var(--card);color:var(--text);border:1px solid var(--border)}
+
+.hero{
+text-align:center;padding:75px 0;
+background:radial-gradient(circle at center,rgba(245,199,94,.12),transparent 55%);
+}
 .hero-tag{display:inline-block;padding:7px 15px;border-radius:30px;border:1px solid var(--gold);color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:1px}
 .panda{font-size:82px;display:block;margin:15px}
 .hero h1{font-size:clamp(38px,7vw,70px);line-height:1.1}
@@ -34,7 +53,10 @@ header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px s
 .search-wrap input{flex:1;min-width:0;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text)}
 .primary-btn,.action-btn{padding:12px 17px;border-radius:11px;background:var(--gold);color:#152039;font-weight:900}
 .features{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:-20px}
-.feature,.course,.resource,.tool-card,.stat,.telegram{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:18px;box-shadow:0 10px 30px #0002}
+.feature,.course,.resource,.tool-card,.stat,.telegram{
+background:var(--card);border:1px solid var(--border);
+border-radius:17px;padding:18px;box-shadow:0 10px 30px #0002;
+}
 .feature{text-align:center}
 .feature span{display:block;font-size:26px}
 section{padding:65px 0}
@@ -42,6 +64,7 @@ section{padding:65px 0}
 .section-head h2{font-size:clamp(25px,4vw,35px)}
 .section-head p{color:var(--muted);font-size:14px}
 .gold-line{width:60px;height:3px;background:var(--gold);margin:12px auto;border-radius:5px}
+
 .filter-wrap{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:24px}
 .filter-btn{padding:9px 15px;border-radius:25px;background:var(--card);color:var(--text);border:1px solid var(--border);font-size:12px;font-weight:bold}
 .filter-btn.active{background:var(--gold);color:#152039}
@@ -60,6 +83,7 @@ section{padding:65px 0}
 .coming .card-bottom{color:var(--gold)}
 .empty{text-align:center;color:var(--muted);padding:20px}
 .hidden{display:none!important}
+
 .cta{padding:42px 22px;text-align:center;border-radius:22px;background:linear-gradient(120deg,#142b50,#263c5c);border:1px solid var(--gold);color:white}
 .cta h2{color:#ffe4a0;font-size:28px}
 .cta p{margin:10px}
@@ -69,7 +93,6 @@ section{padding:65px 0}
 .resource p,.tool-card p{font-size:13px;color:var(--muted)}
 .resource h3,.tool-card h3{margin:7px 0}
 .action-btn{display:inline-block;margin-top:12px;font-size:12px}
-.tool-card input{width:100%;padding:10px;margin-top:8px;border:1px solid var(--border);border-radius:9px;background:var(--bg2);color:var(--text)}
 .dashboard-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
 .stat strong{display:block;font-size:28px;color:var(--gold)}
 .stat span{font-size:12px;color:var(--muted)}
@@ -84,6 +107,7 @@ section{padding:65px 0}
 .telegram p{color:var(--muted);margin:10px}
 footer{background:#050d1b;color:#dbe3f5;padding:35px 0;text-align:center}
 footer p{font-size:12px;color:#aab5ca;margin-top:7px}
+
 .modal{display:none;position:fixed;inset:0;z-index:100;background:#000b;padding:15px;align-items:center;justify-content:center}
 .modal.show{display:flex}
 .modal-box{width:min(650px,100%);max-height:90vh;overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;padding:20px}
@@ -96,7 +120,6 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
 .tab-btn.active{background:var(--gold);color:#152039}
 .library-item{padding:13px;border:1px solid var(--border);border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;gap:8px}
 .library-item small{color:var(--muted)}
-.library-item a{color:var(--gold)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);z-index:200;background:#17213b;color:white;padding:12px 17px;border-radius:10px;opacity:0;pointer-events:none;transition:.3s;text-align:center;max-width:90%}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #assistantPanel{display:none;position:fixed;right:15px;bottom:82px;z-index:80;width:min(330px,calc(100% - 30px));background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:14px}
@@ -106,19 +129,47 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
 .assistant-fab{position:fixed;right:17px;bottom:17px;z-index:81;width:55px;height:55px;border-radius:50%;background:var(--gold);font-size:25px}
 #backTop{position:fixed;left:15px;bottom:18px;z-index:70;background:var(--gold);border-radius:50%;width:42px;height:42px;display:none}
 #backTop.show{display:block}
-@media(max-width:850px){.course-grid{grid-template-columns:repeat(3,1fr)}.features,.dashboard-grid{grid-template-columns:repeat(2,1fr)}.navlinks{width:100%;justify-content:center}}
-@media(max-width:560px){.course-grid{grid-template-columns:repeat(2,1fr);gap:10px}.course{padding:16px 8px}.features,.dashboard-grid,.resource-grid,.tool-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:48px 0}.search-wrap{flex-direction:column}.navlinks{gap:10px}.navlinks a{font-size:11px}.badge-grid{grid-template-columns:repeat(2,1fr)}}
+
+@media(max-width:850px){
+.course-grid{grid-template-columns:repeat(3,1fr)}
+.features,.dashboard-grid{grid-template-columns:repeat(2,1fr)}
+.nav{flex-wrap:wrap}
+.navlinks{order:3;width:100%;justify-content:center}
+}
+@media(max-width:560px){
+.course-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.course{padding:16px 8px}
+.features,.dashboard-grid,.resource-grid,.tool-grid{grid-template-columns:repeat(2,1fr)}
+.hero{padding:48px 0}
+.search-wrap{flex-direction:column}
+.nav{flex-wrap:wrap}
+.logo{font-size:19px}
+.nav-actions{margin-left:auto}
+.navlinks{order:3;width:100%;gap:10px}
+.navlinks a{font-size:11px}
+.badge-grid{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
  <div class="container nav">
   <a class="logo" href="#home">🐼 STUDY ORBIT</a>
+
   <nav class="navlinks">
-   <a href="#home">Home</a><a href="#courses">Courses</a><a href="#resources">Resources</a><a href="#dashboard">Dashboard</a><a href="#tools">Tools</a><a href="#community">Community</a>
+   <a href="#home">Home</a>
+   <a href="#courses">Courses</a>
+   <a href="#resources">Resources</a>
+   <a href="#dashboard">Dashboard</a>
+   <a href="#tools">Tools</a>
+   <a href="#community">Community</a>
   </nav>
-  <div><button class="small-btn" id="themeBtn" onclick="toggleTheme()">☀️</button> <button class="small-btn" onclick="openNotifications()">🔔</button></div>
+
+  <div class="nav-actions">
+   <button class="small-btn" onclick="openNotifications()">🔔</button>
+   <button class="small-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
+  </div>
  </div>
 </header>
 
@@ -128,7 +179,7 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
   <div class="hero-tag">✦ YOUR UNIVERSE OF LEARNING ✦</div>
   <span class="panda">🐼</span>
   <h1>WELCOME TO<br><span class="gradient">STUDY ORBIT</span></h1>
-  <p>Learn Beyond Limits. अपने सपनों की तैयारी अब एक ही जगह से शुरू करें। Learn • Practice • Grow.</p>
+  <p>अपने सपनों की तैयारी अब एक ही जगह से शुरू करें। Learn • Practice • Grow.</p>
   <div class="search-wrap">
    <input id="mainSearch" type="search" placeholder="🔎 Search your favourite platform..." oninput="applyFilters()">
    <button class="primary-btn" onclick="applyFilters()">Explore →</button>
@@ -146,64 +197,96 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
 
 <section id="courses">
  <div class="container">
-  <div class="section-head"><h2>🎓 Explore Learning Universe</h2><div class="gold-line"></div><p>अपना प्लेटफॉर्म चुनें और तैयारी शुरू करें।</p></div>
+  <div class="section-head">
+   <h2>🎓 Explore Learning Universe</h2>
+   <div class="gold-line"></div>
+   <p>अपना प्लेटफॉर्म चुनें और तैयारी शुरू करें।</p>
+  </div>
+
   <div class="filter-wrap">
    <button class="filter-btn active" onclick="setFilter('all',this)">🌐 All <span id="allCount">13</span></button>
    <button class="filter-btn" onclick="setFilter('available',this)">🟢 Available <span id="availableCount">10</span></button>
    <button class="filter-btn" onclick="setFilter('coming',this)">🟡 Coming Soon <span id="comingCount">3</span></button>
   </div>
+
   <div class="course-grid" id="courseGrid">
 
    <a class="course available" href="https://nexuslearnings.ai.studio/pw" target="_blank" rel="noopener noreferrer" data-course="Physics Wallah" data-status="available">
-    <span class="status live card-status">● Available</span><img class="course-logo" src="pw.jpg" alt="Physics Wallah"><h3>Physics Wallah</h3><p>Learn with PW</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span>
+    <img class="course-logo" src="pw.jpg" alt="Physics Wallah">
+    <h3>Physics Wallah</h3><p>Learn with PW</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course available" href="https://all.codewithvivek.qzz.io/next-toppers" target="_blank" rel="noopener noreferrer" data-course="Next Toppers" data-status="available">
-    <span class="status live card-status">● Available</span><img class="course-logo" src="np.png" alt="Next Toppers"><h3>Next Toppers</h3><p>Learn and Grow</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span>
+    <img class="course-logo" src="np.png" alt="Next Toppers">
+    <h3>Next Toppers</h3><p>Learn and Grow</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course available" href="https://mjstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" data-course="Mission JEET" data-status="available">
-    <span class="status live card-status">● Available</span><img class="course-logo" src="mj.png" alt="Mission JEET"><h3>Mission JEET</h3><p>Exam Preparation</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span>
+    <img class="course-logo" src="mj.png" alt="Mission JEET">
+    <h3>Mission JEET</h3><p>Exam Preparation</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course available" href="https://parmartoppers.edgeone.dev/" target="_blank" rel="noopener noreferrer" data-course="Parmar Academy" data-status="available">
-    <span class="status live card-status">● Available</span><img class="course-logo" src="pa.jpg" alt="Parmar Academy"><h3>Parmar Academy</h3><p>General Studies</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span>
+    <img class="course-logo" src="pa.jpg" alt="Parmar Academy">
+    <h3>Parmar Academy</h3><p>General Studies</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course available" href="https://rani8batch.edgeone.dev/" target="_blank" rel="noopener noreferrer" data-course="Selection Way" data-status="available">
-    <span class="status live card-status">● Available</span><img class="course-logo" src="sw.png" alt="Selection Way"><h3>Selection Way</h3><p>Smart Preparation</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span>
+    <img class="course-logo" src="sw.png" alt="Selection Way">
+    <h3>Selection Way</h3><p>Smart Preparation</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course available" href="https://doravidyagram.edgeone.dev/" target="_blank" rel="noopener noreferrer" data-course="Vidyagram" data-status="available">
-    <span class="status live card-status">● Available</span><img class="course-logo" src="vg.png" alt="Vidyagram"><h3>Vidyagram</h3><p>Study Resources</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span>
+    <img class="course-logo" src="vg.png" alt="Vidyagram">
+    <h3>Vidyagram</h3><p>Study Resources</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course available" href="https://t.me/+HIE1ZlZEkhplZWY9" target="_blank" rel="noopener noreferrer" data-course="Panda Books" data-status="available">
-    <span class="status live card-status">● Telegram Available</span><span class="course-emoji">📚</span><h3>Panda Books</h3><p>Books and Notes</p><div class="card-bottom">↗ Join Telegram</div>
+    <span class="status live card-status">● Telegram Available</span>
+    <span class="course-emoji">📚</span>
+    <h3>Panda Books</h3><p>Books and Notes</p><div class="card-bottom">↗ Join Telegram</div>
    </a>
 
    <a class="course coming" href="#" data-course="Unacademy" data-status="coming">
-    <span class="status soon card-status">● Coming Soon</span><img class="course-logo" src="un.png" alt="Unacademy"><h3>Unacademy</h3><p>Learn from Experts</p><div class="card-bottom">Server not added yet</div>
+    <span class="status soon card-status">● Coming Soon</span>
+    <img class="course-logo" src="un.png" alt="Unacademy">
+    <h3>Unacademy</h3><p>Learn from Experts</p><div class="card-bottom">Server not added yet</div>
    </a>
 
    <a class="course coming" href="#" data-course="RWA" data-status="coming">
-    <span class="status soon card-status">● Coming Soon</span><img class="course-logo" src="rwa.png" alt="RWA"><h3>RWA</h3><p>Exam Preparation</p><div class="card-bottom">Server not added yet</div>
+    <span class="status soon card-status">● Coming Soon</span>
+    <img class="course-logo" src="rwa.png" alt="RWA">
+    <h3>RWA</h3><p>Exam Preparation</p><div class="card-bottom">Server not added yet</div>
    </a>
 
    <a class="course available" href="https://studypanda.live/exampur" target="_blank" rel="noopener noreferrer" data-course="Exampur" data-status="available">
-    <span class="status live card-status">● Available</span><img class="course-logo" src="exp.jpg" alt="Exampur"><h3>Exampur</h3><p>Competitive Exams</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span>
+    <img class="course-logo" src="exp.jpg" alt="Exampur">
+    <h3>Exampur</h3><p>Competitive Exams</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course available" href="https://pareekshakendra.pareekshakendraankit.workers.dev/" target="_blank" rel="noopener noreferrer" data-course="Pareeksha Kendra" data-status="available">
-    <span class="status live card-status">● Available</span><span class="course-emoji">📝</span><h3>Pareeksha Kendra</h3><p>Mock Tests & Practice</p><div class="card-bottom">↗ Start Practice</div>
+    <span class="status live card-status">● Available</span>
+    <span class="course-emoji">📝</span>
+    <h3>Pareeksha Kendra</h3><p>Mock Tests & Practice</p><div class="card-bottom">↗ Start Practice</div>
    </a>
 
    <a class="course available" href="https://studypanda.live/sarrthiias" target="_blank" rel="noopener noreferrer" data-course="Sarthi IAS" data-status="available">
-    <span class="status live card-status">● Available</span><img class="course-logo" src="ias.png" alt="Sarthi IAS"><h3>Sarthi IAS</h3><p>IAS Preparation</p><div class="card-bottom">↗ Visit Server</div>
+    <span class="status live card-status">● Available</span>
+    <img class="course-logo" src="ias.png" alt="Sarthi IAS">
+    <h3>Sarthi IAS</h3><p>IAS Preparation</p><div class="card-bottom">↗ Visit Server</div>
    </a>
 
    <a class="course coming" href="#" data-course="Careerwill" data-status="coming">
-    <span class="status soon card-status">● Coming Soon</span><img class="course-logo" src="cw.png" alt="Careerwill"><h3>Careerwill</h3><p>Online Learning</p><div class="card-bottom">Server not added yet</div>
+    <span class="status soon card-status">● Coming Soon</span>
+    <img class="course-logo" src="cw.png" alt="Careerwill">
+    <h3>Careerwill</h3><p>Online Learning</p><div class="card-bottom">Server not added yet</div>
    </a>
 
   </div>
@@ -212,7 +295,9 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
 </section>
 
 <section><div class="container"><div class="cta">
- <h2>✨ YOUR SUCCESS STARTS HERE!</h2><p>Your Universe. Your Learning. Your Success.</p><a href="#courses" class="white-btn">Explore Platforms →</a>
+ <h2>✨ YOUR SUCCESS STARTS HERE!</h2>
+ <p>Your Universe. Your Learning. Your Success.</p>
+ <a href="#courses" class="white-btn">Explore Platforms →</a>
 </div></div></section>
 
 <section id="resources">
@@ -264,23 +349,37 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
 </div></div></section>
 </main>
 
-<footer><div class="container"><h2>🐼 STUDY ORBIT</h2><p>LEARN BEYOND LIMITS.</p><p>Learn • Practice • Grow</p><p>© 2026 Study Orbit. All Rights Reserved.</p></div></footer>
+<footer><div class="container"><h2>🐼 STUDY ORBIT</h2><p>Learn • Practice • Grow</p><p>© 2026 Study Orbit. All Rights Reserved.</p></div></footer>
 
-<div class="modal" id="libraryModal" onclick="outsideClose(event,'libraryModal')"><div class="modal-box">
- <div class="modal-top"><h2>📘 Study Materials</h2><button class="close-btn" onclick="closeModal('libraryModal')">✕</button></div>
- <div class="tabs"><button class="tab-btn active" onclick="showLibraryTab('batches',this)">Batches</button><button class="tab-btn" onclick="showLibraryTab('lectures',this)">Lectures</button><button class="tab-btn" onclick="showLibraryTab('pdfs',this)">PDFs</button></div>
- <div id="libraryContent"></div><p style="font-size:12px;color:var(--muted);margin-top:12px">यहां demo items हैं। वास्तविक links बाद में जोड़े जा सकते हैं।</p>
-</div></div>
+<div class="modal" id="libraryModal" onclick="outsideClose(event,'libraryModal')">
+ <div class="modal-box">
+  <div class="modal-top"><h2>📘 Study Materials</h2><button class="close-btn" onclick="closeModal('libraryModal')">✕</button></div>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showLibraryTab('batches',this)">Batches</button>
+   <button class="tab-btn" onclick="showLibraryTab('lectures',this)">Lectures</button>
+   <button class="tab-btn" onclick="showLibraryTab('pdfs',this)">PDFs</button>
+  </div>
+  <div id="libraryContent"></div>
+  <p style="font-size:12px;color:var(--muted);margin-top:12px">यहां demo items हैं। वास्तविक links बाद में जोड़े जा सकते हैं।</p>
+ </div>
+</div>
 
-<div class="modal" id="quizModal" onclick="outsideClose(event,'quizModal')"><div class="modal-box">
- <div class="modal-top"><h2>📰 Daily Current Affairs</h2><button class="close-btn" onclick="closeModal('quizModal')">✕</button></div>
- <div id="quizContent"></div>
-</div></div>
+<div class="modal" id="quizModal" onclick="outsideClose(event,'quizModal')">
+ <div class="modal-box">
+  <div class="modal-top"><h2>📰 Daily Current Affairs</h2><button class="close-btn" onclick="closeModal('quizModal')">✕</button></div>
+  <div id="quizContent"></div>
+ </div>
+</div>
 
-<div class="modal" id="notificationsModal" onclick="outsideClose(event,'notificationsModal')"><div class="modal-box">
- <div class="modal-top"><h2>🔔 Notifications</h2><button class="close-btn" onclick="closeModal('notificationsModal')">✕</button></div>
- <div class="notice">🎉 Welcome to Study Orbit!</div><div class="notice">📚 More study resources and links can be added soon.</div><div class="notice">🌐 10 platform links are now available.</div><div class="notice">📰 Daily Current Affairs: 10 questions every day.</div>
-</div></div>
+<div class="modal" id="notificationsModal" onclick="outsideClose(event,'notificationsModal')">
+ <div class="modal-box">
+  <div class="modal-top"><h2>🔔 Notifications</h2><button class="close-btn" onclick="closeModal('notificationsModal')">✕</button></div>
+  <div class="notice">🎉 Welcome to Study Orbit!</div>
+  <div class="notice">📚 More study resources and links can be added soon.</div>
+  <div class="notice">🌐 10 platform links are now available.</div>
+  <div class="notice">📰 Daily Current Affairs: 10 questions every day.</div>
+ </div>
+</div>
 
 <div id="assistantPanel">
  <div class="modal-top"><b>🐼 Panda Assistant</b><button class="close-btn" onclick="toggleAssistant()">✕</button></div>
@@ -289,12 +388,12 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
  <button class="action-btn" onclick="sendAssistant()">Send</button>
  <p style="font-size:11px;color:var(--muted);margin-top:8px">यह एक basic website assistant है।</p>
 </div>
+
 <button class="assistant-fab" onclick="toggleAssistant()">🐼</button>
 <button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div id="toast"></div>
 
 <script>
-/* Theme */
 function toggleTheme(){
  document.body.classList.toggle("light");
  const light=document.body.classList.contains("light");
@@ -305,21 +404,25 @@ if(localStorage.getItem("soTheme")==="light"){
  document.body.classList.add("light");
  document.getElementById("themeBtn").textContent="🌙";
 }
-window.addEventListener("scroll",()=>document.getElementById("backTop").classList.toggle("show",window.scrollY>400));
+window.addEventListener("scroll",()=>{
+ document.getElementById("backTop").classList.toggle("show",window.scrollY>400);
+});
 
-/* Search and filters */
 let activeFilter="all";
 function setFilter(filter,button){
  activeFilter=filter;
  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");applyFilters();
+ button.classList.add("active");
+ applyFilters();
 }
 function applyFilters(){
  const query=document.getElementById("mainSearch").value.toLowerCase().trim();
- const cards=[...document.querySelectorAll(".course")];let shown=0;
+ const cards=[...document.querySelectorAll(".course")];
+ let shown=0;
  cards.forEach(card=>{
   const visible=card.innerText.toLowerCase().includes(query)&&(activeFilter==="all"||card.dataset.status===activeFilter);
-  card.classList.toggle("hidden",!visible);if(visible)shown++;
+  card.classList.toggle("hidden",!visible);
+  if(visible)shown++;
  });
  document.getElementById("searchMessage").textContent=query?shown+" platform(s) found":"";
  document.getElementById("noResults").classList.toggle("hidden",shown!==0);
@@ -328,33 +431,39 @@ function applyFilters(){
  document.getElementById("comingCount").textContent=cards.filter(c=>c.dataset.status==="coming").length;
 }
 function showToast(message){
- const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");
- clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
 }
 document.querySelectorAll(".course").forEach(card=>card.addEventListener("click",function(e){
- if(this.dataset.status==="coming"){e.preventDefault();showToast("⏳ "+this.dataset.course+" का सर्वर जल्द जोड़ा जाएगा!")}
+ if(this.dataset.status==="coming"){
+  e.preventDefault();
+  showToast("⏳ "+this.dataset.course+" का सर्वर जल्द जोड़ा जाएगा!");
+ }
 }));
 
-/* Library */
 const libraryData={
  batches:[["Demo Batch 2026","Batch details coming soon"],["Foundation Batch","Coming soon"]],
  lectures:[["Mathematics Lecture 01","Demo lecture"],["Reasoning Lecture 01","Demo lecture"]],
  pdfs:[["Mathematics Notes","PDF link coming soon"],["General Studies Notes","PDF link coming soon"]]
 };
-function openLibrary(){document.getElementById("libraryModal").classList.add("show");showLibraryTab("batches",document.querySelector("#libraryModal .tab-btn"))}
+function openLibrary(){
+ document.getElementById("libraryModal").classList.add("show");
+ showLibraryTab("batches",document.querySelector("#libraryModal .tab-btn"));
+}
 function showLibraryTab(tab,button){
  document.querySelectorAll("#libraryModal .tab-btn").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");
- document.getElementById("libraryContent").innerHTML=libraryData[tab].map(x=>`<div class="library-item"><div><b>${escapeHTML(x[0])}</b><br><small>${escapeHTML(x[1])}</small></div><span>Coming soon</span></div>`).join("");
+ document.getElementById("libraryContent").innerHTML=libraryData[tab].map(x=>
+ `<div class="library-item"><div><b>${escapeHTML(x[0])}</b><br><small>${escapeHTML(x[1])}</small></div><span>Coming soon</span></div>`
+ ).join("");
 }
-
-/* Modal helpers */
 function closeModal(id){document.getElementById(id).classList.remove("show")}
 function outsideClose(event,id){if(event.target.id===id)closeModal(id)}
 function openNotifications(){document.getElementById("notificationsModal").classList.add("show")}
 
-/* Daily Current Affairs question bank: 3 sets, 10 questions in each set.
-   Add new questions here to expand the daily question bank. */
 const dailySets=[
 [
 {q:"चंद्रयान-3 ने चंद्रमा पर सफल लैंडिंग किस तारीख को की?",o:["15 अगस्त 2023","23 अगस्त 2023","2 अक्टूबर 2023","26 जनवरी 2023"],a:1,e:"चंद्रयान-3 ने 23 अगस्त 2023 को चंद्रमा पर सफल लैंडिंग की।"},
@@ -390,45 +499,43 @@ const dailySets=[
 {q:"भारत का सर्वोच्च नागरिक सम्मान कौन-सा है?",o:["पद्मश्री","पद्मभूषण","भारत रत्न","परमवीर चक्र"],a:2,e:"भारत रत्न भारत का सर्वोच्च नागरिक सम्मान है।"},
 {q:"विश्व स्वास्थ्य दिवस कब मनाया जाता है?",o:["7 अप्रैल","1 दिसंबर","8 मार्च","10 अक्टूबर"],a:0,e:"विश्व स्वास्थ्य दिवस 7 अप्रैल को मनाया जाता है।"},
 {q:"भारत की संसद के कितने सदन हैं?",o:["एक","दो","तीन","चार"],a:1,e:"भारतीय संसद के दो सदन लोकसभा और राज्यसभा हैं।"},
-{q:"भारत का राष्ट्रीय मतदाता दिवस किस संस्था के स्थापना दिवस पर मनाया जाता है?",o:["UPSC","निर्वाचन आयोग","संसद","सुप्रीम कोर्ट"],a:1,e:"25 जनवरी 1950 को भारत के निर्वाचन आयोग की स्थापना हुई थी।"}
+{q:"भारत के निर्वाचन आयोग की स्थापना कब हुई थी?",o:["25 जनवरी 1950","15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949"],a:0,e:"भारत के निर्वाचन आयोग की स्थापना 25 जनवरी 1950 को हुई थी।"}
 ]
 ];
 
 function getDayNumber(){
- const now=new Date();const start=new Date(2026,0,1);
+ const now=new Date();
+ const start=new Date(2026,0,1);
  return Math.max(0,Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000));
 }
 function getTodayQuestions(){return dailySets[getDayNumber()%dailySets.length]}
-function getTodayKey(){
- const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
-}
-let quizQuestions=[],quizIndex=0,quizScore=0,quizFinished=false,quizLocked=false;
 
+let quizQuestions=[],quizIndex=0,quizScore=0,quizLocked=false;
 function openQuiz(){
  quizQuestions=getTodayQuestions();
- quizIndex=0;quizScore=0;quizFinished=false;quizLocked=false;
+ quizIndex=0;quizScore=0;quizLocked=false;
  document.getElementById("quizModal").classList.add("show");
  renderQuestion();
 }
 function renderQuestion(){
  const q=quizQuestions[quizIndex];
- const percent=Math.round((quizIndex/quizQuestions.length)*100);
+ const percent=Math.round(quizIndex/quizQuestions.length*100);
  document.getElementById("quizContent").innerHTML=`
  <p style="color:var(--gold);font-weight:bold;margin-top:15px">✦ TODAY'S CURRENT AFFAIRS ✦</p>
- <p style="font-size:12px;color:var(--muted)">📅 ${new Date().toLocaleDateString("en-IN")} | सवाल ${quizIndex+1} / ${quizQuestions.length}</p>
+ <p style="font-size:12px;color:var(--muted)">📅 ${new Date().toLocaleDateString("en-IN")} | सवाल ${quizIndex+1} / 10</p>
  <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
  <h3 style="margin:17px 0">${escapeHTML(q.q)}</h3>
  <div>${q.o.map((option,i)=>`<button class="quiz-option" onclick="answerQuestion(${i})">${String.fromCharCode(65+i)}. ${escapeHTML(option)}</button>`).join("")}</div>
  <p id="quizFeedback" style="margin-top:12px;font-weight:bold"></p>
  <p id="quizExplanation" style="margin-top:7px;color:var(--muted);font-size:13px"></p>
- <button id="quizNext" class="action-btn hidden" onclick="nextQuestion()">${quizIndex===9?"See Result":"Next Question →"}</button>`;
+ <button id="quizNext" class="action-btn hidden" onclick="nextQuestion()">Next Question →</button>`;
 }
 function answerQuestion(index){
- if(quizLocked||quizFinished)return;
+ if(quizLocked)return;
  quizLocked=true;
  const q=quizQuestions[quizIndex],correct=index===q.a;
  if(correct)quizScore++;
- document.querySelectorAll(".quiz-option").forEach((btn,i)=>{
+ document.querySelectorAll("#quizContent .quiz-option").forEach((btn,i)=>{
   btn.disabled=true;
   if(i===q.a)btn.style.borderColor="#36d6a0";
   if(i===index&&!correct)btn.style.borderColor="#ef7777";
@@ -446,8 +553,7 @@ function nextQuestion(){
  finishQuiz();
 }
 function finishQuiz(){
- quizFinished=true;
- const percentage=Math.round((quizScore/quizQuestions.length)*100);
+ const percentage=Math.round(quizScore/10*100);
  saveQuizResult(percentage);
  document.getElementById("quizContent").innerHTML=`
  <div style="text-align:center;padding:25px 5px">
@@ -457,29 +563,35 @@ function finishQuiz(){
   <h1 style="font-size:45px;color:var(--gold)">${quizScore}/10</h1>
   <h3>${percentage}% Score</h3>
   <p style="margin:12px 0">${percentage>=80?"शानदार प्रदर्शन! 🎉":percentage>=50?"अच्छी कोशिश! अभ्यास जारी रखो।":"कोई बात नहीं, कल फिर कोशिश करना।"}</p>
-  <p style="color:var(--muted);font-size:13px">अगला नया सवालों का सेट कल उपलब्ध होगा।</p>
+  <p style="color:var(--muted);font-size:13px">अगला सवालों का सेट कल उपलब्ध होगा।</p>
   <button class="action-btn" onclick="closeModal('quizModal')">Close</button>
  </div>`;
 }
 
-/* Planner */
 function getTasks(){try{return JSON.parse(localStorage.getItem("soTasks")||"[]")}catch(e){return []}}
 function saveTasks(tasks){localStorage.setItem("soTasks",JSON.stringify(tasks))}
 function addTask(){
  const input=document.getElementById("taskInput"),value=input.value.trim();
  if(!value)return showToast("पहले अपना task लिखें!");
- const tasks=getTasks();tasks.push({text:value,done:false});saveTasks(tasks);input.value="";renderDashboard();
+ const tasks=getTasks();
+ tasks.push({text:value,done:false});
+ saveTasks(tasks);input.value="";renderDashboard();
 }
 function toggleTask(index){
  const tasks=getTasks();if(!tasks[index])return;
  tasks[index].done=!tasks[index].done;saveTasks(tasks);
- if(tasks[index].done)recordStudyDay();renderDashboard();
+ if(tasks[index].done)recordStudyDay();
+ renderDashboard();
 }
-function deleteTask(index){const tasks=getTasks();tasks.splice(index,1);saveTasks(tasks);renderDashboard()}
-
-/* Streak */
+function deleteTask(index){
+ const tasks=getTasks();tasks.splice(index,1);saveTasks(tasks);renderDashboard();
+}
+function todayKey(){
+ const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
 function recordStudyDay(){
- const today=getTodayKey();let days=JSON.parse(localStorage.getItem("soStudyDays")||"[]");
+ const today=todayKey();
+ let days=JSON.parse(localStorage.getItem("soStudyDays")||"[]");
  if(!days.includes(today))days.push(today);
  localStorage.setItem("soStudyDays",JSON.stringify(days));
 }
@@ -492,25 +604,24 @@ function getStreak(){
  }
  return count;
 }
-
-/* Quiz scores */
 function getResults(){try{return JSON.parse(localStorage.getItem("soQuizResults")||"[]")}catch(e){return []}}
 function saveQuizResult(score){
  const results=getResults();results.push(score);
- localStorage.setItem("soQuizResults",JSON.stringify(results));renderDashboard();
+ localStorage.setItem("soQuizResults",JSON.stringify(results));
+ renderDashboard();
 }
-
-/* Achievements and Dashboard */
 function renderAchievements(tasks,done,results,streak){
  const badges=[
-  ["🌱","First Step","Add your first task",tasks.length>=1],
-  ["✅","Task Master","Complete 5 tasks",done>=5],
-  ["🧠","Quiz Starter","Attempt a quiz",results.length>=1],
-  ["🎯","Quiz Expert","Score 100%",results.includes(100)],
-  ["🔥","3 Day Streak","Study 3 days",streak>=3],
-  ["🏆","Study Champion","Complete 20 tasks",done>=20]
+ ["🌱","First Step","Add your first task",tasks.length>=1],
+ ["✅","Task Master","Complete 5 tasks",done>=5],
+ ["🧠","Quiz Starter","Attempt a quiz",results.length>=1],
+ ["🎯","Quiz Expert","Score 100%",results.includes(100)],
+ ["🔥","3 Day Streak","Study 3 days",streak>=3],
+ ["🏆","Study Champion","Complete 20 tasks",done>=20]
  ];
- document.getElementById("badgeGrid").innerHTML=badges.map(b=>`<div class="achievement ${b[3]?"":"locked"}"><span>${b[0]}</span><b>${b[1]}</b><br>${b[2]}<br>${b[3]?"Unlocked ✓":"Locked"}</div>`).join("");
+ document.getElementById("badgeGrid").innerHTML=badges.map(b=>
+ `<div class="achievement ${b[3]?"":"locked"}"><span>${b[0]}</span><b>${b[1]}</b><br>${b[2]}<br>${b[3]?"Unlocked ✓":"Locked"}</div>`
+ ).join("");
 }
 function renderDashboard(){
  const tasks=getTasks(),done=tasks.filter(t=>t.done).length;
@@ -525,33 +636,33 @@ function renderDashboard(){
  document.getElementById("streakCount").textContent=streak+" Days";
  document.getElementById("streakMessage").textContent=streak?"🔥 शानदार! अपनी learning जारी रखें।":"आज का पहला task पूरा करें!";
  document.getElementById("leaderboard").textContent="🏅 "+done+" tasks completed";
- document.getElementById("taskList").innerHTML=tasks.length?tasks.map((t,i)=>`
- <div class="notice"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i})"><span style="${t.done?"text-decoration:line-through;opacity:.6":""}">${escapeHTML(t.text)}</span></label><button onclick="deleteTask(${i})" style="margin-top:7px;color:#ef7777;background:transparent">Delete</button></div>`).join(""):'<p class="empty">No tasks yet. Add your first task!</p>';
+ document.getElementById("taskList").innerHTML=tasks.length?tasks.map((t,i)=>
+ `<div class="notice"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i})"><span style="${t.done?"text-decoration:line-through;opacity:.6":""}">${escapeHTML(t.text)}</span></label><button onclick="deleteTask(${i})" style="margin-top:7px;color:#ef7777;background:transparent">Delete</button></div>`
+ ).join(""):'<p class="empty">No tasks yet. Add your first task!</p>';
  renderAchievements(tasks,done,results,streak);
 }
-
-/* Panda Assistant */
 function toggleAssistant(){document.getElementById("assistantPanel").classList.toggle("show")}
 function sendAssistant(){
- const input=document.getElementById("assistantInput"),message=input.value.trim();if(!message)return;
+ const input=document.getElementById("assistantInput"),message=input.value.trim();
+ if(!message)return;
  const box=document.getElementById("assistantMessages");
  const user=document.createElement("p");user.textContent="You: "+message;box.appendChild(user);
- const lower=message.toLowerCase();let reply="मैं एक basic helper हूँ। Courses, quiz, planner या study resources के बारे में पूछ सकते हैं।";
+ const lower=message.toLowerCase();
+ let reply="मैं एक basic helper हूँ। Courses, quiz, planner या study resources के बारे में पूछ सकते हैं।";
  if(lower.includes("math"))reply="Mathematics की तैयारी के लिए Courses सेक्शन में उपलब्ध platforms देखें।";
  else if(lower.includes("quiz")||lower.includes("current affairs"))reply="Daily Current Affairs में हर दिन 10 सवाल हल कर सकते हैं।";
  else if(lower.includes("planner"))reply="Dashboard में Study Planner से daily tasks जोड़ें।";
  else if(lower.includes("course")||lower.includes("platform"))reply="Courses सेक्शन में अपना पसंदीदा platform चुनें।";
- else if(lower.includes("theme"))reply="ऊपर ☀️ या 🌙 बटन दबाकर theme बदल सकते हैं।";
+ else if(lower.includes("theme"))reply="ऊपर दाईं तरफ ☀️ या 🌙 बटन से theme बदलें।";
  else if(lower.includes("pdf")||lower.includes("notes"))reply="Study Resources में Study Materials खोलें।";
- const answer=document.createElement("p");answer.textContent="🐼 Panda: "+reply;answer.style.marginTop="8px";
+ const answer=document.createElement("p");
+ answer.textContent="🐼 Panda: "+reply;
+ answer.style.marginTop="8px";
  box.appendChild(answer);box.scrollTop=box.scrollHeight;input.value="";
 }
-
-/* Safe text helper */
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
 renderDashboard();
 applyFilters();
 </script>
