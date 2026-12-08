@@ -148,6 +148,10 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
 .library-item a{color:var(--gold);font-weight:800}
 .quiz-option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border-radius:10px;background:var(--bg2);color:var(--text);border:1px solid var(--border)}
 .quiz-option:hover{border-color:var(--gold)}
+.quiz-option:disabled{cursor:default;opacity:1}
+.quiz-option.correct{border-color:#36d6a0;background:rgba(54,214,160,.12)}
+.quiz-option.wrong{border-color:#ff7777;background:rgba(255,100,100,.12)}
+.quiz-date{display:inline-block;padding:6px 12px;border-radius:20px;background:rgba(245,199,94,.12);color:var(--gold);font-size:12px;font-weight:bold;margin:10px 0}
 .hidden{display:none!important}
 .empty{text-align:center;color:var(--muted);padding:20px}
 #toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);z-index:200;background:#17213b;color:white;padding:13px 19px;border-radius:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;text-align:center;width:max-content;max-width:90%}
@@ -276,10 +280,11 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
     <h3>Vidyagram</h3><p>Study Resources</p><div class="card-bottom">Server not added yet</div>
    </a>
 
-   <a class="course coming" href="#" data-course="Panda Books" data-status="coming">
-    <span class="status soon card-status">● Coming Soon</span>
+   <!-- Panda Books Telegram link added -->
+   <a class="course available" href="https://t.me/+HIE1ZlZEkhplZWY9" target="_blank" rel="noopener noreferrer" data-course="Panda Books" data-status="available">
+    <span class="status live card-status">● Telegram Available</span>
     <span class="course-emoji">📚</span><h3>Panda Books</h3>
-    <p>Books and Notes</p><div class="card-bottom">Server not added yet</div>
+    <p>Books and Notes</p><div class="card-bottom">↗ Join Telegram</div>
    </a>
 
    <a class="course coming" href="#" data-course="Unacademy" data-status="coming">
@@ -333,7 +338,7 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
   <div class="section-head"><h2>📖 Study Resources</h2><div class="gold-line"></div><p>आपकी तैयारी के लिए उपयोगी सेक्शन।</p></div>
   <div class="resource-grid">
    <div class="resource"><div class="emoji">📘</div><h3>Study Materials</h3><p>Notes, PDFs और learning resources के लिए।</p><button class="action-btn" onclick="openLibrary('Study Materials')">Explore</button></div>
-   <div class="resource"><div class="emoji">📝</div><h3>Mock Tests</h3><p>अपनी तैयारी को practice से बेहतर बनाएं।</p><button class="action-btn" onclick="openQuiz()">Start Quiz</button></div>
+   <div class="resource"><div class="emoji">🌍</div><h3>Daily Current Affairs</h3><p>हर दिन एक नया Current Affairs सवाल हल करें।</p><button class="action-btn" onclick="openQuiz()">Today's Question</button></div>
    <div class="resource"><div class="emoji">🔔</div><h3>Learning Updates</h3><p>नए अपडेट और सूचनाएं देखें।</p><button class="action-btn" onclick="openNotifications()">View Updates</button></div>
   </div>
  </div>
@@ -371,7 +376,7 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
  <div class="container">
   <div class="section-head"><h2>⚡ Student Tools</h2><div class="gold-line"></div><p>पढ़ाई को आसान बनाने वाले smart tools।</p></div>
   <div class="tool-grid">
-   <div class="tool-card"><div class="emoji">🧠</div><h3>Daily Quiz</h3><p>एक छोटा quiz देकर अपनी knowledge जांचें।</p><button class="action-btn" onclick="openQuiz()">Play Quiz</button></div>
+   <div class="tool-card"><div class="emoji">🌍</div><h3>Daily Current Affairs</h3><p>आज का नया सवाल हल करें और अपना ज्ञान जांचें।</p><button class="action-btn" onclick="openQuiz()">Play Today's Quiz</button></div>
    <div class="tool-card"><div class="emoji">🔎</div><h3>Smart Search</h3><p>किसी platform को जल्दी खोजें।</p><a class="action-btn" href="#home">Go to Search</a></div>
    <div class="tool-card"><div class="emoji">🔔</div><h3>Notifications</h3><p>वेबसाइट के updates और announcements।</p><button class="action-btn" onclick="openNotifications()">Open</button></div>
   </div>
@@ -407,7 +412,7 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
 </div>
 
 <div class="modal" id="quizModal" onclick="outsideClose(event,'quizModal')">
- <div class="modal-box"><div class="modal-top"><h2>🧠 Daily Quiz</h2><button class="close-btn" onclick="closeModal('quizModal')">✕</button></div><div id="quizContent"></div></div>
+ <div class="modal-box"><div class="modal-top"><h2>🌍 Daily Current Affairs</h2><button class="close-btn" onclick="closeModal('quizModal')">✕</button></div><div id="quizContent"></div></div>
 </div>
 
 <div class="modal" id="notificationsModal" onclick="outsideClose(event,'notificationsModal')">
@@ -417,6 +422,7 @@ footer p{font-size:12px;color:#aab5ca;margin-top:7px}
   <div class="notice">📚 More study resources and links can be added soon.</div>
   <div class="notice">🌐 Six external platform servers are now linked to their cards.</div>
   <div class="notice">🏆 Complete tasks and quizzes to unlock achievements.</div>
+  <div class="notice">🌍 Daily Current Affairs: हर दिन नया सवाल हल करें!</div>
  </div>
 </div>
 
@@ -521,32 +527,84 @@ function closeModal(id){document.getElementById(id).classList.remove("show")}
 function outsideClose(event,id){if(event.target.id===id)closeModal(id)}
 function openNotifications(){document.getElementById("notificationsModal").classList.add("show")}
 
-/* Quiz */
+/* Daily Current Affairs Question Bank
+   Date changes automatically select the next question.
+   Add new verified questions to this list to extend the daily schedule. */
 const questions=[
- {q:"भारत की राजधानी क्या है?",options:["Mumbai","New Delhi","Kolkata","Chennai"],answer:1},
- {q:"2 + 8 × 2 का मान क्या है?",options:["20","18","12","16"],answer:1},
- {q:"भारत का राष्ट्रीय पशु कौन है?",options:["Lion","Elephant","Tiger","Leopard"],answer:2},
- {q:"एक सप्ताह में कितने दिन होते हैं?",options:["5","6","7","8"],answer:2},
- {q:"सूर्य किस दिशा से निकलता है?",options:["West","North","South","East"],answer:3}
+ {q:"2024 के ग्रीष्मकालीन ओलंपिक खेल किस शहर में आयोजित हुए?",options:["लंदन","पेरिस","टोक्यो","रोम"],answer:1,explain:"2024 Summer Olympics का आयोजन पेरिस, फ्रांस में हुआ।"},
+ {q:"COP29 जलवायु सम्मेलन 2024 किस देश में आयोजित हुआ?",options:["भारत","ब्राजील","अज़रबैजान","जापान"],answer:2,explain:"COP29 का आयोजन बाकू, अज़रबैजान में हुआ।"},
+ {q:"2024 का नोबेल शांति पुरस्कार किस संगठन को दिया गया?",options:["WHO","Nihon Hidankyo","UNICEF","UNESCO"],answer:1,explain:"जापान के परमाणु बम पीड़ितों के संगठन Nihon Hidankyo को यह पुरस्कार मिला।"},
+ {q:"2025 में महाकुंभ का आयोजन किस शहर में हुआ?",options:["हरिद्वार","नासिक","उज्जैन","प्रयागराज"],answer:3,explain:"2025 का महाकुंभ उत्तर प्रदेश के प्रयागराज में आयोजित हुआ।"},
+ {q:"ISRO के SpaDeX मिशन का मुख्य उद्देश्य क्या था?",options:["चंद्रमा पर उतरना","अंतरिक्ष में docking तकनीक का प्रदर्शन","सूर्य का अध्ययन","मंगल पर रोवर भेजना"],answer:1,explain:"SpaDeX मिशन का उद्देश्य अंतरिक्ष में दो उपग्रहों की docking तकनीक का प्रदर्शन था।"},
+ {q:"2025 ICC Champions Trophy किस टीम ने जीती?",options:["ऑस्ट्रेलिया","भारत","न्यूज़ीलैंड","दक्षिण अफ्रीका"],answer:1,explain:"भारत ने 2025 ICC Champions Trophy का खिताब जीता।"},
+ {q:"2024 का साहित्य का नोबेल पुरस्कार किसे मिला?",options:["Han Kang","Jon Fosse","Annie Ernaux","Abdulrazak Gurnah"],answer:0,explain:"दक्षिण कोरिया की लेखिका Han Kang को 2024 का साहित्य का नोबेल पुरस्कार मिला।"},
+ {q:"2025 में G20 की अध्यक्षता किस देश ने की?",options:["भारत","ब्राजील","दक्षिण अफ्रीका","इटली"],answer:2,explain:"2025 में G20 की अध्यक्षता दक्षिण अफ्रीका के पास थी।"},
+ {q:"2024 में आयोजित विश्व पर्यावरण दिवस की थीम किस विषय पर केंद्रित थी?",options:["प्लास्टिक प्रदूषण","भूमि पुनर्स्थापन, मरुस्थलीकरण और सूखा","समुद्री जीवन","स्वच्छ ऊर्जा"],answer:1,explain:"2024 विश्व पर्यावरण दिवस का फोकस भूमि पुनर्स्थापन, मरुस्थलीकरण और सूखा सहनशीलता था।"},
+ {q:"2024 में भारत रत्न से सम्मानित कृषि वैज्ञानिक कौन थे?",options:["एम. एस. स्वामीनाथन","वर्गीज कुरियन","सी. एन. आर. राव","रघुनाथ माशेलकर"],answer:0,explain:"कृषि वैज्ञानिक डॉ. एम. एस. स्वामीनाथन को 2024 में मरणोपरांत भारत रत्न दिया गया।"},
+ {q:"2024 में किस देश ने पहली बार पुरुष T20 क्रिकेट विश्व कप जीता?",options:["न्यूज़ीलैंड","दक्षिण अफ्रीका","भारत","इंग्लैंड"],answer:2,explain:"भारत ने 2024 ICC Men's T20 World Cup जीता।"},
+ {q:"2024 में ओलंपिक खेलों में भारत ने किस खेल में अपना पहला व्यक्तिगत स्वर्ण पदक जीता था?",options:["कुश्ती","भाला फेंक","बैडमिंटन","शूटिंग"],answer:1,explain:"नीरज चोपड़ा ने टोक्यो 2020 में भाला फेंक में भारत का पहला व्यक्तिगत ओलंपिक स्वर्ण जीता था।"},
+ {q:"2024 में COP29 की मेजबानी किस शहर ने की?",options:["दुबई","बाकू","पेरिस","नैरोबी"],answer:1,explain:"COP29 सम्मेलन बाकू, अज़रबैजान में आयोजित हुआ।"},
+ {q:"2025 में विश्व पुस्तक राजधानी किस शहर को चुना गया?",options:["रियो डी जेनेरो","नई दिल्ली","काहिरा","टोक्यो"],answer:0,explain:"UNESCO ने रियो डी जेनेरो को 2025 World Book Capital चुना।"},
+ {q:"2024 में भारत के मुख्य चुनाव आयुक्त कौन थे?",options:["राजीव कुमार","सुशील चंद्रा","ओम प्रकाश रावत","नसीम जैदी"],answer:0,explain:"2024 में राजीव कुमार भारत के मुख्य चुनाव आयुक्त थे।"},
+ {q:"2024 का नोबेल भौतिकी पुरस्कार किन्हें मिला?",options:["Roger Penrose और Reinhard Genzel","John Hopfield और Geoffrey Hinton","Pierre Agostini और Ferenc Krausz","Alain Aspect और Anton Zeilinger"],answer:1,explain:"John Hopfield और Geoffrey Hinton को 2024 का भौतिकी नोबेल पुरस्कार मिला।"},
+ {q:"2025 में विश्व एक्सपो किस जापानी शहर में आयोजित हुआ?",options:["टोक्यो","क्योटो","ओसाका","हिरोशिमा"],answer:2,explain:"Expo 2025 का आयोजन ओसाका, जापान में हुआ।"},
+ {q:"2024 में भारत की पहली अंडरवाटर मेट्रो किस शहर में शुरू हुई?",options:["मुंबई","कोलकाता","चेन्नई","कोच्चि"],answer:1,explain:"कोलकाता में हुगली नदी के नीचे से गुजरने वाली अंडरवाटर मेट्रो सेवा शुरू हुई।"},
+ {q:"2024 में किस भारतीय खिलाड़ी ने शतरंज विश्व चैंपियनशिप जीती?",options:["आर. प्रज्ञानानंद","विश्वनाथन आनंद","डी. गुकेश","अर्जुन एरिगैसी"],answer:2,explain:"डी. गुकेश ने 2024 में विश्व शतरंज चैंपियन का खिताब जीता।"},
+ {q:"2025 में अंतरराष्ट्रीय योग दिवस की थीम क्या थी?",options:["Yoga for Self and Society","Yoga for One Earth, One Health","Yoga at Home","Yoga for Humanity"],answer:1,explain:"2025 की थीम 'Yoga for One Earth, One Health' थी।"}
 ];
-let quizIndex=0,quizScore=0,quizAnswered=false;
-function openQuiz(){quizIndex=0;quizScore=0;document.getElementById("quizModal").classList.add("show");renderQuestion()}
+
+function getTodayIndex(){
+ const start=new Date(new Date().getFullYear(),0,0);
+ const today=new Date();
+ const dayNumber=Math.floor((today-start)/86400000);
+ return (dayNumber-1)%questions.length;
+}
+function getTodayQuestion(){return questions[getTodayIndex()]}
+function getTodayDate(){
+ return new Date().toLocaleDateString("hi-IN",{day:"numeric",month:"long",year:"numeric"});
+}
+let quizAnswered=false,quizScore=0;
+function openQuiz(){
+ document.getElementById("quizModal").classList.add("show");
+ renderQuestion();
+}
 function renderQuestion(){
+ const q=getTodayQuestion();
  const box=document.getElementById("quizContent");
- if(quizIndex>=questions.length){
-  const percent=Math.round(quizScore/questions.length*100);saveQuizResult(percent);
-  box.innerHTML=`<h3>Quiz Completed! 🎉</h3><p style="margin:15px 0">Your Score: <b>${quizScore}/${questions.length}</b> (${percent}%)</p><button class="action-btn" onclick="openQuiz()">Try Again</button>`;return;
- }
- quizAnswered=false;const q=questions[quizIndex];
- box.innerHTML=`<p style="color:var(--muted)">Question ${quizIndex+1} of ${questions.length}</p><div class="progress-track"><div class="progress-fill" style="width:${(quizIndex/questions.length)*100}%"></div></div><h3 style="margin:12px 0">${q.q}</h3><div>${q.options.map((o,i)=>`<button class="quiz-option" onclick="answerQuestion(${i})">${o}</button>`).join("")}</div><p id="quizFeedback" style="margin-top:10px"></p><button id="nextQuestion" class="action-btn hidden" onclick="nextQuestion()">Next →</button>`;
+ quizAnswered=false;quizScore=0;
+ box.innerHTML=`
+  <div class="quiz-date">📅 आज का सवाल • ${getTodayDate()}</div>
+  <p style="color:var(--muted);font-size:13px">Daily Current Affairs Challenge</p>
+  <div class="progress-track"><div class="progress-fill" id="dailyProgress" style="width:0%"></div></div>
+  <h3 style="margin:18px 0 12px">${escapeHTML(q.q)}</h3>
+  <div id="dailyOptions">${q.options.map((o,i)=>`<button class="quiz-option" onclick="answerQuestion(${i})">${String.fromCharCode(65+i)}. ${escapeHTML(o)}</button>`).join("")}</div>
+  <p id="quizFeedback" style="margin-top:12px;font-size:14px"></p>
+  <div id="quizExplanation" class="notice hidden"></div>
+  <div id="dailyResult" class="hidden"></div>
+  <p style="font-size:11px;color:var(--muted);margin-top:14px">हर दिन तारीख बदलने पर सवाल अपने-आप बदल जाएगा।</p>`;
 }
 function answerQuestion(index){
- if(quizAnswered)return;quizAnswered=true;
- const correct=questions[quizIndex].answer===index;if(correct)quizScore++;
- document.getElementById("quizFeedback").textContent=correct?"✅ Correct answer!":"❌ Correct answer: "+questions[quizIndex].options[questions[quizIndex].answer];
- document.getElementById("nextQuestion").classList.remove("hidden");
+ if(quizAnswered)return;
+ quizAnswered=true;
+ const q=getTodayQuestion();
+ const correct=q.answer===index;
+ quizScore=correct?100:0;
+ const buttons=document.querySelectorAll("#dailyOptions .quiz-option");
+ buttons.forEach((button,i)=>{
+  button.disabled=true;
+  if(i===q.answer)button.classList.add("correct");
+  else if(i===index)button.classList.add("wrong");
+ });
+ document.getElementById("dailyProgress").style.width="100%";
+ document.getElementById("quizFeedback").textContent=correct?"✅ बिल्कुल सही जवाब!":"❌ आपका जवाब सही नहीं है।";
+ const explain=document.getElementById("quizExplanation");
+ explain.classList.remove("hidden");
+ explain.textContent="📘 Explanation: "+q.explain;
+ const result=document.getElementById("dailyResult");
+ result.classList.remove("hidden");
+ result.innerHTML=`<h3 style="margin-top:15px">आज का परिणाम: ${correct?"100% 🎉":"0%"}</h3><p style="color:var(--muted);font-size:13px">कल फिर एक नया सवाल मिलेगा।</p><button class="action-btn" onclick="closeModal('quizModal')">Done</button>`;
+ saveQuizResult(quizScore);
 }
-function nextQuestion(){quizIndex++;renderQuestion()}
 
 /* Planner */
 function getTasks(){try{return JSON.parse(localStorage.getItem("soTasks")||"[]")}catch(e){return []}}
@@ -630,7 +688,7 @@ function sendAssistant(){
  const lower=message.toLowerCase();
  let reply="मैं एक basic helper हूँ। Courses, quiz, planner या study resources के बारे में पूछ सकते हैं।";
  if(lower.includes("math"))reply="Mathematics की तैयारी के लिए Courses सेक्शन में उपलब्ध platforms देखें।";
- else if(lower.includes("quiz"))reply="Daily Quiz शुरू करने के लिए Tools सेक्शन में Play Quiz दबाएं।";
+ else if(lower.includes("quiz")||lower.includes("current affairs"))reply="Daily Current Affairs खोलने के लिए Resources या Tools सेक्शन में Today's Question दबाएं।";
  else if(lower.includes("planner"))reply="Dashboard में Study Planner से अपने daily tasks जोड़ सकते हैं।";
  else if(lower.includes("course")||lower.includes("platform"))reply="Courses सेक्शन में अपना पसंदीदा platform चुनें।";
  else if(lower.includes("dark")||lower.includes("theme"))reply="ऊपर 🌙 या ☀️ बटन दबाकर theme बदल सकते हैं।";
