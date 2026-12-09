@@ -1,0 +1,21 @@
+
+{
+  "id": "./",
+  "name": "STUDY ORBIT",
+  "short_name": "STUDY ORBIT",
+  "description": "Your Learning Universe",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070d20",
+  "theme_color": "#070d20",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
