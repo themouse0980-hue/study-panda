@@ -4,35 +4,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080f26">
+<meta name="theme-color" content="#edf6ff">
 <title>STUDY ORBIT 🐼 | Learn • Practice • Grow</title>
 
 <style>
 :root{
-  --bg:#070d20;
-  --surface:rgba(17,31,65,.76);
-  --surface2:rgba(20,39,78,.68);
-  --text:#f1f6ff;
-  --muted:#a8b9dc;
-  --blue:#62aaff;
-  --navy:#e7f1ff;
-  --gold:#f5c45c;
-  --border:rgba(124,173,255,.22);
-  --green:#36e3a5;
-  --shadow:0 12px 38px rgba(0,0,0,.25);
-}
-body.light{
   --bg:#edf6ff;
-  --surface:rgba(255,255,255,.88);
-  --surface2:rgba(245,249,255,.9);
+  --surface:#ffffff;
+  --surface2:#f5f9ff;
   --text:#10264b;
   --muted:#637694;
   --blue:#1769e8;
   --navy:#102b59;
   --gold:#e8ad35;
   --border:#dce9fa;
-  --green:#08ae75;
   --shadow:0 12px 35px rgba(28,83,155,.10);
+  --green:#08ae75;
+}
+body.dark{
+  --bg:#091426;
+  --surface:#12223b;
+  --surface2:#172b49;
+  --text:#edf5ff;
+  --muted:#a9bad3;
+  --blue:#65a5ff;
+  --navy:#dceaff;
+  --gold:#f5c45c;
+  --border:#263b59;
+  --shadow:0 12px 35px rgba(0,0,0,.25);
+  --green:#32d69b;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -40,68 +40,19 @@ body{
   font-family:Arial,Helvetica,sans-serif;
   background:var(--bg);
   color:var(--text);
-  transition:background .3s,color .3s;
+  transition:.25s;
   overflow-x:hidden;
-  min-height:100vh;
-}
-body:not(.light){
-  background:
-    radial-gradient(ellipse at 12% 15%,rgba(31,91,190,.27),transparent 32%),
-    radial-gradient(ellipse at 88% 30%,rgba(94,44,173,.22),transparent 32%),
-    radial-gradient(ellipse at 50% 75%,rgba(14,102,190,.18),transparent 35%),
-    linear-gradient(145deg,#050a19,#0a1531 48%,#080d21);
-  background-attachment:fixed;
-}
-body:not(.light)::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background-image:
-    radial-gradient(2px 2px at 20px 30px,#fff 45%,transparent 55%),
-    radial-gradient(1px 1px at 80px 110px,#9ecaff 45%,transparent 55%),
-    radial-gradient(2px 2px at 160px 70px,#fff 45%,transparent 55%),
-    radial-gradient(1px 1px at 240px 180px,#b9d7ff 45%,transparent 55%),
-    radial-gradient(2px 2px at 300px 35px,#fff 45%,transparent 55%),
-    radial-gradient(1px 1px at 370px 130px,#9ecaff 45%,transparent 55%),
-    radial-gradient(1px 1px at 440px 60px,#fff 45%,transparent 55%);
-  background-size:500px 230px;
-  opacity:.55;
-  animation:starDrift 65s linear infinite;
-}
-body:not(.light)::after{
-  content:"";
-  position:fixed;
-  inset:-30%;
-  z-index:-1;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse at 25% 40%,rgba(31,112,255,.12),transparent 28%),
-    radial-gradient(ellipse at 70% 60%,rgba(153,75,255,.10),transparent 30%);
-  filter:blur(25px);
-  animation:nebula 16s ease-in-out infinite alternate;
-}
-@keyframes starDrift{
-  from{transform:translateY(0)}
-  to{transform:translateY(-230px)}
-}
-@keyframes nebula{
-  from{transform:translateX(-2%) scale(1)}
-  to{transform:translateX(3%) scale(1.08)}
 }
 button,a{font:inherit}
 a{text-decoration:none;color:inherit}
 button{cursor:pointer}
 .container{width:min(1160px,92%);margin:auto}
-
 header{
   position:sticky;top:0;z-index:100;
-  background:rgba(7,15,37,.78);
-  backdrop-filter:blur(18px);
+  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  backdrop-filter:blur(16px);
   border-bottom:1px solid var(--border);
 }
-body.light header{background:rgba(255,255,255,.9)}
 .nav{
   min-height:72px;display:flex;align-items:center;
   justify-content:space-between;gap:12px;
@@ -114,61 +65,49 @@ body.light header{background:rgba(255,255,255,.9)}
 .brand-panda{font-size:27px}
 .nav-actions{display:flex;align-items:center;gap:9px}
 .icon-btn{
-  border:1px solid var(--border);
-  background:var(--surface);
-  color:var(--text);width:39px;height:39px;
-  border-radius:13px;font-size:18px;
-  display:grid;place-items:center;
-  backdrop-filter:blur(12px);
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--text);width:39px;height:39px;border-radius:13px;
+  font-size:18px;display:grid;place-items:center;
 }
-.icon-btn:hover{border-color:var(--blue);transform:translateY(-2px)}
-
 .hero{
   position:relative;overflow:hidden;
-  padding:82px 0 52px;text-align:center;
-  background:radial-gradient(ellipse at center,rgba(28,104,225,.13),transparent 65%);
+  padding:76px 0 50px;text-align:center;
+  background:
+  radial-gradient(circle at 15% 20%,rgba(48,133,255,.13),transparent 30%),
+  radial-gradient(circle at 85% 30%,rgba(245,190,75,.16),transparent 28%);
 }
 .hero::before,.hero::after{
   content:"";position:absolute;border-radius:50%;
-  border:1px solid rgba(100,169,255,.13);
-  pointer-events:none;
+  border:1px solid rgba(43,123,229,.13);
+  width:260px;height:260px;pointer-events:none;
 }
-.hero::before{width:330px;height:330px;left:-170px;top:5px}
-.hero::after{width:430px;height:430px;right:-230px;bottom:-150px}
+.hero::before{left:-140px;top:20px}
+.hero::after{right:-140px;bottom:-90px}
 .hero-inner{position:relative;z-index:1}
 .hero-tag{
   display:inline-flex;align-items:center;gap:7px;
   border:1px solid var(--border);border-radius:30px;
-  background:var(--surface);padding:9px 16px;
+  background:var(--surface);padding:8px 15px;
   font-size:11px;font-weight:900;letter-spacing:1.5px;
-  color:var(--blue);backdrop-filter:blur(15px);
-  box-shadow:0 0 25px rgba(48,127,255,.13);
+  color:var(--blue);
 }
 .hero h1{
-  margin:25px 0 13px;
-  font-size:clamp(37px,7vw,70px);
+  margin:23px 0 12px;font-size:clamp(37px,7vw,68px);
   font-weight:1000;letter-spacing:-2px;line-height:1.08;
-  background:linear-gradient(100deg,#fff,#8bc7ff,#b6a4ff,#fff);
-  background-size:250% auto;
-  -webkit-background-clip:text;background-clip:text;
-  color:transparent;
-  animation:shine 6s linear infinite;
-  filter:drop-shadow(0 0 20px rgba(77,151,255,.24));
-}
-body.light .hero h1{
   background:linear-gradient(100deg,#12366e,#1676ee,#d69b25,#1769e8);
   background-size:250% auto;
   -webkit-background-clip:text;background-clip:text;
+  color:transparent;animation:shine 6s linear infinite;
 }
 @keyframes shine{to{background-position:250% center}}
 .hero-hindi{
-  font-size:clamp(17px,3vw,23px);
-  font-weight:800;line-height:1.6;margin:13px auto 8px;
+  font-size:clamp(17px,3vw,23px);font-weight:800;
+  line-height:1.6;margin:13px auto 8px;
 }
 .hero-sub{color:var(--muted);font-weight:700;letter-spacing:2px}
 .hero-buttons{
   display:flex;justify-content:center;gap:12px;
-  flex-wrap:wrap;margin-top:29px;
+  flex-wrap:wrap;margin-top:28px;
 }
 .btn{
   border:0;border-radius:13px;padding:14px 21px;
@@ -177,64 +116,49 @@ body.light .hero h1{
 }
 .btn:hover{transform:translateY(-3px)}
 .btn-primary{
-  color:white;background:linear-gradient(120deg,#1678f5,#5946c9);
-  box-shadow:0 8px 28px rgba(38,117,255,.3);
+  color:white;background:linear-gradient(120deg,#1769e8,#1248b6);
+  box-shadow:0 9px 22px rgba(23,105,232,.25);
 }
 .btn-outline{
   color:var(--blue);background:var(--surface);
-  border:1px solid var(--border);backdrop-filter:blur(12px);
+  border:1px solid var(--border);
 }
 .stats{
   display:grid;grid-template-columns:repeat(3,1fr);
-  gap:13px;margin:36px auto 0;max-width:720px;
+  gap:13px;margin:35px auto 0;max-width:720px;
 }
 .stat{
   background:var(--surface);border:1px solid var(--border);
-  padding:17px 9px;border-radius:17px;
-  box-shadow:var(--shadow);backdrop-filter:blur(15px);
+  padding:17px 9px;border-radius:17px;box-shadow:var(--shadow);
 }
 .stat strong{display:block;color:var(--blue);font-size:25px}
 .stat span{font-size:11px;color:var(--muted);font-weight:800}
-
-section{padding:49px 0}
-.section-head{text-align:center;margin-bottom:28px}
+section{padding:48px 0}
+.section-head{text-align:center;margin-bottom:27px}
 .section-head h2{font-size:clamp(25px,4vw,35px);font-weight:1000}
 .section-head p{color:var(--muted);margin-top:8px;font-size:14px}
 .gold-line{
   width:55px;height:4px;border-radius:10px;
   background:var(--gold);margin:12px auto 0;
-  box-shadow:0 0 13px rgba(245,196,92,.35);
 }
-
 .features{
   display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
 }
 .feature{
-  padding:22px 15px;background:var(--surface);
+  padding:21px 15px;background:var(--surface);
   border:1px solid var(--border);border-radius:18px;
   box-shadow:var(--shadow);text-align:center;
-  backdrop-filter:blur(15px);transition:.25s;
-}
-.feature:hover,.resource:hover,.future-card:hover{
-  transform:translateY(-5px);border-color:var(--blue);
-  box-shadow:0 12px 35px rgba(42,119,255,.16);
 }
 .feature .emoji{font-size:30px}
 .feature h3{font-size:15px;margin:10px 0 6px}
 .feature p{font-size:12px;color:var(--muted);line-height:1.5}
-
-.platform-section{
-  background:linear-gradient(180deg,rgba(11,22,49,.32),rgba(9,19,43,.55));
-  border-top:1px solid rgba(125,171,255,.08);
-  border-bottom:1px solid rgba(125,171,255,.08);
-}
-body.light .platform-section{background:var(--surface2)}
+.platform-section{background:var(--surface2)}
 .search-wrap{max-width:480px;margin:0 auto 25px;position:relative}
 .search-wrap input{
   width:100%;padding:15px 18px 15px 45px;
   border:1px solid var(--border);border-radius:14px;
   outline:none;background:var(--surface);color:var(--text);
-  font-size:14px;backdrop-filter:blur(15px);
+  font-size:14px;
 }
 .search-icon{position:absolute;left:16px;top:13px;font-size:19px}
 .platform-grid{
@@ -244,41 +168,31 @@ body.light .platform-section{background:var(--surface2)}
   position:relative;min-height:185px;
   display:flex;flex-direction:column;align-items:center;
   justify-content:center;text-align:center;gap:8px;
-  padding:29px 12px 17px;
-  background:linear-gradient(145deg,rgba(26,49,91,.83),rgba(12,24,52,.82));
-  border:1px solid rgba(127,175,255,.24);
+  padding:28px 12px 17px;
+  background:var(--surface);border:1px solid var(--border);
   border-radius:20px;box-shadow:var(--shadow);
-  overflow:hidden;transition:.25s;backdrop-filter:blur(18px);
-}
-body.light .platform{background:var(--surface)}
-.platform::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(130deg,rgba(100,169,255,.08),transparent 45%);
+  overflow:hidden;transition:.25s;
 }
 .platform:hover{
   transform:translateY(-6px);
   border-color:var(--blue);
-  box-shadow:0 15px 38px rgba(36,111,255,.2);
+  box-shadow:0 15px 35px rgba(23,105,232,.17);
 }
 .platform img{
   width:66px;height:66px;object-fit:contain;
   border-radius:14px;background:white;padding:3px;
-  position:relative;
 }
-.platform .platform-emoji{
-  font-size:53px;height:66px;display:grid;place-items:center;
-  position:relative;
-}
-.platform strong{font-size:15px;position:relative}
+.platform .platform-emoji{font-size:53px;height:66px;display:grid;place-items:center}
+.platform strong{font-size:15px}
 .platform small{
   color:var(--blue);font-size:10px;font-weight:900;
-  line-height:1.4;overflow-wrap:anywhere;position:relative;
+  line-height:1.4;overflow-wrap:anywhere;
 }
 .availability{
   position:absolute;top:10px;right:10px;
   display:flex;align-items:center;gap:5px;
   color:var(--green);font-size:9px;font-weight:1000;
-  letter-spacing:.45px;z-index:2;
+  letter-spacing:.45px;
 }
 .available-dot{
   width:7px;height:7px;border-radius:50%;
@@ -291,9 +205,9 @@ body.light .platform{background:var(--surface)}
   50%{opacity:.25;box-shadow:0 0 1px #08bd7e}
 }
 .coming{
-  position:absolute;top:10px;right:10px;z-index:2;
-  color:#f5c45c;background:rgba(245,190,75,.12);
-  border:1px solid rgba(220,165,54,.3);
+  position:absolute;top:10px;right:10px;
+  color:#c58b22;background:rgba(245,190,75,.14);
+  border:1px solid rgba(220,165,54,.25);
   padding:5px 8px;border-radius:20px;
   font-size:9px;font-weight:1000;
 }
@@ -302,21 +216,17 @@ body.light .platform{background:var(--surface)}
 }
 .resource,.future-card{
   background:var(--surface);border:1px solid var(--border);
-  border-radius:18px;padding:22px 17px;
-  box-shadow:var(--shadow);backdrop-filter:blur(15px);
-  transition:.25s;
+  border-radius:18px;padding:22px 17px;box-shadow:var(--shadow);
 }
 .resource .emoji,.future-card .emoji{font-size:30px}
 .resource h3,.future-card h3{font-size:15px;margin:11px 0 7px}
 .resource p,.future-card p{font-size:12px;color:var(--muted);line-height:1.6}
 .resource a{display:inline-block;margin-top:13px;color:var(--blue);font-size:12px;font-weight:900}
 .future-card{border-top:3px solid var(--gold)}
-
 .dashboard{
-  background:linear-gradient(130deg,rgba(12,35,82,.94),rgba(28,77,157,.88));
-  border:1px solid rgba(131,185,255,.3);
+  background:linear-gradient(130deg,#102d61,#1769d8);
   color:white;border-radius:25px;padding:28px;
-  box-shadow:0 15px 40px rgba(17,65,135,.25);
+  box-shadow:0 15px 35px rgba(17,65,135,.2);
 }
 .dashboard h2{font-size:25px}
 .dashboard>p{opacity:.8;font-size:13px;margin:7px 0 20px}
@@ -331,11 +241,9 @@ body.light .platform{background:var(--surface)}
 .progress-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}
 .progress-track{height:9px;border-radius:20px;background:rgba(255,255,255,.2);overflow:hidden}
 .progress-fill{height:100%;width:0;background:#f4c45c;border-radius:20px;transition:.3s}
-
 .quiz-box{
   background:var(--surface);border:1px solid var(--border);
   border-radius:22px;padding:25px;box-shadow:var(--shadow);
-  backdrop-filter:blur(15px);
 }
 .quiz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .quiz-top span{font-size:12px;color:var(--muted);font-weight:800}
@@ -351,46 +259,37 @@ body.light .platform{background:var(--surface)}
 .option.wrong{background:rgba(220,70,70,.10);border-color:#d65b5b}
 .quiz-feedback{margin-top:15px;font-weight:800;font-size:13px;min-height:20px}
 .quiz-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
-
 .community{
-  background:linear-gradient(120deg,rgba(21,61,125,.88),rgba(58,47,118,.82));
-  border:1px solid rgba(135,179,255,.3);border-radius:24px;
-  padding:30px 20px;text-align:center;color:white;
-  box-shadow:var(--shadow);backdrop-filter:blur(15px);
+  background:linear-gradient(120deg,#e8f3ff,#fff7e5);
+  border:1px solid var(--border);border-radius:24px;
+  padding:30px 20px;text-align:center;color:#10264b;
 }
-body.light .community{background:linear-gradient(120deg,#e8f3ff,#fff7e5);color:#10264b}
 .community h2{font-size:25px;margin-bottom:9px}
-.community p{font-size:13px;color:var(--muted);margin-bottom:18px}
-
+.community p{font-size:13px;color:#526783;margin-bottom:18px}
 footer{
   padding:27px 0;text-align:center;
   color:var(--muted);font-size:12px;
   border-top:1px solid var(--border);
-  background:rgba(4,10,25,.4);
 }
-body.light footer{background:transparent}
 footer strong{color:var(--blue)}
-
 .modal-bg{
   display:none;position:fixed;inset:0;z-index:300;
-  background:rgba(0,0,0,.65);align-items:center;justify-content:center;
-  padding:20px;backdrop-filter:blur(6px);
+  background:rgba(0,0,0,.5);align-items:center;justify-content:center;
+  padding:20px;
 }
 .modal-bg.show{display:flex}
 .modal{
   background:var(--surface);color:var(--text);
   border:1px solid var(--border);border-radius:20px;
   padding:24px;width:min(420px,100%);box-shadow:var(--shadow);
-  backdrop-filter:blur(20px);
 }
 .modal h3{font-size:20px;margin-bottom:10px}
 .modal p{font-size:13px;color:var(--muted);line-height:1.6}
 .modal-actions{display:flex;justify-content:flex-end;margin-top:18px}
-
 .assistant{
   position:fixed;right:18px;bottom:18px;z-index:150;
-  width:55px;height:55px;border:1px solid rgba(151,192,255,.4);
-  border-radius:50%;background:linear-gradient(135deg,#1769e8,#6044d5);
+  width:55px;height:55px;border:0;border-radius:50%;
+  background:linear-gradient(135deg,#1769e8,#103e91);
   color:white;font-size:25px;box-shadow:0 8px 25px #1769e866;
 }
 .assistant-panel{
@@ -398,7 +297,6 @@ footer strong{color:var(--blue)}
   z-index:150;width:min(330px,calc(100% - 36px));
   background:var(--surface);border:1px solid var(--border);
   border-radius:18px;box-shadow:var(--shadow);overflow:hidden;
-  backdrop-filter:blur(20px);
 }
 .assistant-panel.show{display:block}
 .assistant-head{
@@ -420,7 +318,6 @@ footer strong{color:var(--blue)}
   color:var(--blue);font-size:20px;box-shadow:var(--shadow);
 }
 .hidden{display:none!important}
-
 @media(max-width:850px){
   .platform-grid{grid-template-columns:repeat(3,1fr)}
   .features,.resources-grid,.future-grid{grid-template-columns:repeat(2,1fr)}
@@ -455,301 +352,302 @@ footer strong{color:var(--blue)}
     </a>
     <div class="nav-actions">
       <button class="icon-btn" onclick="openNotifications()" aria-label="Notifications">🔔</button>
-      <button class="icon-btn" onclick="toggleTheme()" aria-label="Change theme" id="themeBtn">☀️</button>
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Change theme" id="themeBtn">🌙</button>
       <button class="icon-btn" onclick="openMenu()" aria-label="Menu">☰</button>
     </div>
   </div>
 </header>
 
 <main>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-tag">✦ YOUR LEARNING UNIVERSE ✦</div>
+      <h1>WELCOME TO<br>STUDY ORBIT</h1>
+      <p class="hero-hindi">अपने सपनों की तैयारी अब एक ही जगह से शुरू करें।</p>
+      <p class="hero-sub">Learn • Practice • Grow.</p>
 
-<section class="hero">
-  <div class="container hero-inner">
-    <div class="hero-tag">✦ YOUR LEARNING UNIVERSE ✦</div>
-    <h1>WELCOME TO<br>STUDY ORBIT</h1>
-    <p class="hero-hindi">अपने सपनों की तैयारी अब एक ही जगह से शुरू करें।</p>
-    <p class="hero-sub">Learn • Practice • Grow.</p>
-
-    <div class="hero-buttons">
-      <a class="btn btn-primary" href="#platforms">Explore Platforms ↗</a>
-      <a class="btn btn-outline" href="#daily-quiz">Daily Quiz ✦</a>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><strong>13+</strong><span>LEARNING PLATFORMS</span></div>
-      <div class="stat"><strong>24×7</strong><span>LEARN ANYTIME</span></div>
-      <div class="stat"><strong>∞</strong><span>POSSIBILITIES</span></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <div class="section-head">
-      <h2>Explore Your Learning World</h2>
-      <p>Everything you need to move one step ahead.</p>
-      <div class="gold-line"></div>
-    </div>
-    <div class="features">
-      <div class="feature">
-        <div class="emoji">🚀</div>
-        <h3>Top Platforms</h3>
-        <p>Explore useful learning platforms in one place.</p>
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#platforms">Explore Platforms ↗</a>
+        <a class="btn btn-outline" href="#daily-quiz">Daily Quiz ✦</a>
       </div>
-      <div class="feature">
-        <div class="emoji">📰</div>
-        <h3>Current Affairs</h3>
-        <p>Stay connected with general knowledge.</p>
-      </div>
-      <div class="feature">
-        <div class="emoji">📝</div>
-        <h3>Mock Tests</h3>
-        <p>Practice questions and check your progress.</p>
-      </div>
-      <div class="feature">
-        <div class="emoji">📚</div>
-        <h3>Study Materials</h3>
-        <p>Discover resources for your preparation.</p>
+
+      <div class="stats">
+        <div class="stat"><strong>13+</strong><span>LEARNING PLATFORMS</span></div>
+        <div class="stat"><strong>24×7</strong><span>LEARN ANYTIME</span></div>
+        <div class="stat"><strong>∞</strong><span>POSSIBILITIES</span></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="platform-section" id="platforms">
-  <div class="container">
-    <div class="section-head">
-      <h2>🌐 Learning Platforms</h2>
-      <p>Choose a platform and start learning.</p>
-      <div class="gold-line"></div>
-    </div>
-
-    <div class="search-wrap">
-      <span class="search-icon">🔎</span>
-      <input id="platformSearch" type="search" placeholder="Search your platform..." oninput="searchPlatforms()">
-    </div>
-
-    <div class="platform-grid" id="platformGrid">
-
-      <a class="platform" href="https://studyorbit-pw-dpkbj7xe4wcp.edgeone.dev/" target="_blank" rel="noopener">
-        <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
-        <img src="pw.jpg" alt="Physics Wallah">
-        <strong>Physics Wallah</strong>
-        <small>ＳＴＵＤＹ ＯＲＢＩＴ 🐼 pw ↗</small>
-      </a>
-
-      <a class="platform" href="https://study-orbit-next-toppers.vercel.app/" target="_blank" rel="noopener">
-        <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
-        <img src="np.png" alt="Next Toppers">
-        <strong>Next Toppers</strong>
-        <small>Explore Next Toppers ↗</small>
-      </a>
-
-      <a class="platform" href="https://mjstudyhulk.vercel.app/" target="_blank" rel="noopener">
-        <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
-        <img src="mj.png" alt="Mission JEET">
-        <strong>Mission JEET</strong>
-        <small>Explore Mission JEET ↗</small>
-      </a>
-
-      <a class="platform" href="https://parmartoppers.edgeone.dev/" target="_blank" rel="noopener">
-        <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
-        <img src="pa.jpg" alt="Parmar Academy">
-        <strong>Parmar Academy</strong>
-        <small>Explore Parmar Academy ↗</small>
-      </a>
-
-      <a class="platform" href="https://study-orbit-selection-way-dpxuxh7n52g6.edgeone.dev/" target="_blank" rel="noopener">
-        <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
-        <img src="sw.png" alt="Selection Way">
-        <strong>Selection Way</strong>
-        <small>STUDY ORBIT 🐼 • Selection Way ↗</small>
-      </a>
-
-      <a class="platform" href="https://doravidyagram.edgeone.dev/" target="_blank" rel="noopener">
-        <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
-        <img src="vg.png" alt="Vidyagram">
-        <strong>Vidyagram</strong>
-        <small>Explore Vidyagram ↗</small>
-      </a>
-
-      <a class="platform" href="https://t.me/+HIE1ZlZEkhplZWY9" target="_blank" rel="noopener">
-        <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
-        <div class="platform-emoji">🐼</div>
-        <strong>Panda Books</strong>
-        <small>Open Panda Books ↗</small>
-      </a>
-
-      <a class="platform" href="https://study-orbit-unacademy-dpma3m9iosqr.edgeone.dev/" target="_blank" rel="noopener">
-        <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
-        <img src="un.png" alt="Unacademy">
-        <strong>Unacademy</strong>
-        <small>Explore Unacademy ↗</small>
-      </a>
-
-      <div class="platform">
-        <span class="coming">COMING SOON</span>
-        <img src="rwa.png" alt="RWA">
-        <strong>RWA</strong>
-        <small>Coming Soon</small>
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>Explore Your Learning World</h2>
+        <p>Everything you need to move one step ahead.</p>
+        <div class="gold-line"></div>
       </div>
-
-      <a class="platform" href="https://studypanda.live/exampur" target="_blank" rel="noopener">
-        <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
-        <img src="exp.jpg" alt="Exampur">
-        <strong>Exampur</strong>
-        <small>Explore Exampur ↗</small>
-      </a>
-
-      <a class="platform" href="https://pareekshakendra.pareekshakendraankit.workers.dev/" target="_blank" rel="noopener">
-        <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
-        <div class="platform-emoji">📝</div>
-        <strong>Pareeksha Kendra</strong>
-        <small>Explore Pareeksha Kendra ↗</small>
-      </a>
-
-      <a class="platform" href="https://studypanda.live/sarrthiias" target="_blank" rel="noopener">
-        <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
-        <img src="ias.png" alt="Sarthi IAS">
-        <strong>Sarthi IAS</strong>
-        <small>Explore Sarthi IAS ↗</small>
-      </a>
-
-      <div class="platform">
-        <span class="coming">COMING SOON</span>
-        <img src="cw.png" alt="Careerwill">
-        <strong>Careerwill</strong>
-        <small>Coming Soon</small>
-      </div>
-
-    </div>
-    <p id="noResults" class="hidden" style="text-align:center;padding:25px;color:var(--muted)">No platform found.</p>
-  </div>
-</section>
-
-<section id="resources">
-  <div class="container">
-    <div class="section-head">
-      <h2>📖 Study Resources</h2>
-      <p>Your preparation, organized in one place.</p>
-      <div class="gold-line"></div>
-    </div>
-    <div class="resources-grid">
-      <div class="resource">
-        <div class="emoji">📰</div>
-        <h3>Daily Current Affairs</h3>
-        <p>Improve your awareness with daily practice questions.</p>
-        <a href="#daily-quiz">Practice Now ↗</a>
-      </div>
-      <div class="resource">
-        <div class="emoji">🧠</div>
-        <h3>Daily Quiz</h3>
-        <p>Test your knowledge with a quick quiz.</p>
-        <a href="#daily-quiz">Start Quiz ↗</a>
-      </div>
-      <div class="resource">
-        <div class="emoji">📚</div>
-        <h3>Learning Materials</h3>
-        <p>Explore study platforms and their available resources.</p>
-        <a href="#platforms">Explore ↗</a>
-      </div>
-      <div class="resource">
-        <div class="emoji">🎯</div>
-        <h3>Study Planner</h3>
-        <p>Plan your day and track your completed tasks.</p>
-        <a href="#dashboard">Open Planner ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <div class="section-head">
-      <h2>✨ The Future of STUDY ORBIT</h2>
-      <p>More learning experiences are on the way.</p>
-      <div class="gold-line"></div>
-    </div>
-    <div class="future-grid">
-      <div class="future-card">
-        <div class="emoji">📊</div>
-        <h3>Student Progress</h3>
-        <p>Keep track of your daily learning goals.</p>
-      </div>
-      <div class="future-card">
-        <div class="emoji">🏆</div>
-        <h3>Practice Zone</h3>
-        <p>Build confidence through regular practice.</p>
-      </div>
-      <div class="future-card">
-        <div class="emoji">🌍</div>
-        <h3>One Learning Hub</h3>
-        <p>Discover useful learning resources together.</p>
-      </div>
-      <div class="future-card">
-        <div class="emoji">💡</div>
-        <h3>New Features</h3>
-        <p>More helpful features will be added over time.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="dashboard">
-  <div class="container">
-    <div class="dashboard">
-      <h2>🎯 Student Dashboard</h2>
-      <p>Your daily study planner. Tick a task when you complete it.</p>
-      <div class="planner-list">
-        <label class="planner-item"><input type="checkbox" class="planner-check"> 📘 Complete today's study target</label>
-        <label class="planner-item"><input type="checkbox" class="planner-check"> 📰 Read current affairs</label>
-        <label class="planner-item"><input type="checkbox" class="planner-check"> 🧠 Practice questions</label>
-        <label class="planner-item"><input type="checkbox" class="planner-check"> ✍️ Revise important topics</label>
-        <label class="planner-item"><input type="checkbox" class="planner-check"> 🎯 Review today's progress</label>
-      </div>
-      <div class="progress-area">
-        <div class="progress-top">
-          <span>Daily Progress</span>
-          <strong id="progressText">0 / 5 completed</strong>
+      <div class="features">
+        <div class="feature">
+          <div class="emoji">🚀</div>
+          <h3>Top Platforms</h3>
+          <p>Explore useful learning platforms in one place.</p>
         </div>
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="feature">
+          <div class="emoji">📰</div>
+          <h3>Current Affairs</h3>
+          <p>Stay connected with general knowledge.</p>
+        </div>
+        <div class="feature">
+          <div class="emoji">📝</div>
+          <h3>Mock Tests</h3>
+          <p>Practice questions and check your progress.</p>
+        </div>
+        <div class="feature">
+          <div class="emoji">📚</div>
+          <h3>Study Materials</h3>
+          <p>Discover resources for your preparation.</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="daily-quiz">
-  <div class="container">
-    <div class="section-head">
-      <h2>🧠 Daily Current Affairs & GK Quiz</h2>
-      <p>हर दिन नए सवालों के साथ अपनी तैयारी को बेहतर बनाएं।</p>
-      <div class="gold-line"></div>
-    </div>
-    <div class="quiz-box">
-      <div class="quiz-top">
-        <span id="quizNumber">Question 1 / 10</span>
-        <span id="quizScore">Score: 0</span>
+  <section class="platform-section" id="platforms">
+    <div class="container">
+      <div class="section-head">
+        <h2>🌐 Learning Platforms</h2>
+        <p>Choose a platform and start learning.</p>
+        <div class="gold-line"></div>
       </div>
-      <div class="question" id="questionText">Loading question...</div>
-      <div class="options" id="optionsBox"></div>
-      <div class="quiz-feedback" id="quizFeedback"></div>
-      <div class="quiz-controls">
-        <span style="font-size:11px;color:var(--muted)" id="bestScore">Best score: 0</span>
-        <button class="btn btn-primary" id="nextQuestion" onclick="nextQuizQuestion()" disabled>Next →</button>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔎</span>
+        <input id="platformSearch" type="search" placeholder="Search your platform..." oninput="searchPlatforms()">
+      </div>
+
+      <div class="platform-grid" id="platformGrid">
+
+        <a class="platform" href="https://studyorbit-pw-dpkbj7xe4wcp.edgeone.dev/" target="_blank" rel="noopener">
+          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
+          <img src="pw.jpg" alt="Physics Wallah">
+          <strong>Physics Wallah</strong>
+          <small>ＳＴＵＤＹ ＯＲＢＩＴ 🐼 pw ↗</small>
+        </a>
+
+        <a class="platform" href="https://study-orbit-next-toppers.vercel.app/" target="_blank" rel="noopener">
+          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
+          <img src="np.png" alt="Next Toppers">
+          <strong>Next Toppers</strong>
+          <small>Explore Next Toppers ↗</small>
+        </a>
+
+        <a class="platform" href="https://mjstudyhulk.vercel.app/" target="_blank" rel="noopener">
+          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
+          <img src="mj.png" alt="Mission JEET">
+          <strong>Mission JEET</strong>
+          <small>Explore Mission JEET ↗</small>
+        </a>
+
+        <a class="platform" href="https://parmartoppers.edgeone.dev/" target="_blank" rel="noopener">
+          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
+          <img src="pa.jpg" alt="Parmar Academy">
+          <strong>Parmar Academy</strong>
+          <small>Explore Parmar Academy ↗</small>
+        </a>
+
+        <a class="platform" href="https://study-orbit-selection-way-dpxuxh7n52g6.edgeone.dev/" target="_blank" rel="noopener">
+          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
+          <img src="sw.png" alt="Selection Way">
+          <strong>Selection Way</strong>
+          <small>STUDY ORBIT 🐼 • Selection Way ↗</small>
+        </a>
+
+        <a class="platform" href="https://doravidyagram.edgeone.dev/" target="_blank" rel="noopener">
+          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
+          <img src="vg.png" alt="Vidyagram">
+          <strong>Vidyagram</strong>
+          <small>Explore Vidyagram ↗</small>
+        </a>
+
+        <a class="platform" href="https://t.me/+HIE1ZlZEkhplZWY9" target="_blank" rel="noopener">
+          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
+          <div class="platform-emoji">🐼</div>
+          <strong>Panda Books</strong>
+          <small>Open Panda Books ↗</small>
+        </a>
+
+        <a class="platform" href="https://study-orbit-unacademy-dpma3m9iosqr.edgeone.dev/" target="_blank" rel="noopener">
+          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
+          <img src="un.png" alt="Unacademy">
+          <strong>Unacademy</strong>
+          <small>Explore Unacademy ↗</small>
+        </a>
+
+        <div class="platform">
+          <span class="coming">COMING SOON</span>
+          <img src="rwa.png" alt="RWA">
+          <strong>RWA</strong>
+          <small>Coming Soon</small>
+        </div>
+
+        <a class="platform" href="https://studypanda.live/exampur" target="_blank" rel="noopener">
+          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
+          <img src="exp.jpg" alt="Exampur">
+          <strong>Exampur</strong>
+          <small>Explore Exampur ↗</small>
+        </a>
+
+        <a class="platform" href="https://pareekshakendra.pareekshakendraankit.workers.dev/" target="_blank" rel="noopener">
+          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
+          <div class="platform-emoji">📝</div>
+          <strong>Pareeksha Kendra</strong>
+          <small>Explore Pareeksha Kendra ↗</small>
+        </a>
+
+        <a class="platform" href="https://studypanda.live/sarrthiias" target="_blank" rel="noopener">
+          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
+          <img src="ias.png" alt="Sarthi IAS">
+          <strong>Sarthi IAS</strong>
+          <small>Explore Sarthi IAS ↗</small>
+        </a>
+
+        <div class="platform">
+          <span class="coming">COMING SOON</span>
+          <img src="cw.png" alt="Careerwill">
+          <strong>Careerwill</strong>
+          <small>Coming Soon</small>
+        </div>
+
+      </div>
+      <p id="noResults" class="hidden" style="text-align:center;padding:25px;color:var(--muted)">No platform found.</p>
+    </div>
+  </section>
+
+  <section id="resources">
+    <div class="container">
+      <div class="section-head">
+        <h2>📖 Study Resources</h2>
+        <p>Your preparation, organized in one place.</p>
+        <div class="gold-line"></div>
+      </div>
+      <div class="resources-grid">
+        <div class="resource">
+          <div class="emoji">📰</div>
+          <h3>Daily Current Affairs</h3>
+          <p>Improve your awareness with daily practice questions.</p>
+          <a href="#daily-quiz">Practice Now ↗</a>
+        </div>
+        <div class="resource">
+          <div class="emoji">🧠</div>
+          <h3>Daily Quiz</h3>
+          <p>Test your knowledge with a quick quiz.</p>
+          <a href="#daily-quiz">Start Quiz ↗</a>
+        </div>
+        <div class="resource">
+          <div class="emoji">📚</div>
+          <h3>Learning Materials</h3>
+          <p>Explore study platforms and their available resources.</p>
+          <a href="#platforms">Explore ↗</a>
+        </div>
+        <div class="resource">
+          <div class="emoji">🎯</div>
+          <h3>Study Planner</h3>
+          <p>Plan your day and track your completed tasks.</p>
+          <a href="#dashboard">Open Planner ↗</a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="container">
-    <div class="community">
-      <h2>🐼 Join Our Study Community</h2>
-      <p>Stay connected with STUDY ORBIT for learning updates and resources.</p>
-      <a class="btn btn-primary" href="https://t.me/+kc5uj7NO3GYxMDE1" target="_blank" rel="noopener">Join Telegram ↗</a>
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>✨ The Future of STUDY ORBIT</h2>
+        <p>More learning experiences are on the way.</p>
+        <div class="gold-line"></div>
+      </div>
+      <div class="future-grid">
+        <div class="future-card">
+          <div class="emoji">📊</div>
+          <h3>Student Progress</h3>
+          <p>Keep track of your daily learning goals.</p>
+        </div>
+        <div class="future-card">
+          <div class="emoji">🏆</div>
+          <h3>Practice Zone</h3>
+          <p>Build confidence through regular practice.</p>
+        </div>
+        <div class="future-card">
+          <div class="emoji">🌍</div>
+          <h3>One Learning Hub</h3>
+          <p>Discover useful learning resources together.</p>
+        </div>
+        <div class="future-card">
+          <div class="emoji">💡</div>
+          <h3>New Features</h3>
+          <p>More helpful features will be added over time.</p>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
+  <section id="dashboard">
+    <div class="container">
+      <div class="dashboard">
+        <h2>🎯 Student Dashboard</h2>
+        <p>Your daily study planner. Tick a task when you complete it.</p>
+
+        <div class="planner-list">
+          <label class="planner-item"><input type="checkbox" class="planner-check"> 📘 Complete today's study target</label>
+          <label class="planner-item"><input type="checkbox" class="planner-check"> 📰 Read current affairs</label>
+          <label class="planner-item"><input type="checkbox" class="planner-check"> 🧠 Practice questions</label>
+          <label class="planner-item"><input type="checkbox" class="planner-check"> ✍️ Revise important topics</label>
+          <label class="planner-item"><input type="checkbox" class="planner-check"> 🎯 Review today's progress</label>
+        </div>
+
+        <div class="progress-area">
+          <div class="progress-top">
+            <span>Daily Progress</span>
+            <strong id="progressText">0 / 5 completed</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="daily-quiz">
+    <div class="container">
+      <div class="section-head">
+        <h2>🧠 Daily Current Affairs & GK Quiz</h2>
+        <p>हर दिन नए सवालों के साथ अपनी तैयारी को बेहतर बनाएं।</p>
+        <div class="gold-line"></div>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-top">
+          <span id="quizNumber">Question 1 / 10</span>
+          <span id="quizScore">Score: 0</span>
+        </div>
+        <div class="question" id="questionText">Loading question...</div>
+        <div class="options" id="optionsBox"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div class="quiz-controls">
+          <span style="font-size:11px;color:var(--muted)" id="bestScore">Best score: 0</span>
+          <button class="btn btn-primary" id="nextQuestion" onclick="nextQuizQuestion()" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="community">
+        <h2>🐼 Join Our Study Community</h2>
+        <p>Stay connected with STUDY ORBIT for learning updates and resources.</p>
+        <a class="btn btn-primary" href="https://t.me/+kc5uj7NO3GYxMDE1" target="_blank" rel="noopener">Join Telegram ↗</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -805,16 +703,15 @@ footer strong{color:var(--blue)}
 <script>
 /* THEME */
 function applyTheme(theme){
-  document.body.classList.toggle("light",theme==="light");
-  document.getElementById("themeBtn").textContent=theme==="light"?"🌌":"☀️";
+  document.body.classList.toggle("dark",theme==="dark");
+  document.getElementById("themeBtn").textContent=theme==="dark"?"☀️":"🌙";
 }
 function toggleTheme(){
-  const next=document.body.classList.contains("light")?"galaxy":"light";
+  const next=document.body.classList.contains("dark")?"light":"dark";
   localStorage.setItem("orbitTheme",next);
-  applyTheme(next==="galaxy"?"galaxy":"light");
+  applyTheme(next);
 }
-const savedTheme=localStorage.getItem("orbitTheme")||"galaxy";
-applyTheme(savedTheme==="light"?"light":"galaxy");
+applyTheme(localStorage.getItem("orbitTheme")||"light");
 
 /* MENU AND NOTIFICATIONS */
 function openNotifications(){
