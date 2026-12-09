@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -165,10 +164,10 @@ section{padding:48px 0}
   display:grid;grid-template-columns:repeat(4,1fr);gap:17px;
 }
 .platform{
-  position:relative;min-height:185px;
+  position:relative;min-height:205px;
   display:flex;flex-direction:column;align-items:center;
-  justify-content:center;text-align:center;gap:8px;
-  padding:28px 12px 17px;
+  justify-content:space-between;text-align:center;gap:10px;
+  padding:20px 14px 16px;
   background:var(--surface);border:1px solid var(--border);
   border-radius:20px;box-shadow:var(--shadow);
   overflow:hidden;transition:.25s;
@@ -179,20 +178,23 @@ section{padding:48px 0}
   box-shadow:0 15px 35px rgba(23,105,232,.17);
 }
 .platform img{
-  width:66px;height:66px;object-fit:contain;
+  width:64px;height:64px;object-fit:contain;
   border-radius:14px;background:white;padding:3px;
 }
-.platform .platform-emoji{font-size:53px;height:66px;display:grid;place-items:center}
+.platform .platform-emoji{font-size:50px;height:64px;display:grid;place-items:center}
 .platform strong{font-size:15px}
-.platform small{
-  color:var(--blue);font-size:10px;font-weight:900;
-  line-height:1.4;overflow-wrap:anywhere;
+.status-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:999px;
+  font-size:11px;font-weight:800;
 }
-.availability{
-  position:absolute;top:10px;right:10px;
-  display:flex;align-items:center;gap:5px;
-  color:var(--green);font-size:9px;font-weight:1000;
-  letter-spacing:.45px;
+.status-pill.avail{
+  background:rgba(8,174,117,.14);
+  color:var(--green);
+}
+.status-pill.soon-pill{
+  background:rgba(245,190,75,.16);
+  color:#c58b22;
 }
 .available-dot{
   width:7px;height:7px;border-radius:50%;
@@ -204,12 +206,29 @@ section{padding:48px 0}
   0%,100%{opacity:1;box-shadow:0 0 8px #08bd7e}
   50%{opacity:.25;box-shadow:0 0 1px #08bd7e}
 }
-.coming{
-  position:absolute;top:10px;right:10px;
-  color:#c58b22;background:rgba(245,190,75,.14);
-  border:1px solid rgba(220,165,54,.25);
-  padding:5px 8px;border-radius:20px;
-  font-size:9px;font-weight:1000;
+.card-btn{
+  width:100%;
+  padding:10px 12px;
+  border-radius:11px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--blue);
+  font-size:12px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  transition:.2s;
+}
+.platform:hover .card-btn{
+  background:var(--blue);
+  color:#ffffff;
+  border-color:var(--blue);
+}
+.card-btn.disabled{
+  opacity:.55;
+  pointer-events:none;
 }
 .resources-grid,.future-grid{
   display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
@@ -325,13 +344,12 @@ footer strong{color:var(--blue)}
 @media(max-width:560px){
   .hero{padding:55px 0 35px}
   .platform-grid{grid-template-columns:repeat(2,1fr);gap:11px}
-  .platform{min-height:165px;padding:30px 8px 14px}
-  .platform img{width:57px;height:57px}
-  .platform .platform-emoji{height:57px;font-size:45px}
+  .platform{min-height:185px;padding:16px 10px 14px}
+  .platform img{width:54px;height:54px}
+  .platform .platform-emoji{height:54px;font-size:42px}
   .platform strong{font-size:13px}
-  .platform small{font-size:9px}
-  .availability{font-size:8px;top:8px;right:7px}
-  .coming{font-size:8px;top:8px;right:7px}
+  .status-pill{font-size:10px;padding:4px 10px}
+  .card-btn{font-size:11px;padding:9px 8px}
   .features{grid-template-columns:repeat(2,1fr)}
   .stats{gap:7px}
   .stat strong{font-size:20px}
@@ -427,94 +445,94 @@ footer strong{color:var(--blue)}
       <div class="platform-grid" id="platformGrid">
 
         <a class="platform" href="https://studyorbit-pw-dpkbj7xe4wcp.edgeone.dev/" target="_blank" rel="noopener">
-          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
           <img src="pw.jpg" alt="Physics Wallah">
           <strong>Physics Wallah</strong>
-          <small>ＳＴＵＤＹ ＯＲＢＩＴ 🐼 pw ↗</small>
+          <span class="status-pill avail"><i class="available-dot"></i> Available</span>
+          <span class="card-btn">Explore Platform ↗</span>
         </a>
 
         <a class="platform" href="https://study-orbit-next-toppers.vercel.app/" target="_blank" rel="noopener">
-          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
           <img src="np.png" alt="Next Toppers">
           <strong>Next Toppers</strong>
-          <small>Explore Next Toppers ↗</small>
+          <span class="status-pill avail"><i class="available-dot"></i> Available</span>
+          <span class="card-btn">Explore Platform ↗</span>
         </a>
 
         <a class="platform" href="https://mjstudyhulk.vercel.app/" target="_blank" rel="noopener">
-          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
           <img src="mj.png" alt="Mission JEET">
           <strong>Mission JEET</strong>
-          <small>Explore Mission JEET ↗</small>
+          <span class="status-pill avail"><i class="available-dot"></i> Available</span>
+          <span class="card-btn">Explore Platform ↗</span>
         </a>
 
         <a class="platform" href="https://parmartoppers.edgeone.dev/" target="_blank" rel="noopener">
-          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
           <img src="pa.jpg" alt="Parmar Academy">
           <strong>Parmar Academy</strong>
-          <small>Explore Parmar Academy ↗</small>
+          <span class="status-pill avail"><i class="available-dot"></i> Available</span>
+          <span class="card-btn">Explore Platform ↗</span>
         </a>
 
         <a class="platform" href="https://study-orbit-selection-way-dpxuxh7n52g6.edgeone.dev/" target="_blank" rel="noopener">
-          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
           <img src="sw.png" alt="Selection Way">
           <strong>Selection Way</strong>
-          <small>STUDY ORBIT 🐼 • Selection Way ↗</small>
+          <span class="status-pill avail"><i class="available-dot"></i> Available</span>
+          <span class="card-btn">Explore Platform ↗</span>
         </a>
 
         <a class="platform" href="https://doravidyagram.edgeone.dev/" target="_blank" rel="noopener">
-          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
           <img src="vg.png" alt="Vidyagram">
           <strong>Vidyagram</strong>
-          <small>Explore Vidyagram ↗</small>
+          <span class="status-pill avail"><i class="available-dot"></i> Available</span>
+          <span class="card-btn">Explore Platform ↗</span>
         </a>
 
         <a class="platform" href="https://t.me/+HIE1ZlZEkhplZWY9" target="_blank" rel="noopener">
-          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
           <div class="platform-emoji">🐼</div>
           <strong>Panda Books</strong>
-          <small>Open Panda Books ↗</small>
+          <span class="status-pill avail"><i class="available-dot"></i> Available</span>
+          <span class="card-btn">Explore Platform ↗</span>
         </a>
 
         <a class="platform" href="https://study-orbit-unacademy-dpma3m9iosqr.edgeone.dev/" target="_blank" rel="noopener">
-          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
           <img src="un.png" alt="Unacademy">
           <strong>Unacademy</strong>
-          <small>Explore Unacademy ↗</small>
+          <span class="status-pill avail"><i class="available-dot"></i> Available</span>
+          <span class="card-btn">Explore Platform ↗</span>
         </a>
 
         <div class="platform">
-          <span class="coming">COMING SOON</span>
           <img src="rwa.png" alt="RWA">
           <strong>RWA</strong>
-          <small>Coming Soon</small>
+          <span class="status-pill soon-pill">Coming Soon</span>
+          <span class="card-btn disabled">Coming Soon</span>
         </div>
 
         <a class="platform" href="https://studypanda.live/exampur" target="_blank" rel="noopener">
-          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
           <img src="exp.jpg" alt="Exampur">
           <strong>Exampur</strong>
-          <small>Explore Exampur ↗</small>
+          <span class="status-pill avail"><i class="available-dot"></i> Available</span>
+          <span class="card-btn">Explore Platform ↗</span>
         </a>
 
         <a class="platform" href="https://pareekshakendra.pareekshakendraankit.workers.dev/" target="_blank" rel="noopener">
-          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
           <div class="platform-emoji">📝</div>
           <strong>Pareeksha Kendra</strong>
-          <small>Explore Pareeksha Kendra ↗</small>
+          <span class="status-pill avail"><i class="available-dot"></i> Available</span>
+          <span class="card-btn">Explore Platform ↗</span>
         </a>
 
         <a class="platform" href="https://studypanda.live/sarrthiias" target="_blank" rel="noopener">
-          <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
           <img src="ias.png" alt="Sarthi IAS">
           <strong>Sarthi IAS</strong>
-          <small>Explore Sarthi IAS ↗</small>
+          <span class="status-pill avail"><i class="available-dot"></i> Available</span>
+          <span class="card-btn">Explore Platform ↗</span>
         </a>
 
         <div class="platform">
-          <span class="coming">COMING SOON</span>
           <img src="cw.png" alt="Careerwill">
           <strong>Careerwill</strong>
-          <small>Coming Soon</small>
+          <span class="status-pill soon-pill">Coming Soon</span>
+          <span class="card-btn disabled">Coming Soon</span>
         </div>
 
       </div>
