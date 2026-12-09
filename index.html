@@ -9,12 +9,12 @@
 <style>
 :root{
  --bg:#070d20;--card:rgba(17,31,65,.78);--text:#f2f7ff;
- --muted:#a8b9dc;--blue:#69b5ff;--gold:#f5c45c;
+ --muted:#a8b9dc;--blue:#69b5ff;--cyan:#36d6ff;--gold:#f5c45c;
  --border:rgba(124,173,255,.23);--green:#36e3a5;
 }
 body.light{
  --bg:#edf6ff;--card:rgba(255,255,255,.9);--text:#10264b;
- --muted:#637694;--blue:#1769e8;--gold:#d99e2c;
+ --muted:#637694;--blue:#1769e8;--cyan:#0891b2;--gold:#d99e2c;
  --border:#dce9fa;--green:#08ae75;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -43,7 +43,7 @@ body:not(.light)::before{
  animation:stars 65s linear infinite;
 }
 @keyframes stars{to{transform:translateY(-230px)}}
-@keyframes glow{0%,100%{filter:drop-shadow(0 0 10px #479aff)}50%{filter:drop-shadow(0 0 26px #f5c45c)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 8px #479aff)}50%{filter:drop-shadow(0 0 24px #479aff)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
 @keyframes spinSlow{to{transform:rotate(360deg)}}
@@ -92,14 +92,14 @@ button{font:inherit;cursor:pointer}
  width:112px;height:112px;border-radius:50%;
  margin:0 auto 20px;display:grid;place-items:center;
  position:relative;
- border:1px solid rgba(245,196,92,.75);
+ border:2px solid rgba(71,154,255,.85);
  background:radial-gradient(circle at 35% 25%,#244d91,#101d40 72%);
- box-shadow:0 0 0 8px rgba(245,196,92,.09),0 0 38px rgba(245,196,92,.35);
+ box-shadow:0 0 0 8px rgba(71,154,255,.12),0 0 35px rgba(70,145,255,.45);
  animation:glow 3.5s ease-in-out infinite;
 }
 .logo-orbit::before{
- content:"";position:absolute;inset:-10px;border-radius:50%;
- border:2px dashed rgba(245,196,92,.65);
+ content:"";position:absolute;inset:-9px;border-radius:50%;
+ border:1px dashed rgba(139,188,255,.55);
  animation:spinSlow 14s linear infinite;
 }
 .logo-orbit span{font-size:57px}
@@ -122,8 +122,8 @@ button{font:inherit;cursor:pointer}
  margin:15px auto 22px;max-width:360px;
 }
 .welcome-divider{
- height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
- box-shadow:0 0 12px rgba(245,196,92,.55);
+ height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--gold),transparent);
+ box-shadow:0 0 12px rgba(54,214,255,.55);
  margin:19px 0;
 }
 .welcome-actions{display:grid;gap:11px}
@@ -147,24 +147,42 @@ button{font:inherit;cursor:pointer}
 }
 .welcome-spark{color:#f5c45c}
 
-/* HEADER */
+/* HEADER (SECOND PHOTO STYLE) */
 header{
  position:sticky;top:0;z-index:100;
- background:rgba(7,15,37,.83);
+ background:rgba(5,12,29,.9);
  backdrop-filter:blur(18px);
  border-bottom:1px solid var(--border);
 }
-body.light header{background:rgba(255,255,255,.92)}
-.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:1000;color:var(--text)}
-.brand-panda{
- width:38px;height:38px;border-radius:50%;
- display:grid;place-items:center;font-size:22px;
- border:1px solid rgba(245,196,92,.7);
- box-shadow:0 0 14px rgba(245,196,92,.45);
+body.light header{background:rgba(255,255,255,.94)}
+.nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text)}
+.brand-ring{
+ width:48px;height:48px;border-radius:50%;
+ display:grid;place-items:center;flex-shrink:0;
+ background:radial-gradient(circle at 35% 30%,#1b3564,#09142c 75%);
+ border:2px solid #2b8eff;
+ box-shadow:0 0 16px rgba(43,142,255,.45),inset 0 0 10px rgba(43,142,255,.25);
  animation:glow 3.5s ease-in-out infinite;
 }
-.nav-actions{display:flex;gap:9px}
+.brand-ring span{font-size:26px;line-height:1}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-title{
+ font-size:clamp(18px,3.6vw,22px);
+ font-weight:1000;
+ letter-spacing:.8px;
+ text-transform:uppercase;
+}
+.brand-sub{
+ margin-top:4px;
+ font-size:clamp(9px,1.9vw,11px);
+ font-weight:900;
+ letter-spacing:2.4px;
+ color:var(--cyan);
+ text-transform:uppercase;
+ white-space:nowrap;
+}
+.nav-actions{display:flex;gap:8px;flex-shrink:0}
 .icon-btn{
  width:39px;height:39px;border:1px solid var(--border);
  border-radius:12px;background:var(--card);color:var(--text);font-size:17px;
@@ -215,7 +233,7 @@ section{padding:48px 0}
 .section-head p{color:var(--muted);font-size:13px;margin-top:8px}
 .gold-line{
  width:74px;height:3px;border-radius:99px;
- background:linear-gradient(90deg,transparent,var(--gold),#69b5ff,transparent);
+ background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent);
  box-shadow:0 0 12px rgba(245,196,92,.65);
  margin:12px auto;
 }
@@ -337,8 +355,8 @@ footer strong{color:var(--blue)}
 .assistant{
  right:17px;width:53px;height:53px;border-radius:50%;
  background:linear-gradient(135deg,#1769e8,#6044d5);color:white;
- border:2px solid rgba(245,196,92,.75);
- box-shadow:0 0 18px rgba(245,196,92,.45);
+ border:2px solid rgba(71,154,255,.8);
+ box-shadow:0 0 18px rgba(71,154,255,.45);
  animation:glow 3.5s ease-in-out infinite;
 }
 .assistant-panel{
@@ -362,6 +380,9 @@ footer strong{color:var(--blue)}
 }
 @media(max-width:560px){
  .hero{padding:53px 0 35px}
+ .brand-ring{width:42px;height:42px}
+ .brand-ring span{font-size:23px}
+ .brand-sub{letter-spacing:1.6px}
  .platform-grid{grid-template-columns:repeat(2,1fr);gap:10px}
  .platform{min-height:178px}
  .platform img{width:55px;height:55px}
@@ -402,7 +423,13 @@ footer strong{color:var(--blue)}
 
 <header>
  <div class="container nav">
-  <a href="#" class="brand"><span class="brand-panda">🐼</span> STUDY ORBIT</a>
+  <a href="#" class="brand">
+   <span class="brand-ring"><span>🐼</span></span>
+   <span class="brand-text">
+    <span class="brand-title">STUDY ORBIT</span>
+    <span class="brand-sub">LEARN • PRACTICE • GROW</span>
+   </span>
+  </a>
   <div class="nav-actions">
    <button class="icon-btn" onclick="openModal('notificationModal')">🔔</button>
    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
@@ -423,7 +450,7 @@ footer strong{color:var(--blue)}
    <a class="btn outline" href="#daily-quiz">Daily Quiz ✦</a>
   </div>
   <div class="stats">
-   <div class="stat"><strong>14+</strong><span>LEARNING PLATFORMS</span></div>
+   <div class="stat"><strong>11+</strong><span>LEARNING PLATFORMS</span></div>
    <div class="stat"><strong>24×7</strong><span>LEARN ANYTIME</span></div>
    <div class="stat"><strong>∞</strong><span>POSSIBILITIES</span></div>
   </div>
@@ -458,11 +485,7 @@ footer strong{color:var(--blue)}
 
    <a class="platform" href="https://study-orbit-selection-way-dpxuxh7n52g6.edgeone.dev/" target="_blank" rel="noopener"><span class="availability"><i class="available-dot"></i> • AVAILABLE</span><img src="sw.png" alt="Selection Way"><strong>Selection Way</strong><span class="platform-box-btn">Explore Platform ↗</span></a>
 
-   <a class="platform" href="https://doravidyagram.edgeone.dev/" target="_blank" rel="noopener"><span class="availability"><i class="available-dot"></i> • AVAILABLE</span><img src="vg.png" alt="Vidyagram"><strong>Vidyagram</strong><span class="platform-box-btn">Explore Platform ↗</span></a>
-
-   <a class="platform" href="https://all.codewithvivek.qzz.io/eduteria" target="_blank" rel="noopener"><span class="availability"><i class="available-dot"></i> • AVAILABLE</span><div class="platform-emoji">📘</div><strong>Edu Teria</strong><span class="platform-box-btn">Explore Platform ↗</span></a>
-
-   <a class="platform" href="https://t.me/+HIE1ZlZEkhplZWY9" target="_blank" rel="noopener"><span class="availability"><i class="available-dot"></i> • AVAILABLE</span><div class="platform-emoji">🐼</div><strong>Panda Books</strong><span class="platform-box-btn">Open Books ↗</span></a>
+   <a class="platform" href="https://doravidyagram.edgeone.dev/" target="_blank" rel="noopener"><span class="availability"><i class="available-dot"></i> • AVAILABLE</span><img src="vg.png" alt="Vidyagram"><strong>Vidyagram</strong><span class="platform-box-btn">Open Books ↗</span></a>
 
    <a class="platform" href="https://study-orbit-unacademy-dpma3m9iosqr.edgeone.dev/" target="_blank" rel="noopener"><span class="availability"><i class="available-dot"></i> • AVAILABLE</span><img src="un.png" alt="Unacademy"><strong>Unacademy</strong><span class="platform-box-btn">Explore Platform ↗</span></a>
 
