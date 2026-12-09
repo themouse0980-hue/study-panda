@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070d20">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon.png">
 <meta name="description" content="STUDY ORBIT - Explore learning platforms, study resources, daily GK quiz and study planner. अपने सपनों की तैयारी अब एक ही जगह से शुरू करें।">
 <meta property="og:title" content="STUDY ORBIT 🐼 | Learning Universe">
 <meta property="og:description" content="Learn • Practice • Grow. Explore your learning universe with STUDY ORBIT.">
@@ -362,6 +364,7 @@ footer strong{color:var(--blue)}
   <div class="hero-buttons">
    <a class="btn primary" href="#platforms">Explore Platforms ↗</a>
    <a class="btn outline" href="#daily-quiz">Daily Quiz ✦</a>
+   <button class="btn outline hidden" id="installAppBtn" type="button" onclick="installStudyOrbit()">📲 Install App</button>
   </div>
   <div class="stats">
    <div class="stat"><strong>13+</strong><span>LEARNING PLATFORMS</span></div>
@@ -753,8 +756,7 @@ function restartQuiz(){
 document.getElementById("nextQuestion").onclick=nextQuestion;
 renderQuestion();
 
-/* PANDA ASSISTANT
-   यह एक simple keyword-based helper है, AI chatbot नहीं। */
+/* PANDA ASSISTANT */
 function toggleAssistant(){
  document.getElementById("assistantPanel").classList.toggle("show");
 }
@@ -789,6 +791,65 @@ function askAssistant(){
  else{
   out.textContent="मैं Platforms, Quiz, Planner और Study Resources के बारे में सामान्य मदद कर सकता हूँ।";
  }
+}
+
+/* STUDY ORBIT PWA INSTALL */
+
+let deferredInstallPrompt = null;
+const installButton = document.getElementById("installAppBtn");
+
+function isAppInstalled(){
+ return window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+}
+
+if(isAppInstalled() && installButton){
+ installButton.classList.add("hidden");
+}
+
+window.addEventListener("beforeinstallprompt", (event) => {
+ event.preventDefault();
+ deferredInstallPrompt = event;
+
+ if(installButton && !isAppInstalled()){
+  installButton.classList.remove("hidden");
+ }
+});
+
+async function installStudyOrbit(){
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+
+  const result = await deferredInstallPrompt.userChoice;
+
+  if(result.outcome === "accepted"){
+   installButton.classList.add("hidden");
+  }
+
+  deferredInstallPrompt = null;
+ }else{
+  alert("Chrome के ऊपर तीन डॉट (⋮) दबाएँ और Install app या Add to Home screen चुनें।");
+ }
+}
+
+window.addEventListener("appinstalled", () => {
+ if(installButton){
+  installButton.classList.add("hidden");
+ }
+});
+
+/* SERVICE WORKER REGISTRATION */
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load", () => {
+  navigator.serviceWorker.register("./sw.js")
+   .then(registration => {
+    console.log("STUDY ORBIT PWA Ready:", registration.scope);
+   })
+   .catch(error => {
+    console.error("PWA Registration Error:", error);
+   });
+ });
 }
 
 document.getElementById("year").textContent=new Date().getFullYear();
