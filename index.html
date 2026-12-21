@@ -462,10 +462,10 @@ footer strong{color:var(--blue)}
     <span class="platform-box-btn">Explore Platform ↗</span>
    </a>
 
-   <!-- STUDY IQ: REPLACED ADDA247 -->
+   <!-- STUDY IQ: REPLACED ADDA247 WITH FALLBACK & CACHE BUSTING -->
    <a class="platform" href="https://studyiq-dp3j3fzq9zgh.edgeone.dev/" target="_blank" rel="noopener">
     <span class="availability"><i class="available-dot"></i> • AVAILABLE</span>
-    <img loading="lazy" src="iq.png" alt="Study IQ">
+    <img src="./iq.png?v=1" alt="Study IQ" onerror="this.outerHTML='<div class=&quot;platform-emoji&quot;>🧠</div>'">
     <strong>Study IQ</strong>
     <span class="platform-box-btn">Explore Platform ↗</span>
    </a>
