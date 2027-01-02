@@ -1,1361 +1,490 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050b1b">
+<meta name="theme-color" content="#07130e">
+<meta name="description" content="STUDY ORBIT - Your Learning Universe">
 <title>STUDY ORBIT 🐼 | Learning Universe</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.png">
-
 <style>
-:root{
- --bg:#050b1b;
- --card:rgba(16,29,57,.88);
- --card2:#101d39;
- --text:#f4f7ff;
- --muted:#a8b7d4;
- --gold:#ffd66b;
- --cyan:#40eaff;
- --border:rgba(255,255,255,.12);
- --glow:rgba(64,234,255,.12);
-}
-
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
- font-family:Arial,Helvetica,sans-serif;
- background:var(--bg);
- color:var(--text);
- min-height:100vh;
- overflow-x:hidden;
- transition:background .35s,color .35s;
+:root{
+--bg:#080d1c;--surface:#111a2d;--surface2:#17233b;
+--text:#f0f4ff;--muted:#91a1bd;--line:#293852;
+--accent:#8ee7ff;--shadow:0 18px 55px #0005
 }
-
-body.light{
- --bg:#eef4ff;
- --card:#ffffff;
- --card2:#ffffff;
- --text:#14213d;
- --muted:#596985;
- --border:#d7e1f1;
- --glow:rgba(45,115,220,.12);
+body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:.3s}
+body.white{--bg:#f3f5fa;--surface:#fff;--surface2:#edf1f8;--text:#182238;--muted:#69758b;--line:#dce2ec;--accent:#2767c9;--shadow:0 15px 40px #26334b12}
+body.yellow{--bg:#171308;--surface:#26200e;--surface2:#332a12;--text:#fff5d7;--muted:#c6b887;--line:#55451c;--accent:#ffd66b}
+body.pink{--bg:#190d1b;--surface:#28152c;--surface2:#38203e;--text:#fff0ff;--muted:#c6a9ca;--line:#59365d;--accent:#ff9cdb}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{width:min(1160px,calc(100% - 30px));margin:auto}/* PANDA LOADING SCREEN */
+#pandaLoader{
+position:fixed;inset:0;z-index:9999;
+display:flex;align-items:center;justify-content:center;
+background:radial-gradient(ellipse at 50% 35%,#12432c 0%,#071b12 48%,#020805 100%);
+overflow:hidden;transition:opacity .8s ease,visibility .8s ease
 }
-
-body.pink{
- --bg:#200b22;
- --card:#351538;
- --card2:#301333;
- --text:#fff0ff;
- --muted:#e3bce8;
- --border:#744078;
- --glow:rgba(255,100,220,.13);
+#pandaLoader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-stars{position:absolute;inset:0;pointer-events:none}
+.loader-stars i{
+position:absolute;width:3px;height:3px;border-radius:50%;
+background:#72ffc0;box-shadow:0 0 12px #46ff9f;
+animation:twinkle 2s infinite alternate
 }
-
-body.yellow{
- --bg:#211b08;
- --card:#352b0b;
- --card2:#302507;
- --text:#fff8d9;
- --muted:#e6d79b;
- --border:#66521b;
- --glow:rgba(255,214,107,.15);
+@keyframes twinkle{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.7)}}
+.loader-frame{position:absolute;inset:14px;border:1px solid #20bd7955;pointer-events:none}
+.loader-frame:before,.loader-frame:after{
+content:"";position:absolute;width:35px;height:35px;border-color:#28e995;border-style:solid
 }
-
-/* BACKGROUND */
-
-.stars{
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:0;
- background-image:
- radial-gradient(2px 2px at 20px 30px,#fff,transparent),
- radial-gradient(1px 1px at 90px 120px,#fff,transparent),
- radial-gradient(2px 2px at 180px 70px,#7deaff,transparent),
- radial-gradient(1px 1px at 250px 190px,#fff,transparent);
- background-size:300px 250px;
- opacity:.4;
- animation:twinkle 4s infinite alternate;
+.loader-frame:before{top:0;left:0;border-width:2px 0 0 2px}
+.loader-frame:after{bottom:0;right:0;border-width:0 2px 2px 0}
+.loader-content{width:min(440px,90%);text-align:center;position:relative;z-index:2}
+.loader-brand{color:#46e9a0;letter-spacing:5px;font-size:11px;font-weight:900;margin-bottom:8px}
+.panda-art{
+width:100%;height:clamp(220px,42vh,360px);
+filter:drop-shadow(0 0 22px #2aff9a33);
+animation:pandaFloat 2.5s ease-in-out infinite
 }
-
-@keyframes twinkle{
- from{opacity:.2}
- to{opacity:.7}
-}
+@keyframes pandaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.loader-title{font-size:clamp(29px,7vw,43px);font-weight:1000;letter-spacing:2px;margin-top:2px;color:#f2fff8;text-shadow:0 0 18px #20d98266}
+.loader-title span{color:#35ed9b}
+.loader-subtitle{color:#a0b9aa;font-size:10px;letter-spacing:3px;margin-top:7px}
+.loader-info{display:flex;justify-content:space-between;margin-top:25px;color:#4cf2a5;font-size:11px;font-weight:800;letter-spacing:2px}
+.loader-track{height:9px;background:#06130d;border:1px solid #17683e;border-radius:30px;overflow:hidden;margin-top:10px}
+.loader-progress{width:0;height:100%;border-radius:30px;background:linear-gradient(90deg,#087c43,#40ff9e);box-shadow:0 0 15px #31ff9b}
+.loader-footer{color:#729a83;font-size:10px;letter-spacing:2px;margin-top:20px}
+.loader-footer span{color:#42ed9c}
 
 /* HEADER */
+.header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-logo{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#263f72,#17253f);font-size:23px}
+.brand-name{font-weight:900;letter-spacing:1px;font-size:16px}
+.brand-sub{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+.header-actions{display:flex;align-items:center;gap:9px}
+.icon-btn{width:41px;height:41px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);font-size:23px}
+.menu-wrap{position:relative}
+.menu{display:none;position:absolute;z-index:20;right:0;top:49px;width:205px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:9px;box-shadow:var(--shadow)}
+.menu.show{display:block}
+.menu-title{font-size:10px;letter-spacing:1.5px;color:var(--muted);padding:8px}
+.menu button{width:100%;text-align:left;padding:10px;border:0;border-radius:9px;background:transparent;color:var(--text);font-size:13px}
+.menu button:hover{background:var(--surface2)}
 
-header{
- position:sticky;
- top:0;
- z-index:20;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
- padding:14px 5%;
- background:rgba(4,10,27,.92);
- backdrop-filter:blur(18px);
- border-bottom:1px solid var(--border);
- box-shadow:0 5px 25px rgba(0,0,0,.12);
-}
-
-.brand{
- font-weight:900;
- font-size:21px;
- color:#fff;
- letter-spacing:.5px;
-}
-
-.brand span{color:var(--gold)}
-
-.header-actions{
- display:flex;
- gap:9px;
- align-items:center;
-}
-
-.header-actions button{
- border:1px solid rgba(255,255,255,.15);
- background:#172746;
- color:white;
- border-radius:11px;
- padding:10px 13px;
- cursor:pointer;
- font-size:17px;
- transition:.25s;
-}
-
-.header-actions button:hover{
- transform:translateY(-3px);
- border-color:var(--gold);
-}
-
-/* MAIN */
-
-main{
- width:min(1150px,94%);
- margin:auto;
- position:relative;
- z-index:1;
-}
-
-.section-title{
- text-align:center;
- font-size:clamp(23px,4vw,29px);
- margin:38px 0 20px;
- font-weight:900;
-}
-
-.section-title span{
- color:var(--gold);
- text-shadow:0 0 15px rgba(255,214,107,.3);
-}
-
-/* WELCOME SCREEN */
-
-.welcome{
- min-height:88vh;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:35px 12px;
- position:relative;
- z-index:1;
-}
-
-.welcome-box{
- width:min(650px,100%);
- position:relative;
- overflow:hidden;
- background:linear-gradient(
-  145deg,
-  rgba(13,29,62,.97),
-  rgba(10,18,43,.97)
- );
- border:1px solid rgba(255,214,107,.35);
- padding:42px 22px;
- border-radius:30px;
- box-shadow:
-  0 0 50px rgba(37,174,255,.13),
-  0 0 45px rgba(255,190,50,.10),
-  inset 0 0 30px rgba(255,255,255,.025);
-}
-
-.welcome-box:before{
- content:"";
- position:absolute;
- top:0;
- left:-100%;
- width:60%;
- height:100%;
- background:linear-gradient(
-  90deg,
-  transparent,
-  rgba(255,255,255,.07),
-  transparent
- );
- transform:skewX(-25deg);
- animation:welcomeShine 6s infinite;
-}
-
-@keyframes welcomeShine{
- to{left:150%}
-}
-
-.panda{
- font-size:75px;
- margin-bottom:15px;
- animation:floatPanda 3s ease-in-out infinite;
-}
-
-@keyframes floatPanda{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-10px)}
-}
-
-.welcome h1{
- font-size:clamp(32px,7vw,55px);
- font-weight:1000;
- letter-spacing:1px;
-}
-
-.gold{
- color:var(--gold);
- text-shadow:0 0 18px rgba(255,190,50,.5);
-}
-
-.welcome p{
- color:#c6d7f3;
- margin:15px 0;
- line-height:1.7;
-}
-
-.welcome-tag{
- display:inline-block;
- padding:9px 17px;
- border-radius:30px;
- border:1px solid rgba(64,234,255,.35);
- color:#70edff;
- background:rgba(64,234,255,.07);
- font-weight:bold;
- font-size:12px;
- letter-spacing:1px;
- margin-bottom:17px;
-}
-
-.btn{
- border:0;
- border-radius:13px;
- padding:14px 23px;
- font-weight:bold;
- cursor:pointer;
- background:linear-gradient(110deg,#ffd66b,#ff9d36);
- color:#231600;
- font-size:15px;
- box-shadow:0 0 22px rgba(255,190,60,.25);
- transition:.25s;
-}
-
-.btn:hover{
- transform:translateY(-3px);
- filter:brightness(1.1);
- box-shadow:0 8px 25px rgba(255,190,60,.3);
-}
-
-.welcome .btn{
- margin-top:12px;
- min-width:190px;
-}
-
-/* DASHBOARD INTRO */
-
-.intro-card{
- position:relative;
- overflow:hidden;
- margin:30px 0 25px;
- padding:32px 22px;
- text-align:center;
- border-radius:24px;
- background:linear-gradient(
-  125deg,
-  rgba(20,38,77,.95),
-  rgba(15,25,59,.96),
-  rgba(8,48,70,.95)
- );
- border:1px solid rgba(64,234,255,.23);
- box-shadow:0 0 35px var(--glow);
-}
-
-.intro-card:after{
- content:"";
- position:absolute;
- width:170px;
- height:170px;
- border-radius:50%;
- background:rgba(64,234,255,.08);
- filter:blur(30px);
- top:-90px;
- right:-40px;
-}
-
-.intro-card .mini{
- color:#70eaff;
- font-size:12px;
- font-weight:bold;
- letter-spacing:2px;
- margin-bottom:12px;
-}
-
-.intro-card h1{
- font-size:clamp(26px,5vw,39px);
- margin-bottom:12px;
- color:white;
-}
-
-.intro-card h1 span{
- color:var(--gold);
-}
-
-.intro-card p{
- color:#c6d7f3;
- line-height:1.7;
- font-size:14px;
-}
-
-/* SERVER STATUS */
-
-.server{
- background:rgba(15,120,85,.17);
- border:1px solid rgba(70,255,170,.25);
- color:#8dffbd;
- padding:14px;
- border-radius:13px;
- text-align:center;
- margin:20px 0;
- font-size:14px;
-}
-
-.dot{
- display:inline-block;
- width:9px;
- height:9px;
- border-radius:50%;
- background:#37ff9a;
- margin-right:7px;
- box-shadow:0 0 12px #37ff9a;
-}
-
-/* SEARCH */
-
-.search{
- display:block;
- width:100%;
- padding:15px 17px;
- background:var(--card);
- color:var(--text);
- border:1px solid var(--border);
- border-radius:13px;
- font-size:15px;
- margin:18px 0;
- outline:none;
- transition:.25s;
-}
-
-.search:focus{
- border-color:var(--cyan);
- box-shadow:0 0 15px var(--glow);
-}
-
-/* PLATFORM CARDS */
-
-.platform-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:17px;
- margin:20px 0 35px;
-}
-
-.platform{
- position:relative;
- overflow:hidden;
- background:var(--card);
- border:1px solid var(--border);
- border-radius:19px;
- padding:22px 12px;
- text-align:center;
- cursor:pointer;
- transition:.3s;
- min-width:0;
- box-shadow:0 5px 20px rgba(0,0,0,.08);
-}
-
-.platform:before{
- content:"";
- position:absolute;
- top:0;
- left:-100%;
- width:70%;
- height:100%;
- background:linear-gradient(
-  90deg,
-  transparent,
-  rgba(255,255,255,.06),
-  transparent
- );
- transform:skewX(-25deg);
- transition:.6s;
-}
-
-.platform:hover:before{
- left:150%;
-}
-
-.platform:hover{
- transform:translateY(-7px);
- border-color:var(--gold);
- box-shadow:
-  0 12px 30px rgba(0,0,0,.22),
-  0 0 18px var(--glow);
-}
-
-.platform img{
- width:70px;
- height:70px;
- object-fit:contain;
- border-radius:15px;
- margin-bottom:12px;
- background:rgba(255,255,255,.04);
-}
-
-.platform .emoji{
- font-size:49px;
- height:70px;
- display:flex;
- align-items:center;
- justify-content:center;
- margin-bottom:10px;
-}
-
-.platform h3{
- font-size:15px;
- margin:5px 0 9px;
- color:var(--text);
-}
-
-.platform small{
- color:var(--muted);
-}
-
-.online{
- color:#54e9a0!important;
- font-size:11px!important;
- font-weight:bold;
-}
-
-.platform .hint{
- margin-top:13px;
- color:var(--muted);
- font-size:12px;
-}
+/* HERO */
+.hero{position:relative;overflow:hidden;margin-top:25px;padding:clamp(25px,5vw,50px);border:1px solid #354b70;border-radius:28px;background:radial-gradient(circle at 88% 8%,#4166a855,transparent 34%),radial-gradient(circle at 70% 100%,#244b7350,transparent 40%),linear-gradient(125deg,#172b4d,#10182a 75%);box-shadow:var(--shadow)}
+body.white .hero{background:radial-gradient(circle at 90% 10%,#b8d5ff,transparent 40%),linear-gradient(125deg,#e2edff,#fff 75%);border-color:#c8d8ef}
+body.yellow .hero{background:radial-gradient(circle at 90% 10%,#82621f,transparent 40%),linear-gradient(125deg,#3d3014,#20190b)}
+body.pink .hero{background:radial-gradient(circle at 90% 10%,#914e8e,transparent 40%),linear-gradient(125deg,#492447,#201226)}
+.hero:after{content:"✦";position:absolute;right:9%;top:22%;font-size:clamp(65px,12vw,130px);color:#ffffff18;transform:rotate(15deg)}
+.eyebrow{font-size:10px;letter-spacing:3px;font-weight:900;color:var(--accent)}
+.hero h1{font-size:clamp(34px,7vw,66px);line-height:1.04;letter-spacing:-2px;margin:15px 0}
+.hero h1 span{color:var(--accent)}
+.hero p{max-width:520px;color:#c2cee2;font-size:14px;line-height:1.8}
+body.white .hero p{color:#4c5b72}
+.hero-actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:24px}
+.primary-btn{border:0;border-radius:12px;padding:13px 19px;background:var(--accent);color:#081322;font-size:12px;font-weight:900;box-shadow:0 8px 25px #61c9ed25}
+.secondary-btn{border:1px solid #627897;border-radius:12px;padding:12px 17px;background:#ffffff0b;color:inherit;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px}
+.stat strong{display:block;font-size:22px}
+.stat span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:33px 2px 15px}
+.section-head h2{font-size:21px;letter-spacing:-.5px;margin-top:5px}
+.section-head p{font-size:11px;color:var(--muted);margin-top:5px}
+.count{font-size:11px;color:var(--muted);white-space:nowrap}
+.search-wrap{position:relative;margin-bottom:15px}
+.search-wrap span{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:19px;color:var(--muted)}
+.search{width:100%;height:49px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:0 45px;font-size:13px}
+.search::placeholder{color:var(--muted)}
+.clear-search{position:absolute;right:8px;top:7px;height:35px;width:35px;border:0;background:transparent;color:var(--muted);font-size:18px}
+.platform-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.platform{position:relative;min-height:155px;padding:17px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);text-align:left;overflow:hidden;transition:.22s;cursor:pointer}
+.platform:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow)}
+.platform:after{content:"↗";position:absolute;right:15px;top:15px;color:var(--muted);font-size:14px}
+.logo-box{height:48px;width:48px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;overflow:hidden;font-size:25px}
+.logo-box img{height:100%;width:100%;object-fit:contain;padding:5px}
+.platform h3{font-size:13px;margin-top:14px;padding-right:15px}
+.platform small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.empty{display:none;text-align:center;padding:35px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:16px}
 
 /* COMMUNITY */
+.community{position:relative;overflow:hidden;margin:32px 0 25px;padding:clamp(22px,4vw,34px);border-radius:23px;border:1px solid #28616a;background:radial-gradient(circle at 90% 0,#2a858244,transparent 38%),linear-gradient(115deg,#123c42,#172b3c)}
+.community-icon{font-size:31px;margin-bottom:15px}
+.community h2{font-size:clamp(21px,4vw,29px);margin:8px 0}
+.community p{color:#c1d6d7;font-size:12px;line-height:1.7;max-width:500px}
+.community a{display:inline-block;text-decoration:none;margin-top:18px;border-radius:11px;padding:12px 17px;background:#8df0d4;color:#09231e;font-size:12px;font-weight:900}
+footer{text-align:center;border-top:1px solid var(--line);padding:22px 10px 30px;color:var(--muted);font-size:11px;line-height:2}
+footer strong{color:var(--text);letter-spacing:1px}
 
-.community{
- position:relative;
- overflow:hidden;
- text-align:center;
- padding:34px 18px;
- border-radius:23px;
- background:var(--card);
- border:1px solid var(--border);
- margin:35px 0;
- box-shadow:0 8px 25px rgba(0,0,0,.1);
-}
+/* POPUPS */
+.overlay{position:fixed;inset:0;z-index:50;background:#030712c9;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:18px}
+.overlay.show{display:flex}
+.modal{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:27px;text-align:center;box-shadow:0 30px 100px #0008;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.modal-symbol{width:65px;height:65px;margin:0 auto 16px;display:grid;place-items:center;border-radius:20px;background:var(--surface2);font-size:30px}
+.modal h2{font-size:23px;letter-spacing:1px}
+.modal p{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 20px}
+.modal-buttons{display:flex;gap:9px}
+.modal-buttons button{flex:1}
+.cancel-btn{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--surface2);color:var(--text);font-size:12px}
+.welcome{background:radial-gradient(circle at 50% 0,#385c9c55,transparent 55%),var(--surface)}
+.welcome-orbit{font-size:49px;margin-bottom:13px}
+.welcome h2{font-size:26px}
+.welcome h2 span{color:var(--accent)}
+.welcome .primary-btn{width:100%}
+.welcome-sub{font-size:10px;letter-spacing:2px;color:var(--accent);margin-top:8px}
 
-.community .community-icon{
- font-size:48px;
- margin-bottom:12px;
-}
-
-.community h2{
- margin-bottom:12px;
-}
-
-.community p{
- color:var(--muted);
- line-height:1.7;
- margin-bottom:20px;
-}
-
-/* FOOTER */
-
-footer{
- position:relative;
- z-index:1;
- text-align:center;
- padding:27px 10px;
- color:var(--muted);
- border-top:1px solid var(--border);
- margin-top:25px;
- font-size:13px;
-}
-
-footer strong{color:var(--gold)}
-
-/* MODALS */
-
-.overlay{
- display:none;
- position:fixed;
- inset:0;
- z-index:100;
- background:rgba(0,0,0,.8);
- backdrop-filter:blur(9px);
- align-items:center;
- justify-content:center;
- padding:18px;
-}
-
-.modal{
- width:min(400px,100%);
- text-align:center;
- background:#101d39;
- color:white;
- border:1px solid rgba(255,214,107,.5);
- border-radius:23px;
- padding:30px 20px;
- box-shadow:0 0 40px rgba(255,190,50,.18);
- position:relative;
- animation:modalIn .3s ease;
-}
-
-@keyframes modalIn{
- from{transform:scale(.9);opacity:0}
- to{transform:scale(1);opacity:1}
-}
-
-.modal h2{
- color:var(--gold);
- margin:12px 0;
-}
-
-.modal p{
- color:#c5d3ed;
- margin-bottom:20px;
- line-height:1.6;
-}
-
-.close{
- position:absolute;
- right:15px;
- top:12px;
- border:0;
- background:transparent;
- color:white;
- font-size:28px;
- cursor:pointer;
-}
-
-/* DRAWER */
-
-.drawer{
- position:fixed;
- z-index:90;
- top:0;
- right:-320px;
- width:300px;
- height:100%;
- overflow-y:auto;
- padding:25px 17px;
- background:#0b1730;
- border-left:1px solid #314568;
- transition:.3s;
- box-shadow:-10px 0 30px rgba(0,0,0,.3);
-}
-
-.drawer.open{right:0}
-
-.drawer h2{
- color:var(--gold);
- margin:20px 0;
-}
-
-.drawer button{
- display:block;
- width:100%;
- text-align:left;
- background:#172746;
- color:white;
- border:1px solid #314568;
- border-radius:10px;
- padding:12px;
- margin:7px 0;
- cursor:pointer;
- transition:.2s;
-}
-
-.drawer button:hover{
- border-color:var(--gold);
- background:#20365b;
-}
-
-.drawer .drawer-close{
- float:right;
- width:auto;
-}
-
-/* THEME SELECTOR */
-
-.theme-heading{
- color:var(--gold);
- margin:25px 0 12px;
- font-weight:bold;
-}
-
-.theme-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:10px;
-}
-
-.theme-option{
- display:flex!important;
- align-items:center;
- justify-content:center;
- gap:8px;
- padding:13px 8px!important;
- text-align:center!important;
- border-radius:12px!important;
- font-weight:bold;
-}
-
-.theme-option.active{
- border-color:var(--gold)!important;
- box-shadow:0 0 12px rgba(255,214,107,.2);
-}
-
-.theme-circle{
- width:16px;
- height:16px;
- border-radius:50%;
- display:inline-block;
- border:1px solid rgba(255,255,255,.3);
-}
-
-/* FLOATING BUTTONS */
-
-.float-btn{
- position:fixed;
- right:15px;
- bottom:18px;
- z-index:30;
- border:0;
- border-radius:50%;
- width:46px;
- height:46px;
- background:#ffd66b;
- color:#241900;
- font-size:20px;
- cursor:pointer;
- box-shadow:0 4px 15px rgba(0,0,0,.2);
-}
-
-#topBtn{bottom:75px}
-
-.assistant{
- position:fixed;
- left:15px;
- bottom:18px;
- z-index:30;
- border:0;
- border-radius:50%;
- width:49px;
- height:49px;
- font-size:24px;
- background:#fff;
- cursor:pointer;
- box-shadow:0 4px 18px rgba(0,0,0,.25);
-}
-
-.assistant-box{
- display:none;
- position:fixed;
- left:15px;
- bottom:77px;
- z-index:31;
- background:#101d39;
- color:white;
- border:1px solid #3a5b87;
- border-radius:16px;
- padding:16px;
- width:250px;
- box-shadow:0 8px 25px rgba(0,0,0,.3);
-}
-
-.assistant-box p{
- font-size:13px;
- line-height:1.6;
- margin:10px 0;
-}
-
-.assistant-box button{
- background:#ffd66b;
- color:#231600;
- border:0;
- border-radius:8px;
- padding:8px 13px;
- cursor:pointer;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:760px){
- .platform-grid{
-  grid-template-columns:repeat(2,1fr);
- }
- header{padding:11px 3%}
- .brand{font-size:17px}
- .welcome-box{padding:35px 16px}
-}
-
-@media(max-width:400px){
- .platform-grid{gap:9px}
- .platform{padding:15px 6px}
- .platform h3{font-size:13px}
- .header-actions button{padding:8px}
- .intro-card{padding:25px 12px}
+@media(max-width:850px){.platform-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:570px){
+.app{width:calc(100% - 22px)}
+.header{height:67px}
+.brand-name{font-size:14px}
+.brand-logo{width:39px;height:39px}
+.hero{margin-top:15px;border-radius:22px}
+.stats{gap:8px}
+.stat{padding:12px 9px}
+.stat strong{font-size:19px}
+.stat span{font-size:8px}
+.platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.platform{min-height:140px;padding:13px}
+.platform h3{font-size:12px}
+.section-head{margin-top:26px}
+.modal{padding:23px}
 }
 </style>
-</head>
 
-<body>
-
-<div class="stars"></div>
-
-<!-- HEADER -->
-
-<header>
- <div class="brand">🐼 STUDY <span>ORBIT</span></div>
-
- <div class="header-actions">
-  <button onclick="showContact()" title="Contact">✉️</button>
-  <button onclick="toggleDrawer()" title="Themes & Menu">🎨</button>
-  <button onclick="toggleDrawer()" title="Menu">☰</button>
- </div>
-</header>
-
-<!-- SIDE DRAWER -->
-
-<div class="drawer" id="drawer">
-
- <button class="drawer-close" onclick="toggleDrawer()">✕</button>
-
- <h2>🚀 Explore Platforms</h2>
-
- <div id="drawerLinks"></div>
-
- <div class="theme-heading">🎨 Choose Your Theme</div>
-
- <div class="theme-grid">
-
-  <button class="theme-option active" data-theme="dark"
-  onclick="changeTheme('dark')">
-   <span class="theme-circle" style="background:#071329"></span>
-   Dark
-  </button>
-
-  <button class="theme-option" data-theme="light"
-  onclick="changeTheme('light')">
-   <span class="theme-circle" style="background:#fff"></span>
-   White
-  </button>
-
-  <button class="theme-option" data-theme="yellow"
-  onclick="changeTheme('yellow')">
-   <span class="theme-circle" style="background:#ffd66b"></span>
-   Yellow
-  </button>
-
-  <button class="theme-option" data-theme="pink"
-  onclick="changeTheme('pink')">
-   <span class="theme-circle" style="background:#e78bdf"></span>
-   Pink
-  </button>
-
- </div>
-
-</div>
-
-<!-- WELCOME SCREEN -->
-
-<section class="welcome" id="welcome">
-
- <div class="welcome-box">
-
-  <div class="panda">🐼</div>
-
-  <div class="welcome-tag">
-   ✨ YOUR LEARNING UNIVERSE ✨
+</head><body><!-- PANDA LOADING SCREEN --><div id="pandaLoader">
+ <div class="loader-stars" id="loaderStars"></div>
+ <div class="loader-frame"></div> <div class="loader-content">
+  <div class="loader-brand">✦ STUDY ORBIT ✦</div>  <!-- SELF CONTAINED PANDA ILLUSTRATION -->  <svg class="panda-art" viewBox="0 0 400 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Panda eating sugarcane">
+   <defs>
+    <radialGradient id="pandaGlow"><stop stop-color="#39e99b" stop-opacity=".25"/><stop offset="1" stop-color="#39e99b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="caneColor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9ef75"/><stop offset=".5" stop-color="#4cae51"/><stop offset="1" stop-color="#267b43"/></linearGradient>
+   </defs>
+   <ellipse cx="200" cy="160" rx="190" ry="155" fill="url(#pandaGlow)"/>
+   <circle cx="100" cy="57" r="43" fill="#111820" stroke="#344d3e" stroke-width="3"/>
+   <circle cx="300" cy="57" r="43" fill="#111820" stroke="#344d3e" stroke-width="3"/>
+   <ellipse cx="200" cy="194" rx="116" ry="119" fill="#f6f7ef" stroke="#a8b9aa" stroke-width="3"/>
+   <ellipse cx="200" cy="91" rx="119" ry="101" fill="#f7f8f0" stroke="#a8b9aa" stroke-width="3"/>
+   <ellipse cx="145" cy="91" rx="39" ry="49" fill="#151b20" transform="rotate(25 145 91)"/>
+   <ellipse cx="255" cy="91" rx="39" ry="49" fill="#151b20" transform="rotate(-25 255 91)"/>
+   <ellipse cx="147" cy="91" rx="12" ry="17" fill="#fff"/>
+   <ellipse cx="253" cy="91" rx="12" ry="17" fill="#fff"/>
+   <circle cx="149" cy="91" r="7" fill="#111"/>
+   <circle cx="251" cy="91" r="7" fill="#111"/>
+   <circle cx="151" cy="88" r="2.5" fill="#fff"/>
+   <circle cx="253" cy="88" r="2.5" fill="#fff"/>
+   <ellipse cx="200" cy="135" rx="26" ry="19" fill="#f1a3a1"/>
+   <ellipse cx="200" cy="126" rx="16" ry="12" fill="#15191c"/>
+   <path d="M200 137 Q184 151 176 141 M200 137 Q216 151 224 141" fill="none" stroke="#15191c" stroke-width="4" stroke-linecap="round"/>
+   <ellipse cx="113" cy="131" rx="18" ry="10" fill="#efaaa4" opacity=".7"/>
+   <ellipse cx="287" cy="131" rx="18" ry="10" fill="#efaaa4" opacity=".7"/>
+   <ellipse cx="121" cy="234" rx="44" ry="55" fill="#151b20" transform="rotate(-23 121 234)"/>
+   <ellipse cx="280" cy="234" rx="44" ry="55" fill="#151b20" transform="rotate(23 280 234)"/>
+   <ellipse cx="200" cy="249" rx="55" ry="57" fill="#f8f8ef"/>
+   <ellipse cx="164" cy="292" rx="39" ry="24" fill="#151b20"/>
+   <ellipse cx="237" cy="292" rx="39" ry="24" fill="#151b20"/>
+   <!-- Sugarcane held by panda -->
+   <g transform="rotate(-29 260 165)">
+    <rect x="248" y="118" width="25" height="154" rx="10" fill="url(#caneColor)" stroke="#b5f48a" stroke-width="2"/>
+    <path d="M248 151 H273 M248 197 H273 M248 242 H273" stroke="#d4f8a3" stroke-width="4"/>
+    <path d="M252 118 Q261 102 273 118" fill="#c8f48b"/>
+    <path d="M254 112 L272 106" stroke="#f1ffe1" stroke-width="3"/>
+   </g>
+   <path d="M250 167 Q275 154 283 179 Q280 197 260 198" fill="#f7f8ef" stroke="#a8b9aa" stroke-width="3"/>
+   <path d="M264 174 Q275 170 280 181" fill="none" stroke="#151b20" stroke-width="5" stroke-linecap="round"/>
+   <path d="M292 151 l8 -8 M298 162 l12 -2 M290 139 l2 -10" stroke="#9cf6bd" stroke-width="3" stroke-linecap="round"/>
+   <text x="76" y="190" fill="#8dffc0" font-size="17">✦</text>
+   <text x="316" y="104" fill="#8dffc0" font-size="18">✧</text>
+   <text x="83" y="252" fill="#8dffc0" font-size="12">✦</text>
+  </svg>  <div class="loader-title">STUDY <span>ORBIT</span></div>
+  <div class="loader-subtitle">YOUR LEARNING UNIVERSE</div>  <div class="loader-info">
+   <span id="loaderStatus">LOADING...</span>
+   <span id="loaderPercent">0%</span>
   </div>
-
-  <h1>STUDY <span class="gold">ORBIT</span></h1>
-
-  <p>
-   आपका स्वागत है आपके अपने Learning Universe में!
-  </p>
-
-  <p>
-   Welcome to your learning universe.
-   Learn, Practice and Grow every day.
-  </p>
-
-  <button class="btn" onclick="explore()">
-   🚀 EXPLORE NOW
-  </button>
-
-  <p style="margin-top:23px">
-   Join our study community 👇
-  </p>
-
-  <a href="https://t.me/+kc5uj7NO3GYxMDE1"
-  target="_blank" rel="noopener"
-  class="btn"
-  style="display:inline-block;text-decoration:none">
-   ✈️ JOIN TELEGRAM
-  </a>
-
+  <div class="loader-track">
+   <div class="loader-progress" id="loaderProgress"></div>
+  </div>
+  <div class="loader-footer">PREPARING YOUR <span>LEARNING SPACE</span> ✦</div>
  </div>
-
+</div><div class="app"><header class="header">
+ <div class="brand">
+  <div class="brand-logo">🪐</div>
+  <div>
+   <div class="brand-name">STUDY ORBIT</div>
+   <div class="brand-sub">YOUR LEARNING UNIVERSE</div>
+  </div>
+ </div> <div class="header-actions">
+  <div class="menu-wrap">
+   <button class="icon-btn" id="menuBtn" aria-label="Open menu">⋮</button>
+   <div class="menu" id="menu">
+    <div class="menu-title">APPEARANCE</div>
+    <button onclick="setTheme('dark')">🌙 Dark theme</button>
+    <button onclick="setTheme('white')">☀️ White theme</button>
+    <button onclick="setTheme('yellow')">🌟 Yellow theme</button>
+    <button onclick="setTheme('pink')">🌸 Pink theme</button>
+    <div class="menu-title">MORE</div>
+    <button onclick="goTo('platformSection')">▦ Explore platforms</button>
+    <button onclick="goTo('community')">✦ Community</button>
+   </div>
+  </div>
+ </div>
+</header><main>
+<section class="hero">
+ <div class="eyebrow">LEARN · PRACTICE · GROW</div>
+ <h1>Your next chapter<br><span>starts here.</span></h1>
+ <p>All your favourite learning platforms, study resources and learning spaces — organised in one universe. अपने सपनों की तैयारी अब एक ही जगह से शुरू करें।</p>
+ <div class="hero-actions">
+  <button class="primary-btn" onclick="goTo('platformSection')">EXPLORE UNIVERSE ↗</button>
+  <button class="secondary-btn" onclick="goTo('community')">Our Community</button>
+ </div>
+</section><section class="stats">
+ <div class="stat"><strong id="platformCount">13</strong><span>PLATFORMS</span></div>
+ <div class="stat"><strong>∞</strong><span>WAYS TO LEARN</span></div>
+ <div class="stat"><strong>01</strong><span>LEARNING SPACE</span></div>
+</section><section id="platformSection">
+ <div class="section-head">
+  <div>
+   <div class="eyebrow">YOUR LIBRARY</div>
+   <h2>Explore Platforms</h2>
+   <p>Choose a platform and continue learning.</p>
+  </div>
+  <span class="count" id="resultCount">13 platforms</span>
+ </div> <div class="search-wrap">
+  <span>⌕</span>
+  <input class="search" id="searchInput" type="search" placeholder="Search your learning platform..." autocomplete="off">
+  <button class="clear-search" id="clearSearch" aria-label="Clear search">×</button>
+ </div> <div class="platform-grid" id="platformGrid"></div>
+ <div class="empty" id="emptyState">No platform found. Try another search.</div>
+</section><section class="community" id="community">
+ <div class="community-icon">✦</div>
+ <div class="eyebrow">GROW TOGETHER</div>
+ <h2>Your learning journey,<br>with a community.</h2>
+ <p>Connect with the STUDY ORBIT community. Get platform updates, learning discussions and stay connected with fellow learners.</p>
+ <a href="https://t.me/+kc5uj7NO3GYxMDE1" target="_blank" rel="noopener noreferrer">JOIN COMMUNITY ↗</a>
 </section>
-
-<!-- DASHBOARD -->
-
-<main id="home" style="display:none">
-
- <section class="intro-card">
-
-  <div class="mini">✦ LEARN • PRACTICE • GROW ✦</div>
-
-  <h1>Welcome to <span>Study Orbit</span> 🐼</h1>
-
-  <p>
-   Your journey to knowledge starts here.
-   Explore learning platforms and move closer to your goals.
-  </p>
-
- </section>
-
- <div class="server">
-  <span class="dot"></span>
-  All Systems Online • Keep Learning 🚀
- </div>
-
- <h2 class="section-title">
-  📚 Explore <span>Learning Platforms</span>
- </h2>
-
- <input
- class="search"
- id="search"
- type="search"
- placeholder="🔍 Search your platform..."
- oninput="renderPlatforms()">
-
- <div class="platform-grid" id="platformGrid"></div>
-
- <!-- COMMUNITY -->
-
- <section class="community">
-
-  <div class="community-icon">👨‍🚀</div>
-
-  <h2>Join Our Community</h2>
-
-  <p>
-   Study together, grow together!
-   Join our Telegram community for study updates and resources.
-  </p>
-
-  <a class="btn"
-  href="https://t.me/+kc5uj7NO3GYxMDE1"
-  target="_blank" rel="noopener"
-  style="display:inline-block;text-decoration:none">
-   ✈️ JOIN TELEGRAM
-  </a>
-
- </section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer>
-
- <p>Made with ❤️ for every learner</p>
-
- <p style="margin-top:8px">
-  © 2027 STUDY ORBIT • Owner
-  <strong>𝕯𝖔𝖗𝖊𝖒𝖔𝖓</strong>
- </p>
-
- <p style="margin-top:8px">
-  ✨ Dream • Learn • Achieve ✨
- </p>
-
+</main><footer>
+ <strong>STUDY ORBIT 🪐</strong><br>
+ Crafted for curious minds · Owner: 𝕯𝖔𝖗𝖊𝖒𝖔𝖓<br>
+ © 2027 STUDY ORBIT. All rights reserved.
 </footer>
-
-<!-- TAP TO START MODAL -->
-
-<div class="overlay" id="startModal">
-
- <div class="modal">
-
-  <button class="close"
-  onclick="closeModal('startModal')">×</button>
-
-  <div style="font-size:50px">🚀</div>
-
-  <h2 id="modalTitle">TAP TO START</h2>
-
-  <p>
-   Your learning journey is waiting.
-   Let's go!
-  </p>
-
-  <button class="btn" onclick="openPlatform()">
-   🚀 TAP TO START
-  </button>
-
+</div><!-- WELCOME POPUP --><div class="overlay" id="welcomeOverlay">
+ <div class="modal welcome">
+  <div class="welcome-orbit">🪐</div>
+  <div class="eyebrow">WELCOME TO YOUR LEARNING UNIVERSE</div>
+  <h2>STUDY <span>ORBIT</span></h2>
+  <div class="welcome-sub">LEARN · PRACTICE · GROW</div>
+  <p>A new space for your learning journey. Explore platforms, discover resources and keep moving towards your goals.</p>
+  <button class="primary-btn" onclick="closeWelcome()">EXPLORE NOW ↗</button>
  </div>
-
-</div>
-
-<!-- CONTACT MODAL -->
-
-<div class="overlay" id="contactModal">
-
+</div><!-- PLATFORM POPUP --><div class="overlay" id="startOverlay">
  <div class="modal">
-
-  <button class="close"
-  onclick="closeModal('contactModal')">×</button>
-
-  <div style="font-size:45px">📩</div>
-
-  <h2>Contact & Community</h2>
-
-  <p>
-   For updates and community support,
-   connect through Telegram.
-  </p>
-
-  <a class="btn"
-  href="https://t.me/+kc5uj7NO3GYxMDE1"
-  target="_blank" rel="noopener"
-  style="display:inline-block;text-decoration:none">
-   ✈️ OPEN TELEGRAM
-  </a>
-
+  <div class="modal-symbol" id="startEmoji">🚀</div>
+  <div class="eyebrow">YOUR NEXT LEARNING DESTINATION</div>
+  <h2 id="startTitle">TAP TO START</h2>
+  <p id="startDescription">You are about to open your selected learning platform.</p>
+  <div class="modal-buttons">
+   <button class="cancel-btn" onclick="closeStart()">CANCEL</button>
+   <button class="primary-btn" id="confirmStart">TAP TO START ↗</button>
+  </div>
  </div>
-
-</div>
-
-<!-- FLOAT BUTTONS -->
-
-<button class="float-btn" id="topBtn"
-onclick="window.scrollTo({top:0,behavior:'smooth'})">
- ↑
-</button>
-
-<button class="assistant" onclick="toggleAssistant()">
- 🐼
-</button>
-
-<div class="assistant-box" id="assistantBox">
-
- <strong>🐼 Orbit Assistant</strong>
-
- <p id="assistantText">
-  Hello Challenger! Welcome to Study Orbit. 🚀
- </p>
-
- <button onclick="assistantReply()">
-  Tell me more
- </button>
-
-</div>
-
-<script>
-
-/* ALL LEARNING PLATFORMS */
-
+</div><script>
 const platforms=[
-
- {
-  name:"Physics Wallah",
-  url:"https://studyorbit-pw-dpkbj7xe4wcp.edgeone.dev/",
-  img:"pw.jpg",
-  emoji:"📘"
- },
-
- {
-  name:"Next Toppers",
-  url:"https://study-orbit-next-toppers.vercel.app/",
-  img:"np.png",
-  emoji:"🏆"
- },
-
- {
-  name:"Mission JEET",
-  url:"https://mjstudyhulk.vercel.app/",
-  img:"mj.png",
-  emoji:"🎯"
- },
-
- {
-  name:"Selection Way",
-  url:"https://study-orbit-selection-way-dpxuxh7n52g6.edgeone.dev/",
-  img:"sw.png",
-  emoji:"🛤️"
- },
-
- {
-  name:"Vidyagram",
-  url:"https://vidya-dp12il4x0kfp.edgeone.dev/",
-  img:"vg.png",
-  emoji:"📚"
- },
-
- {
-  name:"Unacademy",
-  url:"https://study-orbit-unacademy-dpma3m9iosqr.edgeone.dev/",
-  img:"un.png",
-  emoji:"🎓"
- },
-
- {
-  name:"RWA",
-  url:"https://bwa-dpfnzfanru7l.edgeone.dev/",
-  img:"rwa.png",
-  emoji:"📖"
- },
-
- {
-  name:"Study IQ",
-  url:"https://studyiq-dp3j3fzq9zgh.edgeone.dev/",
-  img:"iq.png",
-  emoji:"🧠"
- },
-
- {
-  name:"Pareeksha Kendra",
-  url:"https://pareekshakendra.pareekshakendraankit.workers.dev/",
-  emoji:"📝"
- },
-
- {
-  name:"Edu Teria",
-  url:"https://eduteriaa-dpy4qvgqyypl.edgeone.dev/",
-  img:"edu.png",
-  emoji:"💡"
- },
-
- {
-  name:"Futurekul",
-  url:"https://study-orbit-futurekul-dp36lmvrpwor.edgeone.dev/",
-  img:"fk.png",
-  emoji:"🔮"
- },
-
- {
-  name:"Apna College",
-  url:"https://studyorbit-apnacollage-dpcpfpezotow.edgeone.dev/",
-  img:"apna.png",
-  emoji:"💻"
- },
-
- {
-  name:"Science Magnet",
-  url:"https://science-magnet-dpb309ty63ov.edgeone.dev/",
-  img:"sm.png",
-  emoji:"🔬"
- }
-
+ {name:"Physics Wallah",url:"https://studyorbit-pw-dpkbj7xe4wcp.edgeone.dev/",img:"pw.jpg",emoji:"📘"},
+ {name:"Next Toppers",url:"https://study-orbit-next-toppers.vercel.app/",img:"np.png",emoji:"🏆"},
+ {name:"Mission JEET",url:"https://mjstudyhulk.vercel.app/",img:"mj.png",emoji:"🎯"},
+ {name:"Selection Way",url:"https://study-orbit-selection-way-dpxuxh7n52g6.edgeone.dev/",img:"sw.png",emoji:"🛤️"},
+ {name:"Vidyagram",url:"https://vidya-dp12il4x0kfp.edgeone.dev/",img:"vg.png",emoji:"📚"},
+ {name:"Unacademy",url:"https://study-orbit-unacademy-dpma3m9iosqr.edgeone.dev/",img:"un.png",emoji:"🎓"},
+ {name:"RWA",url:"https://bwa-dpfnzfanru7l.edgeone.dev/",img:"rwa.png",emoji:"📖"},
+ {name:"Study IQ",url:"https://studyiq-dp3j3fzq9zgh.edgeone.dev/",img:"iq.png",emoji:"🧠"},
+ {name:"Pareeksha Kendra",url:"https://pareekshakendra.pareekshakendraankit.workers.dev/",emoji:"📝"},
+ {name:"Edu Teria",url:"https://eduteriaa-dpy4qvgqyypl.edgeone.dev/",img:"edu.png",emoji:"💡"},
+ {name:"Futurekul",url:"https://study-orbit-futurekul-dp36lmvrpwor.edgeone.dev/",img:"fk.png",emoji:"🔮"},
+ {name:"Apna College",url:"https://studyorbit-apnacollage-dpcpfpezotow.edgeone.dev/",img:"apna.png",emoji:"💻"},
+ {name:"Science Magnet",url:"https://science-magnet-dpb309ty63ov.edgeone.dev/",img:"sm.png",emoji:"🔬"}
 ];
 
+const grid=document.getElementById("platformGrid");
+const searchInput=document.getElementById("searchInput");
+const emptyState=document.getElementById("emptyState");
+const resultCount=document.getElementById("resultCount");
 let selectedPlatform=null;
 
-
-/* RENDER PLATFORMS */
-
 function renderPlatforms(){
-
- const search=document.getElementById("search");
- const query=search.value.toLowerCase();
-
- const grid=document.getElementById("platformGrid");
-
+ const query=searchInput.value.trim().toLowerCase();
+ const filtered=platforms.filter(p=>p.name.toLowerCase().includes(query));
  grid.innerHTML="";
 
- platforms
- .filter(p=>p.name.toLowerCase().includes(query))
- .forEach(p=>{
-
-  const card=document.createElement("div");
-
+ filtered.forEach(p=>{
+  const card=document.createElement("button");
   card.className="platform";
+  card.type="button";
+  card.setAttribute("aria-label","Open "+p.name);
+
+  const logo=document.createElement("div");
+  logo.className="logo-box";
 
   if(p.img){
-
    const img=document.createElement("img");
-
    img.src=p.img;
-   img.alt=p.name;
-
-   img.onerror=()=>{
-
-    const e=document.createElement("div");
-
-    e.className="emoji";
-    e.textContent=p.emoji;
-
-    img.replaceWith(e);
-
-   };
-
-   card.appendChild(img);
-
+   img.alt=p.name+" logo";
+   img.onerror=()=>{logo.textContent=p.emoji};
+   logo.appendChild(img);
   }else{
-
-   const e=document.createElement("div");
-
-   e.className="emoji";
-   e.textContent=p.emoji;
-
-   card.appendChild(e);
-
+   logo.textContent=p.emoji;
   }
 
-  const title=document.createElement("h3");
+  const name=document.createElement("h3");
+  name.textContent=p.name;
 
-  title.textContent=p.name;
+  const sub=document.createElement("small");
+  sub.textContent="Open platform ↗";
 
-  const status=document.createElement("small");
-
-  status.className="online";
-  status.textContent="● SERVER ONLINE";
-
-  const hint=document.createElement("p");
-
-  hint.className="hint";
-  hint.textContent="Tap to explore →";
-
-  card.append(title,status,hint);
-
-  card.onclick=()=>selectPlatform(p);
-
+  card.append(logo,name,sub);
+  card.addEventListener("click",()=>openStart(p));
   grid.appendChild(card);
-
  });
 
- if(grid.children.length===0){
-
-  grid.innerHTML=`
-   <p style="text-align:center;grid-column:1/-1;padding:30px;color:var(--muted)">
-    No platform found 🔍
-   </p>
-  `;
-
- }
-
+ emptyState.style.display=filtered.length?"none":"block";
+ resultCount.textContent=filtered.length+" platform"+(filtered.length===1?"":"s");
 }
 
-
-/* PLATFORM POPUP */
-
-function selectPlatform(p){
-
- selectedPlatform=p;
-
- document.getElementById("modalTitle").textContent=p.name;
-
- document.getElementById("startModal").style.display="flex";
-
+function openStart(platform){
+ selectedPlatform=platform;
+ document.getElementById("startEmoji").textContent=platform.emoji;
+ document.getElementById("startTitle").textContent="TAP TO START";
+ document.getElementById("startDescription").textContent=
+ "You are about to open "+platform.name+". Continue to visit this learning platform.";
+ document.getElementById("startOverlay").classList.add("show");
 }
 
-function openPlatform(){
-
- if(selectedPlatform){
-
-  window.open(selectedPlatform.url,"_blank","noopener");
-
- }
-
- closeModal("startModal");
-
+function closeStart(){
+ document.getElementById("startOverlay").classList.remove("show");
+ selectedPlatform=null;
 }
 
+document.getElementById("confirmStart").addEventListener("click",()=>{
+ if(!selectedPlatform)return;
+ const url=selectedPlatform.url;
+ closeStart();
+ window.open(url,"_blank","noopener,noreferrer");
+});
 
-/* EXPLORE */
-
-function explore(){
-
- document.getElementById("welcome").style.display="none";
-
- document.getElementById("home").style.display="block";
-
- renderPlatforms();
-
- window.scrollTo(0,0);
-
+function closeWelcome(){
+ document.getElementById("welcomeOverlay").classList.remove("show");
+ sessionStorage.setItem("studyOrbitWelcomed","yes");
 }
 
-
-/* CLOSE MODAL */
-
-function closeModal(id){
-
- document.getElementById(id).style.display="none";
-
-}
-
-
-/* DRAWER */
-
-function toggleDrawer(){
-
- document.getElementById("drawer").classList.toggle("open");
-
-}
-
-
-/* CONTACT */
-
-function showContact(){
-
- document.getElementById("contactModal").style.display="flex";
-
-}
-
-
-/* FOUR THEMES */
-
-function changeTheme(theme){
-
- document.body.classList.remove("light","pink","yellow");
-
- if(theme==="light"){
-  document.body.classList.add("light");
- }
-
- if(theme==="pink"){
-  document.body.classList.add("pink");
- }
-
- if(theme==="yellow"){
-  document.body.classList.add("yellow");
- }
-
- document.querySelectorAll(".theme-option").forEach(btn=>{
-
-  btn.classList.toggle(
-   "active",
-   btn.dataset.theme===theme
-  );
-
- });
-
+function setTheme(theme){
+ document.body.classList.remove("white","yellow","pink");
+ if(theme!=="dark")document.body.classList.add(theme);
  localStorage.setItem("studyOrbitTheme",theme);
-
+ closeMenu();
 }
 
-
-/* LOAD SAVED THEME */
-
-const savedTheme=localStorage.getItem("studyOrbitTheme")||"dark";
-
-changeTheme(savedTheme);
-
-
-/* ASSISTANT */
-
-function toggleAssistant(){
-
- const a=document.getElementById("assistantBox");
-
- a.style.display=
- a.style.display==="block"?"none":"block";
-
+function closeMenu(){
+ document.getElementById("menu").classList.remove("show");
 }
 
-function assistantReply(){
-
- document.getElementById("assistantText").textContent=
-
- "Choose any learning platform, tap to start and keep working towards your goals! Keep learning and keep growing! 🎯";
-
+function goTo(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+ closeMenu();
 }
 
-
-/* DRAWER PLATFORM LINKS */
-
-platforms.forEach(p=>{
-
- const b=document.createElement("button");
-
- b.textContent=p.emoji+" "+p.name;
-
- b.onclick=()=>{
-
-  selectPlatform(p);
-
-  toggleDrawer();
-
- };
-
- document.getElementById("drawerLinks").appendChild(b);
-
+document.getElementById("menuBtn").addEventListener("click",()=>{
+ document.getElementById("menu").classList.toggle("show");
 });
 
-
-/* CLOSE MODALS ON OUTSIDE CLICK */
-
-document.querySelectorAll(".overlay").forEach(o=>{
-
- o.addEventListener("click",e=>{
-
-  if(e.target===o){
-
-   o.style.display="none";
-
-  }
-
- });
-
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".menu-wrap"))closeMenu();
 });
 
+searchInput.addEventListener("input",renderPlatforms);
 
-/* ESCAPE KEY */
+document.getElementById("clearSearch").addEventListener("click",()=>{
+ searchInput.value="";
+ renderPlatforms();
+ searchInput.focus();
+});
+
+document.getElementById("welcomeOverlay").addEventListener("click",e=>{
+ if(e.target.id==="welcomeOverlay")closeWelcome();
+});
+
+document.getElementById("startOverlay").addEventListener("click",e=>{
+ if(e.target.id==="startOverlay")closeStart();
+});
 
 document.addEventListener("keydown",e=>{
-
  if(e.key==="Escape"){
-
-  document.querySelectorAll(".overlay").forEach(o=>{
-
-   o.style.display="none";
-
-  });
-
-  document.getElementById("drawer").classList.remove("open");
-
+  closeWelcome();
+  closeStart();
+  closeMenu();
  }
-
 });
 
-</script>
+/* LOADING ANIMATION */
+function createStars(){
+ const holder=document.getElementById("loaderStars");
+ for(let i=0;i<35;i++){
+  const star=document.createElement("i");
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.animationDelay=Math.random()*2+"s";
+  holder.appendChild(star);
+ }
+}
 
-</body>
+function startPandaLoading(){
+ const loader=document.getElementById("pandaLoader");
+ const progress=document.getElementById("loaderProgress");
+ const percent=document.getElementById("loaderPercent");
+ const status=document.getElementById("loaderStatus");
+
+ createStars();
+
+ const duration=6000;
+ const start=performance.now();
+
+ function update(now){
+  const elapsed=now-start;
+  const value=Math.min(100,Math.floor((elapsed/duration)*100));
+
+  progress.style.width=value+"%";
+  percent.textContent=value+"%";
+
+  if(value<35)status.textContent="WAKING UP THE PANDA...";
+  else if(value<70)status.textContent="PREPARING YOUR SPACE...";
+  else if(value<100)status.textContent="GETTING EVERYTHING READY...";
+  else status.textContent="READY TO EXPLORE";
+
+  if(value<100){
+   requestAnimationFrame(update);
+  }else{
+   setTimeout(()=>{
+    loader.classList.add("hide");
+    if(!sessionStorage.getItem("studyOrbitWelcomed")){
+     document.getElementById("welcomeOverlay").classList.add("show");
+    }
+   },450);
+  }
+ }
+
+ requestAnimationFrame(update);
+}
+
+window.addEventListener("DOMContentLoaded",()=>{
+ const savedTheme=localStorage.getItem("studyOrbitTheme");
+
+ if(savedTheme){
+  document.body.classList.remove("white","yellow","pink");
+  if(savedTheme!=="dark")document.body.classList.add(savedTheme);
+ }
+
+ renderPlatforms();
+ startPandaLoading();
+});
+</script></body>
 </html>
