@@ -1,10 +1,12 @@
-<!DOCTYPE html><html lang="hi">
+<!DOCTYPE html>
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07130e">
 <meta name="description" content="STUDY ORBIT - Your Learning Universe">
 <title>STUDY ORBIT 🐼 | Learning Universe</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -18,7 +20,9 @@ body.yellow{--bg:#171308;--surface:#26200e;--surface2:#332a12;--text:#fff5d7;--m
 body.pink{--bg:#190d1b;--surface:#28152c;--surface2:#38203e;--text:#fff0ff;--muted:#c6a9ca;--line:#59365d;--accent:#ff9cdb}
 button,input{font:inherit}
 button{cursor:pointer}
-.app{width:min(1160px,calc(100% - 30px));margin:auto}/* PANDA LOADING SCREEN */
+.app{width:min(1160px,calc(100% - 30px));margin:auto}
+
+/* PANDA LOADING */
 #pandaLoader{
 position:fixed;inset:0;z-index:9999;
 display:flex;align-items:center;justify-content:center;
@@ -35,7 +39,8 @@ animation:twinkle 2s infinite alternate
 @keyframes twinkle{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.7)}}
 .loader-frame{position:absolute;inset:14px;border:1px solid #20bd7955;pointer-events:none}
 .loader-frame:before,.loader-frame:after{
-content:"";position:absolute;width:35px;height:35px;border-color:#28e995;border-style:solid
+content:"";position:absolute;width:35px;height:35px;
+border-color:#28e995;border-style:solid
 }
 .loader-frame:before{top:0;left:0;border-width:2px 0 0 2px}
 .loader-frame:after{bottom:0;right:0;border-width:0 2px 2px 0}
@@ -43,7 +48,7 @@ content:"";position:absolute;width:35px;height:35px;border-color:#28e995;border-
 .loader-brand{color:#46e9a0;letter-spacing:5px;font-size:11px;font-weight:900;margin-bottom:8px}
 .panda-art{
 width:100%;height:clamp(220px,42vh,360px);
-filter:drop-shadow(0 0 22px #2aff9a33);
+object-fit:contain;filter:drop-shadow(0 0 22px #2aff9a55);
 animation:pandaFloat 2.5s ease-in-out infinite
 }
 @keyframes pandaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
@@ -85,10 +90,14 @@ body.white .hero p{color:#4c5b72}
 .hero-actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:24px}
 .primary-btn{border:0;border-radius:12px;padding:13px 19px;background:var(--accent);color:#081322;font-size:12px;font-weight:900;box-shadow:0 8px 25px #61c9ed25}
 .secondary-btn{border:1px solid #627897;border-radius:12px;padding:12px 17px;background:#ffffff0b;color:inherit;font-size:12px}
+
+/* STATS */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px}
 .stat strong{display:block;font-size:22px}
 .stat span{font-size:10px;color:var(--muted);letter-spacing:1px}
+
+/* PLATFORMS */
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:33px 2px 15px}
 .section-head h2{font-size:21px;letter-spacing:-.5px;margin-top:5px}
 .section-head p{font-size:11px;color:var(--muted);margin-top:5px}
@@ -151,55 +160,23 @@ footer strong{color:var(--text);letter-spacing:1px}
 .platform h3{font-size:12px}
 .section-head{margin-top:26px}
 .modal{padding:23px}
+.loader-content{width:88%}
+.panda-art{height:clamp(190px,35vh,290px)}
 }
 </style>
+</head>
 
-</head><body><!-- PANDA LOADING SCREEN --><div id="pandaLoader">
+<body>
+
+<div id="pandaLoader">
  <div class="loader-stars" id="loaderStars"></div>
- <div class="loader-frame"></div> <div class="loader-content">
-  <div class="loader-brand">✦ STUDY ORBIT ✦</div>  <!-- SELF CONTAINED PANDA ILLUSTRATION -->  <svg class="panda-art" viewBox="0 0 400 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Panda eating sugarcane">
-   <defs>
-    <radialGradient id="pandaGlow"><stop stop-color="#39e99b" stop-opacity=".25"/><stop offset="1" stop-color="#39e99b" stop-opacity="0"/></radialGradient>
-    <linearGradient id="caneColor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9ef75"/><stop offset=".5" stop-color="#4cae51"/><stop offset="1" stop-color="#267b43"/></linearGradient>
-   </defs>
-   <ellipse cx="200" cy="160" rx="190" ry="155" fill="url(#pandaGlow)"/>
-   <circle cx="100" cy="57" r="43" fill="#111820" stroke="#344d3e" stroke-width="3"/>
-   <circle cx="300" cy="57" r="43" fill="#111820" stroke="#344d3e" stroke-width="3"/>
-   <ellipse cx="200" cy="194" rx="116" ry="119" fill="#f6f7ef" stroke="#a8b9aa" stroke-width="3"/>
-   <ellipse cx="200" cy="91" rx="119" ry="101" fill="#f7f8f0" stroke="#a8b9aa" stroke-width="3"/>
-   <ellipse cx="145" cy="91" rx="39" ry="49" fill="#151b20" transform="rotate(25 145 91)"/>
-   <ellipse cx="255" cy="91" rx="39" ry="49" fill="#151b20" transform="rotate(-25 255 91)"/>
-   <ellipse cx="147" cy="91" rx="12" ry="17" fill="#fff"/>
-   <ellipse cx="253" cy="91" rx="12" ry="17" fill="#fff"/>
-   <circle cx="149" cy="91" r="7" fill="#111"/>
-   <circle cx="251" cy="91" r="7" fill="#111"/>
-   <circle cx="151" cy="88" r="2.5" fill="#fff"/>
-   <circle cx="253" cy="88" r="2.5" fill="#fff"/>
-   <ellipse cx="200" cy="135" rx="26" ry="19" fill="#f1a3a1"/>
-   <ellipse cx="200" cy="126" rx="16" ry="12" fill="#15191c"/>
-   <path d="M200 137 Q184 151 176 141 M200 137 Q216 151 224 141" fill="none" stroke="#15191c" stroke-width="4" stroke-linecap="round"/>
-   <ellipse cx="113" cy="131" rx="18" ry="10" fill="#efaaa4" opacity=".7"/>
-   <ellipse cx="287" cy="131" rx="18" ry="10" fill="#efaaa4" opacity=".7"/>
-   <ellipse cx="121" cy="234" rx="44" ry="55" fill="#151b20" transform="rotate(-23 121 234)"/>
-   <ellipse cx="280" cy="234" rx="44" ry="55" fill="#151b20" transform="rotate(23 280 234)"/>
-   <ellipse cx="200" cy="249" rx="55" ry="57" fill="#f8f8ef"/>
-   <ellipse cx="164" cy="292" rx="39" ry="24" fill="#151b20"/>
-   <ellipse cx="237" cy="292" rx="39" ry="24" fill="#151b20"/>
-   <!-- Sugarcane held by panda -->
-   <g transform="rotate(-29 260 165)">
-    <rect x="248" y="118" width="25" height="154" rx="10" fill="url(#caneColor)" stroke="#b5f48a" stroke-width="2"/>
-    <path d="M248 151 H273 M248 197 H273 M248 242 H273" stroke="#d4f8a3" stroke-width="4"/>
-    <path d="M252 118 Q261 102 273 118" fill="#c8f48b"/>
-    <path d="M254 112 L272 106" stroke="#f1ffe1" stroke-width="3"/>
-   </g>
-   <path d="M250 167 Q275 154 283 179 Q280 197 260 198" fill="#f7f8ef" stroke="#a8b9aa" stroke-width="3"/>
-   <path d="M264 174 Q275 170 280 181" fill="none" stroke="#151b20" stroke-width="5" stroke-linecap="round"/>
-   <path d="M292 151 l8 -8 M298 162 l12 -2 M290 139 l2 -10" stroke="#9cf6bd" stroke-width="3" stroke-linecap="round"/>
-   <text x="76" y="190" fill="#8dffc0" font-size="17">✦</text>
-   <text x="316" y="104" fill="#8dffc0" font-size="18">✧</text>
-   <text x="83" y="252" fill="#8dffc0" font-size="12">✦</text>
-  </svg>  <div class="loader-title">STUDY <span>ORBIT</span></div>
-  <div class="loader-subtitle">YOUR LEARNING UNIVERSE</div>  <div class="loader-info">
+ <div class="loader-frame"></div>
+ <div class="loader-content">
+  <div class="loader-brand">✦ STUDY ORBIT ✦</div>
+  <img class="panda-art" src="./panda-animation.gif" alt="Panda eating sugarcane animation">
+  <div class="loader-title">STUDY <span>ORBIT</span></div>
+  <div class="loader-subtitle">YOUR LEARNING UNIVERSE</div>
+  <div class="loader-info">
    <span id="loaderStatus">LOADING...</span>
    <span id="loaderPercent">0%</span>
   </div>
@@ -208,14 +185,18 @@ footer strong{color:var(--text);letter-spacing:1px}
   </div>
   <div class="loader-footer">PREPARING YOUR <span>LEARNING SPACE</span> ✦</div>
  </div>
-</div><div class="app"><header class="header">
+</div>
+
+<div class="app">
+<header class="header">
  <div class="brand">
   <div class="brand-logo">🪐</div>
   <div>
    <div class="brand-name">STUDY ORBIT</div>
    <div class="brand-sub">YOUR LEARNING UNIVERSE</div>
   </div>
- </div> <div class="header-actions">
+ </div>
+ <div class="header-actions">
   <div class="menu-wrap">
    <button class="icon-btn" id="menuBtn" aria-label="Open menu">⋮</button>
    <div class="menu" id="menu">
@@ -230,7 +211,9 @@ footer strong{color:var(--text);letter-spacing:1px}
    </div>
   </div>
  </div>
-</header><main>
+</header>
+
+<main>
 <section class="hero">
  <div class="eyebrow">LEARN · PRACTICE · GROW</div>
  <h1>Your next chapter<br><span>starts here.</span></h1>
@@ -239,11 +222,15 @@ footer strong{color:var(--text);letter-spacing:1px}
   <button class="primary-btn" onclick="goTo('platformSection')">EXPLORE UNIVERSE ↗</button>
   <button class="secondary-btn" onclick="goTo('community')">Our Community</button>
  </div>
-</section><section class="stats">
+</section>
+
+<section class="stats">
  <div class="stat"><strong id="platformCount">13</strong><span>PLATFORMS</span></div>
  <div class="stat"><strong>∞</strong><span>WAYS TO LEARN</span></div>
  <div class="stat"><strong>01</strong><span>LEARNING SPACE</span></div>
-</section><section id="platformSection">
+</section>
+
+<section id="platformSection">
  <div class="section-head">
   <div>
    <div class="eyebrow">YOUR LIBRARY</div>
@@ -251,25 +238,36 @@ footer strong{color:var(--text);letter-spacing:1px}
    <p>Choose a platform and continue learning.</p>
   </div>
   <span class="count" id="resultCount">13 platforms</span>
- </div> <div class="search-wrap">
+ </div>
+
+ <div class="search-wrap">
   <span>⌕</span>
   <input class="search" id="searchInput" type="search" placeholder="Search your learning platform..." autocomplete="off">
   <button class="clear-search" id="clearSearch" aria-label="Clear search">×</button>
- </div> <div class="platform-grid" id="platformGrid"></div>
+ </div>
+
+ <div class="platform-grid" id="platformGrid"></div>
  <div class="empty" id="emptyState">No platform found. Try another search.</div>
-</section><section class="community" id="community">
+</section>
+
+<section class="community" id="community">
  <div class="community-icon">✦</div>
  <div class="eyebrow">GROW TOGETHER</div>
  <h2>Your learning journey,<br>with a community.</h2>
  <p>Connect with the STUDY ORBIT community. Get platform updates, learning discussions and stay connected with fellow learners.</p>
  <a href="https://t.me/+kc5uj7NO3GYxMDE1" target="_blank" rel="noopener noreferrer">JOIN COMMUNITY ↗</a>
 </section>
-</main><footer>
+</main>
+
+<footer>
  <strong>STUDY ORBIT 🪐</strong><br>
  Crafted for curious minds · Owner: 𝕯𝖔𝖗𝖊𝖒𝖔𝖓<br>
  © 2027 STUDY ORBIT. All rights reserved.
 </footer>
-</div><!-- WELCOME POPUP --><div class="overlay" id="welcomeOverlay">
+</div>
+
+<!-- WELCOME POPUP -->
+<div class="overlay" id="welcomeOverlay">
  <div class="modal welcome">
   <div class="welcome-orbit">🪐</div>
   <div class="eyebrow">WELCOME TO YOUR LEARNING UNIVERSE</div>
@@ -278,7 +276,10 @@ footer strong{color:var(--text);letter-spacing:1px}
   <p>A new space for your learning journey. Explore platforms, discover resources and keep moving towards your goals.</p>
   <button class="primary-btn" onclick="closeWelcome()">EXPLORE NOW ↗</button>
  </div>
-</div><!-- PLATFORM POPUP --><div class="overlay" id="startOverlay">
+</div>
+
+<!-- PLATFORM POPUP -->
+<div class="overlay" id="startOverlay">
  <div class="modal">
   <div class="modal-symbol" id="startEmoji">🚀</div>
   <div class="eyebrow">YOUR NEXT LEARNING DESTINATION</div>
@@ -289,21 +290,23 @@ footer strong{color:var(--text);letter-spacing:1px}
    <button class="primary-btn" id="confirmStart">TAP TO START ↗</button>
   </div>
  </div>
-</div><script>
+</div>
+
+<script>
 const platforms=[
- {name:"Physics Wallah",url:"https://studyorbit-pw-dpkbj7xe4wcp.edgeone.dev/",img:"pw.jpg",emoji:"📘"},
- {name:"Next Toppers",url:"https://study-orbit-next-toppers.vercel.app/",img:"np.png",emoji:"🏆"},
- {name:"Mission JEET",url:"https://mjstudyhulk.vercel.app/",img:"mj.png",emoji:"🎯"},
- {name:"Selection Way",url:"https://study-orbit-selection-way-dpxuxh7n52g6.edgeone.dev/",img:"sw.png",emoji:"🛤️"},
- {name:"Vidyagram",url:"https://vidya-dp12il4x0kfp.edgeone.dev/",img:"vg.png",emoji:"📚"},
- {name:"Unacademy",url:"https://study-orbit-unacademy-dpma3m9iosqr.edgeone.dev/",img:"un.png",emoji:"🎓"},
- {name:"RWA",url:"https://bwa-dpfnzfanru7l.edgeone.dev/",img:"rwa.png",emoji:"📖"},
- {name:"Study IQ",url:"https://studyiq-dp3j3fzq9zgh.edgeone.dev/",img:"iq.png",emoji:"🧠"},
- {name:"Pareeksha Kendra",url:"https://pareekshakendra.pareekshakendraankit.workers.dev/",emoji:"📝"},
- {name:"Edu Teria",url:"https://eduteriaa-dpy4qvgqyypl.edgeone.dev/",img:"edu.png",emoji:"💡"},
- {name:"Futurekul",url:"https://study-orbit-futurekul-dp36lmvrpwor.edgeone.dev/",img:"fk.png",emoji:"🔮"},
- {name:"Apna College",url:"https://studyorbit-apnacollage-dpcpfpezotow.edgeone.dev/",img:"apna.png",emoji:"💻"},
- {name:"Science Magnet",url:"https://science-magnet-dpb309ty63ov.edgeone.dev/",img:"sm.png",emoji:"🔬"}
+{name:"Physics Wallah",url:"https://studyorbit-pw-dpkbj7xe4wcp.edgeone.dev/",img:"pw.jpg",emoji:"📘"},
+{name:"Next Toppers",url:"https://study-orbit-next-toppers.vercel.app/",img:"np.png",emoji:"🏆"},
+{name:"Mission JEET",url:"https://mjstudyhulk.vercel.app/",img:"mj.png",emoji:"🎯"},
+{name:"Selection Way",url:"https://study-orbit-selection-way-dpxuxh7n52g6.edgeone.dev/",img:"sw.png",emoji:"🛤️"},
+{name:"Vidyagram",url:"https://vidya-dp12il4x0kfp.edgeone.dev/",img:"vg.png",emoji:"📚"},
+{name:"Unacademy",url:"https://study-orbit-unacademy-dpma3m9iosqr.edgeone.dev/",img:"un.png",emoji:"🎓"},
+{name:"RWA",url:"https://bwa-dpfnzfanru7l.edgeone.dev/",img:"rwa.png",emoji:"📖"},
+{name:"Study IQ",url:"https://studyiq-dp3j3fzq9zgh.edgeone.dev/",img:"iq.png",emoji:"🧠"},
+{name:"Pareeksha Kendra",url:"https://pareekshakendra.pareekshakendraankit.workers.dev/",emoji:"📝"},
+{name:"Edu Teria",url:"https://eduteriaa-dpy4qvgqyypl.edgeone.dev/",img:"edu.png",emoji:"💡"},
+{name:"Futurekul",url:"https://study-orbit-futurekul-dp36lmvrpwor.edgeone.dev/",img:"fk.png",emoji:"🔮"},
+{name:"Apna College",url:"https://studyorbit-apnacollage-dpcpfpezotow.edgeone.dev/",img:"apna.png",emoji:"💻"},
+{name:"Science Magnet",url:"https://science-magnet-dpb309ty63ov.edgeone.dev/",img:"sm.png",emoji:"🔬"}
 ];
 
 const grid=document.getElementById("platformGrid");
@@ -328,9 +331,12 @@ function renderPlatforms(){
 
   if(p.img){
    const img=document.createElement("img");
-   img.src=p.img;
+   img.src="./"+p.img;
    img.alt=p.name+" logo";
-   img.onerror=()=>{logo.textContent=p.emoji};
+   img.onerror=()=>{
+    logo.innerHTML="";
+    logo.textContent=p.emoji;
+   };
    logo.appendChild(img);
   }else{
    logo.textContent=p.emoji;
@@ -349,6 +355,7 @@ function renderPlatforms(){
 
  emptyState.style.display=filtered.length?"none":"block";
  resultCount.textContent=filtered.length+" platform"+(filtered.length===1?"":"s");
+ document.getElementById("platformCount").textContent=platforms.length;
 }
 
 function openStart(platform){
@@ -374,13 +381,17 @@ document.getElementById("confirmStart").addEventListener("click",()=>{
 
 function closeWelcome(){
  document.getElementById("welcomeOverlay").classList.remove("show");
- sessionStorage.setItem("studyOrbitWelcomed","yes");
+ try{
+  sessionStorage.setItem("studyOrbitWelcomed","yes");
+ }catch(e){}
 }
 
 function setTheme(theme){
  document.body.classList.remove("white","yellow","pink");
  if(theme!=="dark")document.body.classList.add(theme);
- localStorage.setItem("studyOrbitTheme",theme);
+ try{
+  localStorage.setItem("studyOrbitTheme",theme);
+ }catch(e){}
  closeMenu();
 }
 
@@ -425,7 +436,7 @@ document.addEventListener("keydown",e=>{
  }
 });
 
-/* LOADING ANIMATION */
+/* LOADING STARS */
 function createStars(){
  const holder=document.getElementById("loaderStars");
  for(let i=0;i<35;i++){
@@ -437,6 +448,7 @@ function createStars(){
  }
 }
 
+/* PANDA LOADING */
 function startPandaLoading(){
  const loader=document.getElementById("pandaLoader");
  const progress=document.getElementById("loaderProgress");
@@ -465,26 +477,36 @@ function startPandaLoading(){
   }else{
    setTimeout(()=>{
     loader.classList.add("hide");
-    if(!sessionStorage.getItem("studyOrbitWelcomed")){
+
+    let welcomed=false;
+    try{
+     welcomed=sessionStorage.getItem("studyOrbitWelcomed")==="yes";
+    }catch(e){}
+
+    if(!welcomed){
      document.getElementById("welcomeOverlay").classList.add("show");
     }
    },450);
   }
  }
-
  requestAnimationFrame(update);
 }
 
+/* INITIALIZE */
 window.addEventListener("DOMContentLoaded",()=>{
- const savedTheme=localStorage.getItem("studyOrbitTheme");
-
- if(savedTheme){
-  document.body.classList.remove("white","yellow","pink");
-  if(savedTheme!=="dark")document.body.classList.add(savedTheme);
- }
+ try{
+  const savedTheme=localStorage.getItem("studyOrbitTheme");
+  if(savedTheme){
+   document.body.classList.remove("white","yellow","pink");
+   if(["white","yellow","pink"].includes(savedTheme)){
+    document.body.classList.add(savedTheme);
+   }
+  }
+ }catch(e){}
 
  renderPlatforms();
  startPandaLoading();
 });
-</script></body>
+</script>
+</body>
 </html>
